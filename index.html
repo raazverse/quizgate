@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz Gate - CS Learning & Practice Platform</title>
+  <title>Quiz Gate - Interactive CS Practice</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
@@ -20,11 +20,16 @@
       --border-line: #1e293b;
       --drawer-bg: #0b1120;
       --bubble-bg: #1e293b;
-      --bubble-answered: #059669;
+      --bubble-correct: #059669;
+      --bubble-wrong: #dc2626;
       --bubble-current: #f59e0b;
       --track-hover: rgba(245, 158, 11, 0.05);
       --stat-card-bg: #131d35;
       --bar-bg: #1e293b;
+      --opt-correct-bg: rgba(5, 150, 105, 0.18);
+      --opt-correct-border: #059669;
+      --opt-wrong-bg: rgba(220, 38, 38, 0.18);
+      --opt-wrong-border: #dc2626;
     }
 
     body.light-mode {
@@ -38,11 +43,16 @@
       --border-line: #e2ddd3;
       --drawer-bg: #f5f1e8;
       --bubble-bg: #e2ddd3;
-      --bubble-answered: #10b981;
+      --bubble-correct: #10b981;
+      --bubble-wrong: #ef4444;
       --bubble-current: #b45309;
       --track-hover: rgba(180, 83, 9, 0.05);
       --stat-card-bg: #eae4d8;
       --bar-bg: #e2ddd3;
+      --opt-correct-bg: #d1fae5;
+      --opt-correct-border: #059669;
+      --opt-wrong-bg: #fee2e2;
+      --opt-wrong-border: #dc2626;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,8 +75,6 @@
       top: 1.25rem;
       right: 1.25rem;
       z-index: 100;
-      display: flex;
-      gap: 0.5rem;
     }
 
     .theme-toggle-btn {
@@ -78,9 +86,6 @@
       padding: 0.45rem 0.85rem;
       border-radius: 20px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
     }
 
     .card {
@@ -118,7 +123,7 @@
       font-size: 0.85rem;
     }
 
-    .user-nav-actions button, .user-nav-actions a {
+    .user-nav-actions button {
       background: none;
       border: none;
       color: var(--accent-gold);
@@ -143,7 +148,8 @@
       gap: 0.4rem;
       transition: background-color 0.15s ease;
     }
-    .btn-gold:hover { background-color: var(--accent-gold-light); }
+    .btn-gold:hover:not(:disabled) { background-color: var(--accent-gold-light); }
+    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-outline {
       background: transparent;
@@ -157,20 +163,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: border-color 0.15s ease;
     }
     .btn-outline:hover { border-color: var(--accent-gold); }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid #ef4444;
-      color: #f87171;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
 
     /* Screen 1: Login */
     #login-screen { max-width: 580px; }
@@ -195,9 +189,7 @@
       gap: 1.5rem;
       margin-top: 1.5rem;
     }
-    @media (min-width: 640px) {
-      .track-grid { grid-template-columns: 1fr 1fr; }
-    }
+    @media (min-width: 640px) { .track-grid { grid-template-columns: 1fr 1fr; } }
     .track-card {
       border: 1.5px solid var(--border-line);
       border-radius: 12px;
@@ -261,7 +253,7 @@
     }
     .topic-item:hover { opacity: 0.8; }
 
-    /* Screen 4: Quiz & Timer Bar */
+    /* Screen 4: Question View */
     .quiz-top-bar {
       display: flex;
       justify-content: space-between;
@@ -270,14 +262,12 @@
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-
     .timer-boxes-wrap {
       display: flex;
       gap: 0.5rem;
       align-items: center;
       flex-wrap: wrap;
     }
-
     .timer-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
@@ -287,10 +277,7 @@
       background: rgba(255, 255, 255, 0.03);
       color: var(--text-main);
     }
-
-    .timer-pill strong {
-      color: var(--accent-gold);
-    }
+    .timer-pill strong { color: var(--accent-gold); }
 
     .palette-toggle-btn {
       background: var(--card-bg);
@@ -306,10 +293,10 @@
     .question-statement {
       font-size: 1.15rem;
       line-height: 1.55;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
 
-    .options-list { list-style: none; margin-bottom: 2.5rem; }
+    .options-list { list-style: none; margin-bottom: 1.5rem; }
     .option-item {
       display: flex;
       align-items: center;
@@ -318,10 +305,43 @@
       border-bottom: 1px solid var(--border-line);
       border-radius: 6px;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .option-item.selected {
       background: rgba(245, 158, 11, 0.12);
       border-color: var(--accent-gold);
+    }
+    .option-item.correct-answer {
+      background: var(--opt-correct-bg) !important;
+      border-color: var(--opt-correct-border) !important;
+      font-weight: 600;
+    }
+    .option-item.wrong-answer {
+      background: var(--opt-wrong-bg) !important;
+      border-color: var(--opt-wrong-border) !important;
+    }
+    .option-item.disabled {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Inline Explanation Box */
+    .explanation-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-gold);
+      padding: 1.1rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .explanation-box.is-correct { border-left-color: #059669; }
+    .explanation-box.is-wrong { border-left-color: #dc2626; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .quiz-actions {
@@ -329,9 +349,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
-    /* Palette Drawer */
+    /* Question Palette */
     .palette-overlay {
       position: fixed;
       inset: 0;
@@ -389,7 +410,8 @@
       cursor: pointer;
       border: 1.5px solid transparent;
     }
-    .q-bubble.answered { background: var(--bubble-answered); color: #fff; }
+    .q-bubble.correct { background: var(--bubble-correct); color: #fff; }
+    .q-bubble.wrong { background: var(--bubble-wrong); color: #fff; }
     .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); }
 
     /* Dashboard & Analytics */
@@ -400,9 +422,7 @@
       gap: 1rem;
       margin-bottom: 2rem;
     }
-    @media (min-width: 640px) {
-      .stats-summary-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    @media (min-width: 640px) { .stats-summary-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
       background: var(--stat-card-bg);
       border: 1px solid var(--border-line);
@@ -435,9 +455,8 @@
     }
     .history-subject-name { font-size: 1rem; font-weight: 600; color: var(--text-main); }
     .history-score-stat { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent-gold); }
-    .history-score-stat span { color: var(--text-muted); }
     .progress-bar-bg { width: 100%; height: 8px; background-color: var(--bar-bg); border-radius: 4px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 4px; transition: width 0.4s ease; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 4px; }
 
     .table-container { width: 100%; overflow-x: auto; margin-top: 1rem; }
     .log-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
@@ -464,7 +483,7 @@
       <button class="btn-outline" style="padding: 0.2rem 0.5rem;" id="close-palette-btn">✕</button>
     </div>
     <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom: 0.75rem; font-family: 'JetBrains Mono', monospace;">
-      🟢 Answered &nbsp; ⚪ Unvisited &nbsp; 🟡 Current
+      🟢 Correct &nbsp; 🔴 Incorrect &nbsp; ⚪ Unchecked &nbsp; 🟡 Current
     </div>
     <div class="bubble-grid" id="bubble-grid"></div>
   </aside>
@@ -475,8 +494,8 @@
       <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
       <div class="brand-logo-text">QUIZ <span>GATE</span></div>
     </div>
-    <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">Comprehensive CS Practice Engine</h1>
-    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your student name to get started.</p>
+    <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">Interactive CS Practice Engine</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your student name to resume practice.</p>
     <form id="login-form">
       <input type="text" id="username" placeholder="e.g. rohan_k" required autocomplete="off" />
       <button type="submit" class="btn-gold">Continue &rarr;</button>
@@ -510,7 +529,7 @@
             Core Computer Science, Engineering Mathematics, Discrete Math, Algorithms, OS, DBMS, TOC, and Computer Networks.
           </div>
         </div>
-        <div class="track-meta">13 Subjects &bull; 150+ Qs each &rarr;</div>
+        <div class="track-meta">13 Subjects &bull; 150 Qs each &rarr;</div>
       </div>
 
       <div class="track-card" id="placement-track-btn">
@@ -521,7 +540,7 @@
             DSA Coding Concepts, System Design, SQL Queries, OOPS &amp; Java/C++, Aptitude, Logical Reasoning &amp; Core CS MCQs.
           </div>
         </div>
-        <div class="track-meta">10 Modules &bull; 150+ Qs each &rarr;</div>
+        <div class="track-meta">10 Modules &bull; 150 Qs each &rarr;</div>
       </div>
     </div>
   </main>
@@ -542,16 +561,15 @@
       <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);" id="track-name-badge">
         GATE CS Subjects
       </div>
-      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-gold);">150 Qs Available</div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-gold);">Saved Automatically</div>
     </div>
     <ul class="topic-list" id="topic-container"></ul>
   </main>
 
-  <!-- 4. QUESTION PRACTICE ENGINE -->
+  <!-- 4. ACTIVE QUESTION VIEW WITH INSTANT FEEDBACK -->
   <main class="card hidden" id="question-screen">
-    <!-- Header with Live Dual Timers & Exit Button -->
     <div class="header" style="margin-bottom: 1.25rem;">
-      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="exit-test-btn">&larr; Exit Test</button>
+      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="exit-topic-btn">&larr; Exit Topic</button>
       
       <div class="timer-boxes-wrap">
         <div class="timer-pill">Total: <strong id="total-timer-val">00:00</strong></div>
@@ -560,7 +578,7 @@
 
       <div style="display:flex; gap:0.5rem; align-items:center;">
         <button class="palette-toggle-btn" id="open-palette-btn">📑 Palette</button>
-        <button class="btn-danger" id="submit-test-btn">Submit Test</button>
+        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="reset-topic-btn">↺ Reset</button>
       </div>
     </div>
 
@@ -569,87 +587,71 @@
         <span id="topic-badge" style="color: var(--accent-gold); font-weight: 600; font-family:'JetBrains Mono', monospace; font-size: 0.85rem;">Topic</span>
         <div id="q-counter" style="color: var(--text-muted); font-size: 0.85rem; font-family:'JetBrains Mono', monospace;">Question 1 of 150</div>
       </div>
+      <div id="instant-status-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:600;"></div>
     </div>
 
     <div class="question-statement" id="question-text">Loading question...</div>
     <ul class="options-list" id="options-container"></ul>
 
+    <!-- Instant Feedback / Explanation Box -->
+    <div id="explanation-box-container"></div>
+
     <div class="quiz-actions">
       <button class="btn-outline" id="prev-btn">&larr; Previous</button>
-      <button class="btn-gold" id="next-btn">Next &rarr;</button>
+      <button class="btn-gold" id="action-btn" disabled>Check Answer</button>
     </div>
   </main>
 
-  <!-- 5. RESULTS REVIEW (Interchanged Button Positions) -->
-  <main class="card hidden" id="results-screen">
-    <div class="brand-logo-wrap" style="margin-bottom: 1.5rem;">
-      <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
-      <div class="brand-logo-text">QUIZ <span>GATE</span></div>
-    </div>
-    <h2 style="font-family: 'Source Serif 4', serif; font-size: 2rem; margin-bottom: 0.5rem;">Test Summary</h2>
-    <div id="score-summary" style="font-family:'JetBrains Mono', monospace; font-size: 1.05rem; color: var(--accent-gold); margin-bottom: 0.5rem;"></div>
-    <div id="time-summary" style="font-family:'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;"></div>
-    
-    <div id="review-list" style="max-height: 45vh; overflow-y: auto; padding-right: 0.5rem;"></div>
-    
-    <!-- Interchanged Position: Analytics First (Left/Gold), Back to Subjects Second (Right/Outline) -->
-    <div style="display: flex; gap: 1rem; margin-top: 1.75rem; flex-wrap: wrap;">
-      <button class="btn-gold" id="goto-dashboard-btn">View Detailed Analytics &rarr;</button>
-      <button class="btn-outline" id="back-to-topics">&larr; Back to Subjects</button>
-    </div>
-  </main>
-
-  <!-- 6. USER ANALYTICS DASHBOARD -->
+  <!-- 5. USER ANALYTICS DASHBOARD -->
   <main class="card hidden" id="dashboard-screen">
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
-      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="close-dash-btn">&larr; Back to Practice</button>
+      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="close-dash-btn">&larr; Back to Topics</button>
     </header>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="dash-user-title">
-      RAAZ &mdash; ATTEMPT HISTORY &amp; ANALYTICS
+      USER &mdash; ATTEMPT HISTORY &amp; ANALYTICS
     </div>
-    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Performance Overview</h2>
+    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Live Performance Overview</h2>
 
     <div class="stats-summary-grid">
       <div class="stat-card">
-        <div class="stat-label">Tests Taken</div>
-        <div class="stat-value" id="stat-total-tests">0</div>
+        <div class="stat-label">Total Answered</div>
+        <div class="stat-value" id="stat-total-answered">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Questions Attempted</div>
-        <div class="stat-value" id="stat-total-qs">0</div>
+        <div class="stat-label">Correct Answers</div>
+        <div class="stat-value" style="color:#059669;" id="stat-total-correct">0</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Accuracy</div>
         <div class="stat-value" id="stat-overall-acc">0%</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Top Mastery</div>
-        <div class="stat-value" style="font-size: 1.15rem; word-break: break-word;" id="stat-top-subject">None</div>
+        <div class="stat-label">Total Time</div>
+        <div class="stat-value" style="font-size: 1.3rem;" id="stat-total-time">0m</div>
       </div>
     </div>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin: 1.5rem 0 0.85rem;">
-      Subject-Wise Mastery
+      Topic Mastery Progress
     </div>
     <div id="mastery-bars-container"></div>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin: 2rem 0 0.5rem;">
-      Detailed Attempt History
+      Recent Activity Logs
     </div>
     <div class="table-container">
       <table class="log-table">
         <thead>
           <tr>
-            <th>Date</th>
+            <th>Date &amp; Time</th>
             <th>Track</th>
             <th>Topic</th>
-            <th>Score</th>
-            <th>Time Spent</th>
+            <th>Checked</th>
             <th>Accuracy</th>
           </tr>
         </thead>
@@ -700,19 +702,19 @@
 
     const SEED_QUESTIONS = {
       "ds": [
-        { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1 },
-        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2 }
+        { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1, exp: "Summing sift-down costs over all levels yields a geometric series bounded by O(n)." },
+        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2, exp: "Subtree sizes enable O(1) branching choices along a single tree path of height h." }
       ],
       "algo": [
-        { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0 },
-        { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0 }
+        { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0, exp: "Median of medians guarantees balanced partitions, solving to T(n) = O(n)." },
+        { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0, exp: "Relaxing all edges V times gives an asymptotic time complexity of O(V * E)." }
       ],
       "dsa-interview": [
-        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0 }
+        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0, exp: "A Doubly Linked List paired with a Hash Map offers O(1) lookup, insertion, and deletion." }
       ]
     };
 
-    function generateTopicBank(topic, trackKey) {
+    function generateTopicBank(topic) {
       const seeds = SEED_QUESTIONS[topic.id] || [];
       const bank = [...seeds];
       while (bank.length < 150) {
@@ -720,12 +722,13 @@
         bank.push({
           q: `[${topic.title} - Question ${num}]: Which of the following statements represents standard academic and industry best practice for ${topic.title}?`,
           options: [
-            `Standard design property A for ${topic.title} holds true under ideal conditions.`,
-            `The optimal approach requires logarithmic auxiliary space overhead.`,
+            `Standard property A for ${topic.title} holds strictly under ideal specifications.`,
+            `The optimal approach requires logarithmic auxiliary memory overhead.`,
             `Worst-case evaluation complexity scales quadratically with input size.`,
             `None of the above statements are valid.`
           ],
-          correct: (num % 4)
+          correct: (num % 4),
+          exp: `For ${topic.title}, property choice ${['A','B','C','D'][num % 4]} is established by standard textbook theory and optimal algorithm design principles.`
         });
       }
       return bank;
@@ -736,13 +739,9 @@
     let currentTrackKey = "gate";
     let activeTopic = null;
     let questionsList = [];
-    let userAnswers = {};
     let currentIndex = 0;
 
     // Timer States
-    let totalSeconds = 0;
-    let questionSeconds = 0;
-    let qTimeSpent = {}; // { [qIndex]: seconds }
     let globalTimerInterval = null;
 
     function formatTime(sec) {
@@ -758,15 +757,45 @@
       return `${m}m ${s}s`;
     }
 
-    function getUserHistory() {
-      if (!currentUser) return { topicStats: {}, logs: [] };
-      const raw = localStorage.getItem(`quizgate_history_${currentUser}`);
-      return raw ? JSON.parse(raw) : { topicStats: {}, logs: [] };
+    // Persistence Store
+    function getStoredUserData() {
+      if (!currentUser) return { topics: {}, logs: [] };
+      const raw = localStorage.getItem(`quizgate_state_${currentUser}`);
+      return raw ? JSON.parse(raw) : { topics: {}, logs: [] };
     }
 
-    function saveUserHistory(historyObj) {
+    function saveStoredUserData(data) {
       if (!currentUser) return;
-      localStorage.setItem(`quizgate_history_${currentUser}`, JSON.stringify(historyObj));
+      localStorage.setItem(`quizgate_state_${currentUser}`, JSON.stringify(data));
+    }
+
+    function getActiveTopicState(topicId) {
+      const data = getStoredUserData();
+      if (!data.topics[topicId]) {
+        data.topics[topicId] = {
+          lastIndex: 0,
+          totalSeconds: 0,
+          qTimes: {},        // { [qIndex]: seconds }
+          userChoices: {},   // { [qIndex]: selectedOptionIndex }
+          submitted: {}      // { [qIndex]: true }
+        };
+      }
+      return data.topics[topicId];
+    }
+
+    function updateActiveTopicState(topicId, mutatorFn) {
+      const data = getStoredUserData();
+      if (!data.topics[topicId]) {
+        data.topics[topicId] = {
+          lastIndex: 0,
+          totalSeconds: 0,
+          qTimes: {},
+          userChoices: {},
+          submitted: {}
+        };
+      }
+      mutatorFn(data.topics[topicId], data);
+      saveStoredUserData(data);
     }
 
     // Screen Elements
@@ -774,7 +803,6 @@
     const tracksScreen = document.getElementById('tracks-screen');
     const topicsScreen = document.getElementById('topics-screen');
     const questionScreen = document.getElementById('question-screen');
-    const resultsScreen = document.getElementById('results-screen');
     const dashboardScreen = document.getElementById('dashboard-screen');
 
     const drawer = document.getElementById('palette-drawer');
@@ -783,11 +811,14 @@
 
     const totalTimerVal = document.getElementById('total-timer-val');
     const qTimerVal = document.getElementById('q-timer-val');
+    const actionBtn = document.getElementById('action-btn');
+    const explanationBoxContainer = document.getElementById('explanation-box-container');
+    const instantStatusBadge = document.getElementById('instant-status-badge');
 
     document.getElementById('theme-btn').onclick = () => document.body.classList.toggle('light-mode');
 
     function showScreen(screen) {
-      [loginScreen, tracksScreen, topicsScreen, questionScreen, resultsScreen, dashboardScreen].forEach(s => s.classList.add('hidden'));
+      [loginScreen, tracksScreen, topicsScreen, questionScreen, dashboardScreen].forEach(s => s.classList.add('hidden'));
       screen.classList.remove('hidden');
     }
 
@@ -796,7 +827,7 @@
       showScreen(tracksScreen);
     }
 
-    // 1. Login
+    // 1. Login Handler
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const val = document.getElementById('username').value.trim();
@@ -807,7 +838,7 @@
       showScreen(tracksScreen);
     });
 
-    // 2. Track Select
+    // 2. Track Navigation
     document.getElementById('gate-track-btn').onclick = () => selectTrack('gate');
     document.getElementById('placement-track-btn').onclick = () => selectTrack('placement');
 
@@ -821,63 +852,74 @@
 
     document.getElementById('back-to-tracks-btn').onclick = () => showScreen(tracksScreen);
 
-    // 3. Render Topics
+    // 3. Render Topics List with Real-Time Progress
     function renderTopics(topics) {
       const container = document.getElementById('topic-container');
       container.innerHTML = '';
-      const history = getUserHistory();
+      const data = getStoredUserData();
 
       topics.forEach((t, i) => {
         const li = document.createElement('li');
         li.className = 'topic-item';
-        const stat = history.topicStats[t.id];
+        const topicState = data.topics[t.id];
         
-        let statusText = 'not attempted';
-        if (stat && stat.attempts > 0) {
-          statusText = `${stat.bestPct}% best &bull; ${stat.attempts} attempt${stat.attempts > 1 ? 's' : ''}`;
+        let statusText = '0/150 answered';
+        if (topicState && topicState.submitted) {
+          const submittedCount = Object.keys(topicState.submitted).length;
+          if (submittedCount > 0) {
+            let correct = 0;
+            const bank = generateTopicBank(t);
+            Object.keys(topicState.submitted).forEach(qIdx => {
+              if (topicState.userChoices[qIdx] === bank[qIdx].correct) correct++;
+            });
+            const pct = Math.round((correct / submittedCount) * 100);
+            statusText = `${submittedCount}/150 &bull; ${pct}% acc`;
+          }
         }
 
         li.innerHTML = `
           <span style="font-family:'JetBrains Mono'; color:var(--text-muted);">${(i+1).toString().padStart(2,'0')}</span>
           <span style="font-weight:600;">${t.title}</span>
-          <span style="color:var(--accent-gold); font-size:0.75rem; font-family:'JetBrains Mono'; text-align:right;">${statusText}</span>
+          <span style="color:var(--accent-gold); font-size:0.75rem; font-family:'JetBrains Mono'; text-align:right;">${statusText} &rarr;</span>
         `;
         li.onclick = () => startTopic(t);
         container.appendChild(li);
       });
     }
 
-    // 4. Start Quiz & Initialize Timers
+    // 4. Start/Resume Topic Quiz
     function startTopic(topic) {
       activeTopic = topic;
-      questionsList = generateTopicBank(topic, currentTrackKey);
-      userAnswers = {};
-      currentIndex = 0;
-      qTimeSpent = {};
-      totalSeconds = 0;
-      questionSeconds = 0;
-
-      for (let i = 0; i < questionsList.length; i++) qTimeSpent[i] = 0;
+      questionsList = generateTopicBank(topic);
+      const state = getActiveTopicState(topic.id);
+      currentIndex = state.lastIndex || 0;
 
       document.getElementById('topic-badge').textContent = topic.title;
       renderPaletteBubbles();
-      loadQuestion(0);
+      loadQuestion(currentIndex);
       startTimers();
       showScreen(questionScreen);
     }
 
     function startTimers() {
       clearInterval(globalTimerInterval);
-      totalTimerVal.textContent = "00:00";
-      qTimerVal.textContent = "00:00";
+      const state = getActiveTopicState(activeTopic.id);
+      let totalSec = state.totalSeconds || 0;
+      let qSec = state.qTimes[currentIndex] || 0;
+
+      totalTimerVal.textContent = formatTime(totalSec);
+      qTimerVal.textContent = formatTime(qSec);
 
       globalTimerInterval = setInterval(() => {
-        totalSeconds++;
-        questionSeconds++;
-        qTimeSpent[currentIndex] = (qTimeSpent[currentIndex] || 0) + 1;
+        totalSec++;
+        qSec++;
+        totalTimerVal.textContent = formatTime(totalSec);
+        qTimerVal.textContent = formatTime(qSec);
 
-        totalTimerVal.textContent = formatTime(totalSeconds);
-        qTimerVal.textContent = formatTime(questionSeconds);
+        updateActiveTopicState(activeTopic.id, (tState) => {
+          tState.totalSeconds = totalSec;
+          tState.qTimes[currentIndex] = qSec;
+        });
       }, 1000);
     }
 
@@ -888,12 +930,19 @@
     // 5. Load Question
     function loadQuestion(idx) {
       currentIndex = idx;
-      questionSeconds = qTimeSpent[idx] || 0;
-      qTimerVal.textContent = formatTime(questionSeconds);
+      const state = getActiveTopicState(activeTopic.id);
+      updateActiveTopicState(activeTopic.id, (tState) => { tState.lastIndex = idx; });
 
       const q = questionsList[idx];
+      const isSubmitted = state.submitted && state.submitted[idx];
+      const selectedChoice = state.userChoices ? state.userChoices[idx] : undefined;
+
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
+
+      // Update Question Timer Display
+      const qSec = state.qTimes[idx] || 0;
+      qTimerVal.textContent = formatTime(qSec);
 
       const opts = document.getElementById('options-container');
       opts.innerHTML = '';
@@ -901,21 +950,93 @@
 
       q.options.forEach((opt, oIdx) => {
         const li = document.createElement('li');
-        li.className = `option-item ${userAnswers[idx] === oIdx ? 'selected' : ''}`;
-        li.innerHTML = `<strong style="color:var(--accent-gold); font-family:'JetBrains Mono';">${letters[oIdx]}</strong> <span>${opt}</span>`;
-        li.onclick = () => {
-          userAnswers[idx] = oIdx;
-          loadQuestion(idx);
-        };
+        li.className = 'option-item';
+        if (selectedChoice === oIdx) li.classList.add('selected');
+
+        if (isSubmitted) {
+          li.classList.add('disabled');
+          if (oIdx === q.correct) {
+            li.classList.add('correct-answer');
+          } else if (selectedChoice === oIdx && selectedChoice !== q.correct) {
+            li.classList.add('wrong-answer');
+          }
+        }
+
+        li.innerHTML = `<strong style="color:var(--accent-gold); font-family:'JetBrains Mono'; width:1.2rem;">${letters[oIdx]}</strong> <span>${opt}</span>`;
+        
+        if (!isSubmitted) {
+          li.onclick = () => {
+            updateActiveTopicState(activeTopic.id, (tState) => {
+              tState.userChoices[idx] = oIdx;
+            });
+            loadQuestion(idx);
+          };
+        }
         opts.appendChild(li);
       });
 
+      // Explanation Box and Action Button States
+      if (isSubmitted) {
+        const isCorrect = selectedChoice === q.correct;
+        instantStatusBadge.textContent = isCorrect ? '✓ CORRECT' : '✗ INCORRECT';
+        instantStatusBadge.style.color = isCorrect ? '#059669' : '#dc2626';
+
+        explanationBoxContainer.innerHTML = `
+          <div class="explanation-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div style="font-family:'JetBrains Mono'; font-weight:600; font-size:0.8rem; margin-bottom:0.35rem; color:${isCorrect ? '#059669' : '#dc2626'};">
+              ${isCorrect ? '✓ Correct Answer Selected' : '✗ Incorrect Answer'} &bull; Time: ${formatTimeVerbose(state.qTimes[idx] || 0)}
+            </div>
+            <div><strong>Explanation:</strong> ${q.exp}</div>
+          </div>
+        `;
+
+        actionBtn.disabled = false;
+        actionBtn.textContent = (idx === questionsList.length - 1) ? 'Finish & View Topics' : 'Next Question →';
+        actionBtn.onclick = () => {
+          if (idx < questionsList.length - 1) {
+            loadQuestion(idx + 1);
+          } else {
+            exitTopicPractice();
+          }
+        };
+      } else {
+        instantStatusBadge.textContent = '';
+        explanationBoxContainer.innerHTML = '';
+        
+        actionBtn.disabled = (selectedChoice === undefined);
+        actionBtn.textContent = 'Check Answer';
+        actionBtn.onclick = () => submitCurrentQuestion(idx);
+      }
+
       document.getElementById('prev-btn').disabled = (idx === 0);
-      document.getElementById('next-btn').textContent = (idx === questionsList.length - 1) ? 'Submit & Review' : 'Next →';
       updatePaletteBubbles();
     }
 
-    // Palette Logic
+    // 6. Submit Individual Question Immediately
+    function submitCurrentQuestion(idx) {
+      const state = getActiveTopicState(activeTopic.id);
+      const userChoice = state.userChoices[idx];
+      if (userChoice === undefined) return;
+
+      updateActiveTopicState(activeTopic.id, (tState, rootData) => {
+        tState.submitted[idx] = true;
+        
+        // Log to Activity Log Table
+        const now = new Date();
+        rootData.logs.unshift({
+          date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+          track: currentTrackKey === 'gate' ? 'GATE CS' : 'Placement',
+          topic: activeTopic.title,
+          qNum: idx + 1,
+          isCorrect: (userChoice === questionsList[idx].correct)
+        });
+        if (rootData.logs.length > 50) rootData.logs.pop();
+      });
+
+      loadQuestion(idx);
+    }
+
+    // 7. Palette Logic
     function renderPaletteBubbles() {
       bubbleGrid.innerHTML = '';
       questionsList.forEach((_, idx) => {
@@ -932,10 +1053,14 @@
     }
 
     function updatePaletteBubbles() {
+      const state = getActiveTopicState(activeTopic.id);
       const bubbles = bubbleGrid.children;
       for (let i = 0; i < bubbles.length; i++) {
         bubbles[i].className = 'q-bubble';
-        if (userAnswers[i] !== undefined) bubbles[i].classList.add('answered');
+        if (state.submitted && state.submitted[i]) {
+          const isCorrect = (state.userChoices[i] === questionsList[i].correct);
+          bubbles[i].classList.add(isCorrect ? 'correct' : 'wrong');
+        }
         if (i === currentIndex) bubbles[i].classList.add('current');
       }
     }
@@ -949,183 +1074,106 @@
     document.getElementById('close-palette-btn').onclick = () => togglePalette(false);
     overlay.onclick = () => togglePalette(false);
 
-    // Navigation & Exit Controls
     document.getElementById('prev-btn').onclick = () => { if (currentIndex > 0) loadQuestion(currentIndex - 1); };
-    document.getElementById('next-btn').onclick = () => {
-      if (currentIndex < questionsList.length - 1) {
-        loadQuestion(currentIndex + 1);
-      } else {
-        submitTest();
-      }
-    };
-    
-    document.getElementById('submit-test-btn').onclick = () => {
-      if (confirm("Are you sure you want to submit your test now?")) submitTest();
-    };
 
-    // Back / Exit Button During Test
-    document.getElementById('exit-test-btn').onclick = () => {
-      if (confirm("Leave this test? Unsubmitted progress in this session will be discarded.")) {
-        stopTimers();
-        renderTopics(TRACKS[currentTrackKey].topics);
-        showScreen(topicsScreen);
+    // Reset Topic Progress
+    document.getElementById('reset-topic-btn').onclick = () => {
+      if (confirm(`Reset all saved progress for "${activeTopic.title}"?`)) {
+        updateActiveTopicState(activeTopic.id, (tState) => {
+          tState.lastIndex = 0;
+          tState.totalSeconds = 0;
+          tState.qTimes = {};
+          tState.userChoices = {};
+          tState.submitted = {};
+        });
+        loadQuestion(0);
       }
     };
 
-    // 6. Submit and Save Test
-    function submitTest() {
+    // Exit Topic Button
+    function exitTopicPractice() {
       stopTimers();
-
-      let correct = 0;
-      let skipped = 0;
-      let wrong = 0;
-      const review = document.getElementById('review-list');
-      review.innerHTML = '';
-
-      questionsList.forEach((q, i) => {
-        const userChoice = userAnswers[i];
-        const spent = qTimeSpent[i] || 0;
-
-        if (userChoice === undefined) {
-          skipped++;
-        } else if (userChoice === q.correct) {
-          correct++;
-        } else {
-          wrong++;
-        }
-
-        const isCorrect = userChoice === q.correct;
-        const div = document.createElement('div');
-        div.style.cssText = "padding:1rem 0; border-bottom:1px solid var(--border-line);";
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-            <span style="font-family:'JetBrains Mono'; font-size:0.75rem; color:${userChoice === undefined ? '#94a3b8' : isCorrect ? '#34d399' : '#f87171'}; font-weight:bold;">
-              Q${i+1}: ${userChoice === undefined ? 'SKIPPED' : isCorrect ? 'CORRECT' : 'INCORRECT'}
-            </span>
-            <span style="font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--text-muted);">
-              Time: ${formatTimeVerbose(spent)}
-            </span>
-          </div>
-          <p style="margin: 0.35rem 0;">${q.q}</p>
-          <div style="font-size:0.85rem; color:var(--text-muted);">
-            Correct Answer: <strong>${q.options[q.correct]}</strong>
-          </div>
-        `;
-        review.appendChild(div);
-      });
-
-      const scorePct = Math.round((correct / questionsList.length) * 100);
-
-      // Save to History
-      const history = getUserHistory();
-      if (!history.topicStats[activeTopic.id]) {
-        history.topicStats[activeTopic.id] = {
-          topicTitle: activeTopic.title,
-          track: currentTrackKey === 'gate' ? 'GATE CS' : 'Placement',
-          bestPct: scorePct,
-          attempts: 1
-        };
-      } else {
-        history.topicStats[activeTopic.id].attempts += 1;
-        history.topicStats[activeTopic.id].bestPct = Math.max(history.topicStats[activeTopic.id].bestPct, scorePct);
-      }
-
-      const now = new Date();
-      history.logs.unshift({
-        date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-        topic: activeTopic.title,
-        track: currentTrackKey === 'gate' ? 'GATE CS' : 'Placement',
-        score: `${correct}/${questionsList.length}`,
-        pct: scorePct,
-        duration: formatTimeVerbose(totalSeconds),
-        totalSeconds: totalSeconds,
-        correct,
-        wrong,
-        skipped
-      });
-
-      saveUserHistory(history);
-
-      document.getElementById('score-summary').textContent = `Score: ${correct} / ${questionsList.length} (${scorePct}%)`;
-      document.getElementById('time-summary').textContent = `Total Time Elapsed: ${formatTimeVerbose(totalSeconds)} \u2022 Average: ${Math.round(totalSeconds / questionsList.length)}s per question`;
-      showScreen(resultsScreen);
-    }
-
-    document.getElementById('back-to-topics').onclick = () => {
       renderTopics(TRACKS[currentTrackKey].topics);
       showScreen(topicsScreen);
-    };
+    }
+    document.getElementById('exit-topic-btn').onclick = exitTopicPractice;
 
-    // 7. Dashboard Renderer
+    // 8. Dashboard Renderer
     function renderDashboard() {
-      const history = getUserHistory();
-      document.getElementById('dash-user-title').textContent = `${currentUser.toUpperCase()} \u2014 ATTEMPT HISTORY & ANALYTICS`;
+      const data = getStoredUserData();
+      document.getElementById('dash-user-title').textContent = `${currentUser.toUpperCase()} \u2014 LIVE ATTEMPT HISTORY & ANALYTICS`;
 
-      const totalTests = history.logs.length;
-      let totalQs = 0;
+      let totalAnswered = 0;
       let totalCorrect = 0;
-      let bestSubject = { name: "None", pct: -1 };
+      let totalSecAll = 0;
 
-      history.logs.forEach(log => {
-        totalQs += (log.correct + log.wrong);
-        totalCorrect += log.correct;
-      });
-
-      Object.values(history.topicStats).forEach(t => {
-        if (t.bestPct > bestSubject.pct) {
-          bestSubject = { name: t.topicTitle, pct: t.bestPct };
-        }
-      });
-
-      const overallAcc = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
-
-      document.getElementById('stat-total-tests').textContent = totalTests;
-      document.getElementById('stat-total-qs').textContent = totalQs;
-      document.getElementById('stat-overall-acc').textContent = `${overallAcc}%`;
-      document.getElementById('stat-top-subject').textContent = bestSubject.name !== "None" ? `${bestSubject.name} (${bestSubject.pct}%)` : "None";
-
-      // Render Mastery Bars
       const barsContainer = document.getElementById('mastery-bars-container');
       barsContainer.innerHTML = '';
-      const statsList = Object.values(history.topicStats);
+      let hasAnyData = false;
 
-      if (statsList.length === 0) {
-        barsContainer.innerHTML = '<div style="font-family:\'JetBrains Mono\'; color:var(--text-muted); font-size:0.85rem; padding: 1rem 0;">No subjects attempted yet. Complete a quiz to track mastery.</div>';
-      } else {
-        statsList.forEach(stat => {
-          const div = document.createElement('div');
-          div.className = 'history-card-row';
-          div.innerHTML = `
-            <div class="history-row-header">
-              <div class="history-subject-name">${stat.topicTitle} <span class="tag-track" style="font-size:0.65rem; margin-left:0.4rem;">${stat.track}</span></div>
-              <div class="history-score-stat">
-                ${stat.bestPct}% best <span>(${stat.attempts} attempt${stat.attempts > 1 ? 's' : ''})</span>
+      // Calculate across all tracks
+      ['gate', 'placement'].forEach(tKey => {
+        TRACKS[tKey].topics.forEach(tObj => {
+          const state = data.topics[tObj.id];
+          if (state && state.submitted && Object.keys(state.submitted).length > 0) {
+            hasAnyData = true;
+            const submittedCount = Object.keys(state.submitted).length;
+            totalAnswered += submittedCount;
+            totalSecAll += (state.totalSeconds || 0);
+
+            const bank = generateTopicBank(tObj);
+            let correct = 0;
+            Object.keys(state.submitted).forEach(qIdx => {
+              if (state.userChoices[qIdx] === bank[qIdx].correct) correct++;
+            });
+            totalCorrect += correct;
+
+            const pct = Math.round((correct / submittedCount) * 100);
+
+            const div = document.createElement('div');
+            div.className = 'history-card-row';
+            div.innerHTML = `
+              <div class="history-row-header">
+                <div class="history-subject-name">${tObj.title} <span class="tag-track" style="font-size:0.65rem; margin-left:0.4rem;">${tKey === 'gate' ? 'GATE CS' : 'Placement'}</span></div>
+                <div class="history-score-stat">
+                  ${pct}% acc <span>(${submittedCount}/150 answered &bull; ${formatTimeVerbose(state.totalSeconds || 0)})</span>
+                </div>
               </div>
-            </div>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill" style="width: ${stat.bestPct}%;"></div>
-            </div>
-          `;
-          barsContainer.appendChild(div);
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: ${pct}%;"></div>
+              </div>
+            `;
+            barsContainer.appendChild(div);
+          }
         });
+      });
+
+      if (!hasAnyData) {
+        barsContainer.innerHTML = '<div style="font-family:\'JetBrains Mono\'; color:var(--text-muted); font-size:0.85rem; padding: 1rem 0;">No questions answered yet. Check answers to build analytics.</div>';
       }
 
-      // Render Detailed History Log Table
+      const overallAcc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById('stat-total-answered').textContent = totalAnswered;
+      document.getElementById('stat-total-correct').textContent = totalCorrect;
+      document.getElementById('stat-overall-acc').textContent = `${overallAcc}%`;
+      document.getElementById('stat-total-time').textContent = formatTimeVerbose(totalSecAll);
+
+      // Render Activity Log Table
       const tbody = document.getElementById('history-log-tbody');
       tbody.innerHTML = '';
 
-      if (history.logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted); text-align:center; padding:1.5rem;">No test logs available yet.</td></tr>';
+      if (!data.logs || data.logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:1.5rem;">No activity recorded yet.</td></tr>';
       } else {
-        history.logs.forEach(log => {
+        data.logs.forEach(log => {
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td style="color:var(--text-muted);">${log.date}</td>
             <td><span class="tag-track">${log.track}</span></td>
             <td style="font-weight:600; color:var(--text-main);">${log.topic}</td>
-            <td>${log.score} <span style="color:var(--text-muted); font-size:0.75rem;">(✓${log.correct} ✗${log.wrong})</span></td>
-            <td style="color:var(--text-muted);">${log.duration || 'N/A'}</td>
-            <td style="color:var(--accent-gold); font-weight:600;">${log.pct}%</td>
+            <td>Question ${log.qNum}</td>
+            <td style="color:${log.isCorrect ? '#059669' : '#dc2626'}; font-weight:600;">${log.isCorrect ? '✓ CORRECT' : '✗ INCORRECT'}</td>
           `;
           tbody.appendChild(tr);
         });
@@ -1134,9 +1182,9 @@
       showScreen(dashboardScreen);
     }
 
+    // Dashboard Buttons
     document.getElementById('open-dash-btn-track').onclick = renderDashboard;
     document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
-    document.getElementById('goto-dashboard-btn').onclick = renderDashboard;
     document.getElementById('close-dash-btn').onclick = () => {
       renderTopics(TRACKS[currentTrackKey].topics);
       showScreen(topicsScreen);
