@@ -166,6 +166,26 @@
     }
     .btn-outline:hover { border-color: var(--accent-gold); }
 
+    .btn-bookmark {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+    }
+    .btn-bookmark.active {
+      border-color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-gold);
+    }
+
     /* Screen 1: Login */
     #login-screen { max-width: 580px; }
     input[type="text"] {
@@ -432,6 +452,7 @@
     .q-bubble {
       aspect-ratio: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       border-radius: 6px;
@@ -442,10 +463,18 @@
       font-weight: 600;
       cursor: pointer;
       border: 1.5px solid transparent;
+      position: relative;
     }
     .q-bubble.correct { background: var(--bubble-correct); color: #fff; }
     .q-bubble.wrong { background: var(--bubble-wrong); color: #fff; }
     .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); }
+    .q-bubble .star-tag {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 0.65rem;
+      line-height: 1;
+    }
 
     /* Dashboard & Analytics */
     #dashboard-screen, #logs-screen { max-width: 860px; }
@@ -516,7 +545,7 @@
       <button class="btn-outline" style="padding: 0.2rem 0.5rem;" id="close-palette-btn">✕</button>
     </div>
     <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom: 0.75rem; font-family: 'JetBrains Mono', monospace;">
-      🟢 Correct &nbsp; 🔴 Incorrect &nbsp; ⚪ Unchecked &nbsp; 🟡 Current
+      🟢 Correct &nbsp; 🔴 Incorrect &nbsp; ⚪ Unchecked &nbsp; ⭐ Bookmarked
     </div>
     <div class="bubble-grid" id="bubble-grid"></div>
   </aside>
@@ -611,6 +640,7 @@
       </div>
 
       <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="btn-bookmark" id="bookmark-btn">☆ Bookmark</button>
         <button class="palette-toggle-btn" id="open-palette-btn">Questions (1–150)</button>
         <button class="btn-outline" style="padding: 0.45rem 0.75rem;" id="reset-topic-btn">↺ Reset</button>
       </div>
@@ -624,7 +654,7 @@
       <div id="instant-status-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:600;"></div>
     </div>
 
-    <div id="expected-time-container"></div>
+    <div><span class="expected-time-pill">⏱ Expected Time: 1min 30sec</span></div>
     <div class="question-statement" id="question-text">Loading question...</div>
     <ul class="options-list" id="options-container"></ul>
 
@@ -755,15 +785,15 @@
 
     const SEED_QUESTIONS = {
       "ds": [
-        { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1, exp: "Summing sift-down costs over all levels yields a geometric series bounded by O(n).", expectedSec: 90 },
-        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2, exp: "Subtree sizes enable O(1) branching choices along a single tree path of height h.", expectedSec: 120 }
+        { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1, exp: "Summing sift-down costs over all levels yields a geometric series bounded by O(n)." },
+        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2, exp: "Subtree sizes enable O(1) branching choices along a single tree path of height h." }
       ],
       "algo": [
-        { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0, exp: "Median of medians guarantees balanced partitions, solving to T(n) = O(n).", expectedSec: 90 },
-        { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0, exp: "Relaxing all edges V times gives an asymptotic time complexity of O(V * E).", expectedSec: 75 }
+        { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0, exp: "Median of medians guarantees balanced partitions, solving to T(n) = O(n)." },
+        { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0, exp: "Relaxing all edges V times gives an asymptotic time complexity of O(V * E)." }
       ],
       "dsa-interview": [
-        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0, exp: "A Doubly Linked List paired with a Hash Map offers O(1) lookup, insertion, and deletion.", expectedSec: 60 }
+        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0, exp: "A Doubly Linked List paired with a Hash Map offers O(1) lookup, insertion, and deletion." }
       ]
     };
 
@@ -773,7 +803,6 @@
       while (bank.length < 150) {
         const num = bank.length + 1;
         const optLetter = ['A','B','C','D'][num % 4];
-        const defaultTimes = [60, 90, 120, 75];
         bank.push({
           q: `[${topic.title} - Question ${num}]: Which of the following statements represents standard academic and industry best practice for ${topic.title}?`,
           options: [
@@ -783,8 +812,7 @@
             `None of the above statements are valid.`
           ],
           correct: (num % 4),
-          exp: `For ${topic.title}, option ${optLetter} is established by standard textbook theory and optimal algorithm design principles.`,
-          expectedSec: defaultTimes[num % defaultTimes.length]
+          exp: `For ${topic.title}, option ${optLetter} is established by standard textbook theory and optimal algorithm design principles.`
         });
       }
       return bank;
@@ -833,7 +861,8 @@
           totalSeconds: 0,
           qTimes: {},
           userChoices: {},
-          submitted: {}
+          submitted: {},
+          bookmarks: {}
         };
       }
       return data.topics[topicId];
@@ -847,7 +876,8 @@
           totalSeconds: 0,
           qTimes: {},
           userChoices: {},
-          submitted: {}
+          submitted: {},
+          bookmarks: {}
         };
       }
       mutatorFn(data.topics[topicId], data);
@@ -868,7 +898,7 @@
 
     const totalTimerVal = document.getElementById('total-timer-val');
     const qTimerVal = document.getElementById('q-timer-val');
-    const expectedTimeContainer = document.getElementById('expected-time-container');
+    const bookmarkBtn = document.getElementById('bookmark-btn');
     const actionBtn = document.getElementById('action-btn');
     const skipBtn = document.getElementById('skip-btn');
     const explanationBoxContainer = document.getElementById('explanation-box-container');
@@ -998,12 +1028,19 @@
       const q = questionsList[idx];
       const isSubmitted = state.submitted && state.submitted[idx];
       const selectedChoice = state.userChoices ? state.userChoices[idx] : undefined;
+      const isBookmarked = state.bookmarks && state.bookmarks[idx];
 
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
-      // Expected time badge
-      expectedTimeContainer.innerHTML = `<span class="expected-time-pill">⏱ Expected Time: ${q.expectedSec || 90}s</span>`;
+      // Update Bookmark Button state
+      if (isBookmarked) {
+        bookmarkBtn.classList.add('active');
+        bookmarkBtn.innerHTML = '★ Bookmarked';
+      } else {
+        bookmarkBtn.classList.remove('active');
+        bookmarkBtn.innerHTML = '☆ Bookmark';
+      }
 
       totalTimerVal.textContent = formatTime(state.totalSeconds || 0);
       qTimerVal.textContent = formatTime(state.qTimes[idx] || 0);
@@ -1089,6 +1126,16 @@
       updatePaletteBubbles();
     }
 
+    // Toggle Bookmark
+    bookmarkBtn.onclick = () => {
+      if (!activeTopic) return;
+      updateActiveTopicState(activeTopic.id, (tState) => {
+        if (!tState.bookmarks) tState.bookmarks = {};
+        tState.bookmarks[currentIndex] = !tState.bookmarks[currentIndex];
+      });
+      loadQuestion(currentIndex);
+    };
+
     // 6. Submit Question
     function submitCurrentQuestion(idx) {
       const state = getActiveTopicState(activeTopic.id);
@@ -1118,7 +1165,7 @@
       questionsList.forEach((_, idx) => {
         const b = document.createElement('div');
         b.className = 'q-bubble';
-        b.textContent = idx + 1;
+        b.innerHTML = `<span class="q-num">${idx + 1}</span>`;
         b.onclick = () => {
           loadQuestion(idx);
           togglePalette(false);
@@ -1133,6 +1180,10 @@
       const bubbles = bubbleGrid.children;
       for (let i = 0; i < bubbles.length; i++) {
         bubbles[i].className = 'q-bubble';
+        const isBookmarked = state.bookmarks && state.bookmarks[i];
+        
+        bubbles[i].innerHTML = `<span class="q-num">${i + 1}</span>${isBookmarked ? '<span class="star-tag">⭐</span>' : ''}`;
+
         if (state.submitted && state.submitted[i]) {
           const isCorrect = (state.userChoices[i] === questionsList[i].correct);
           bubbles[i].classList.add(isCorrect ? 'correct' : 'wrong');
@@ -1154,13 +1205,14 @@
 
     // Reset Topic Progress
     document.getElementById('reset-topic-btn').onclick = () => {
-      if (confirm(`Reset all saved progress for "${activeTopic.title}"?`)) {
+      if (confirm(`Reset all saved progress and bookmarks for "${activeTopic.title}"?`)) {
         updateActiveTopicState(activeTopic.id, (tState) => {
           tState.lastIndex = 0;
           tState.totalSeconds = 0;
           tState.qTimes = {};
           tState.userChoices = {};
           tState.submitted = {};
+          tState.bookmarks = {};
         });
         loadQuestion(0);
       }
