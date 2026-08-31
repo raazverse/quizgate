@@ -118,19 +118,9 @@
     .user-nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.6rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
-    }
-
-    .user-nav-actions button {
-      background: none;
-      border: none;
-      color: var(--accent-gold);
-      text-decoration: underline;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: inherit;
     }
 
     .btn-gold {
@@ -281,14 +271,15 @@
 
     .palette-toggle-btn {
       background: var(--card-bg);
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold);
+      border: 1px solid var(--border-line);
+      color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       padding: 0.45rem 0.9rem;
       border-radius: 4px;
       cursor: pointer;
     }
+    .palette-toggle-btn:hover { border-color: var(--accent-gold); }
 
     .question-statement {
       font-size: 1.15rem;
@@ -325,7 +316,6 @@
       pointer-events: none;
     }
 
-    /* Inline Explanation Box */
     .explanation-box {
       background: rgba(255, 255, 255, 0.03);
       border-left: 3px solid var(--accent-gold);
@@ -351,8 +341,13 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
+    .quiz-actions-right {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
 
-    /* Question Palette */
+    /* Question Drawer */
     .palette-overlay {
       position: fixed;
       inset: 0;
@@ -475,11 +470,11 @@
     <button class="theme-toggle-btn" id="theme-btn">☀️ Theme</button>
   </div>
 
-  <!-- Question Palette Drawer -->
+  <!-- Question List Drawer -->
   <div class="palette-overlay" id="palette-overlay"></div>
   <aside class="palette-drawer" id="palette-drawer">
     <div class="palette-header">
-      <span>Question Palette</span>
+      <span>Questions (1–150)</span>
       <button class="btn-outline" style="padding: 0.2rem 0.5rem;" id="close-palette-btn">✕</button>
     </div>
     <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom: 0.75rem; font-family: 'JetBrains Mono', monospace;">
@@ -510,8 +505,9 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <span id="user-display-track">Student</span> &mdash; 
-        <button id="open-dash-btn-track">view dashboard</button>
+        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="open-dash-btn-track">
+          <span id="user-display-track">Student</span> Dashboard
+        </button>
       </div>
     </header>
 
@@ -553,8 +549,10 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <button id="open-dash-btn-topics">📊 Dashboard</button>
-        <button id="back-to-tracks-btn" style="text-decoration: none; border: 1px solid var(--border-line); padding: 0.3rem 0.6rem; border-radius: 4px;">&larr; Tracks</button>
+        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="open-dash-btn-topics">
+          <span id="user-display-topics">Student</span> Dashboard
+        </button>
+        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="back-to-tracks-btn">&larr; Tracks</button>
       </div>
     </header>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
@@ -566,7 +564,7 @@
     <ul class="topic-list" id="topic-container"></ul>
   </main>
 
-  <!-- 4. ACTIVE QUESTION VIEW WITH INSTANT FEEDBACK -->
+  <!-- 4. ACTIVE QUESTION VIEW -->
   <main class="card hidden" id="question-screen">
     <div class="header" style="margin-bottom: 1.25rem;">
       <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="exit-topic-btn">&larr; Exit Topic</button>
@@ -577,7 +575,7 @@
       </div>
 
       <div style="display:flex; gap:0.5rem; align-items:center;">
-        <button class="palette-toggle-btn" id="open-palette-btn">📑 Palette</button>
+        <button class="palette-toggle-btn" id="open-palette-btn">Questions (1–150)</button>
         <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="reset-topic-btn">↺ Reset</button>
       </div>
     </div>
@@ -593,12 +591,14 @@
     <div class="question-statement" id="question-text">Loading question...</div>
     <ul class="options-list" id="options-container"></ul>
 
-    <!-- Instant Feedback / Explanation Box -->
     <div id="explanation-box-container"></div>
 
     <div class="quiz-actions">
       <button class="btn-outline" id="prev-btn">&larr; Previous</button>
-      <button class="btn-gold" id="action-btn" disabled>Check Answer</button>
+      <div class="quiz-actions-right">
+        <button class="btn-outline" id="skip-btn">Skip &rarr;</button>
+        <button class="btn-gold" id="action-btn" disabled>Check Answer</button>
+      </div>
     </div>
   </main>
 
@@ -613,7 +613,7 @@
     </header>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="dash-user-title">
-      USER &mdash; ATTEMPT HISTORY &amp; ANALYTICS
+      USER &mdash; LIVE ATTEMPT HISTORY &amp; ANALYTICS
     </div>
     <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Live Performance Overview</h2>
 
@@ -745,19 +745,20 @@
     let globalTimerInterval = null;
 
     function formatTime(sec) {
-      const m = Math.floor(sec / 60).toString().padStart(2, '0');
-      const s = (sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60).toString().padStart(2, '0');
+      const rem = (s % 60).toString().padStart(2, '0');
+      return `${m}:${rem}`;
     }
 
     function formatTimeVerbose(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      if (m === 0) return `${s}s`;
-      return `${m}m ${s}s`;
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      if (m === 0) return `${rem}s`;
+      return `${m}m ${rem}s`;
     }
 
-    // Persistence Store
     function getStoredUserData() {
       if (!currentUser) return { topics: {}, logs: [] };
       const raw = localStorage.getItem(`quizgate_state_${currentUser}`);
@@ -775,9 +776,9 @@
         data.topics[topicId] = {
           lastIndex: 0,
           totalSeconds: 0,
-          qTimes: {},        // { [qIndex]: seconds }
-          userChoices: {},   // { [qIndex]: selectedOptionIndex }
-          submitted: {}      // { [qIndex]: true }
+          qTimes: {},
+          userChoices: {},
+          submitted: {}
         };
       }
       return data.topics[topicId];
@@ -812,6 +813,7 @@
     const totalTimerVal = document.getElementById('total-timer-val');
     const qTimerVal = document.getElementById('q-timer-val');
     const actionBtn = document.getElementById('action-btn');
+    const skipBtn = document.getElementById('skip-btn');
     const explanationBoxContainer = document.getElementById('explanation-box-container');
     const instantStatusBadge = document.getElementById('instant-status-badge');
 
@@ -822,8 +824,14 @@
       screen.classList.remove('hidden');
     }
 
+    function updateNavUsernames() {
+      const name = currentUser || "Student";
+      document.getElementById('user-display-track').textContent = name;
+      document.getElementById('user-display-topics').textContent = name;
+    }
+
     if (currentUser) {
-      document.getElementById('user-display-track').textContent = currentUser;
+      updateNavUsernames();
       showScreen(tracksScreen);
     }
 
@@ -834,7 +842,7 @@
       if (!val) return;
       currentUser = val;
       localStorage.setItem('quizgate_active_user', currentUser);
-      document.getElementById('user-display-track').textContent = currentUser;
+      updateNavUsernames();
       showScreen(tracksScreen);
     });
 
@@ -852,7 +860,7 @@
 
     document.getElementById('back-to-tracks-btn').onclick = () => showScreen(tracksScreen);
 
-    // 3. Render Topics List with Real-Time Progress
+    // 3. Render Topics List
     function renderTopics(topics) {
       const container = document.getElementById('topic-container');
       container.innerHTML = '';
@@ -903,22 +911,19 @@
 
     function startTimers() {
       clearInterval(globalTimerInterval);
-      const state = getActiveTopicState(activeTopic.id);
-      let totalSec = state.totalSeconds || 0;
-      let qSec = state.qTimes[currentIndex] || 0;
-
-      totalTimerVal.textContent = formatTime(totalSec);
-      qTimerVal.textContent = formatTime(qSec);
 
       globalTimerInterval = setInterval(() => {
-        totalSec++;
-        qSec++;
-        totalTimerVal.textContent = formatTime(totalSec);
-        qTimerVal.textContent = formatTime(qSec);
+        if (!activeTopic) return;
+        const state = getActiveTopicState(activeTopic.id);
+        const newTotal = (state.totalSeconds || 0) + 1;
+        const newQTime = (state.qTimes[currentIndex] || 0) + 1;
+
+        totalTimerVal.textContent = formatTime(newTotal);
+        qTimerVal.textContent = formatTime(newQTime);
 
         updateActiveTopicState(activeTopic.id, (tState) => {
-          tState.totalSeconds = totalSec;
-          tState.qTimes[currentIndex] = qSec;
+          tState.totalSeconds = newTotal;
+          tState.qTimes[currentIndex] = newQTime;
         });
       }, 1000);
     }
@@ -940,9 +945,9 @@
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
-      // Update Question Timer Display
-      const qSec = state.qTimes[idx] || 0;
-      qTimerVal.textContent = formatTime(qSec);
+      // Update timer displays immediately
+      totalTimerVal.textContent = formatTime(state.totalSeconds || 0);
+      qTimerVal.textContent = formatTime(state.qTimes[idx] || 0);
 
       const opts = document.getElementById('options-container');
       opts.innerHTML = '';
@@ -984,14 +989,14 @@
         explanationBoxContainer.innerHTML = `
           <div class="explanation-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
             <div style="font-family:'JetBrains Mono'; font-weight:600; font-size:0.8rem; margin-bottom:0.35rem; color:${isCorrect ? '#059669' : '#dc2626'};">
-              ${isCorrect ? '✓ Correct Answer Selected' : '✗ Incorrect Answer'} &bull; Time: ${formatTimeVerbose(state.qTimes[idx] || 0)}
+              ${isCorrect ? '✓ Correct Answer Selected' : '✗ Incorrect Answer'} &bull; Time Spent: ${formatTimeVerbose(state.qTimes[idx] || 0)}
             </div>
             <div><strong>Explanation:</strong> ${q.exp}</div>
           </div>
         `;
 
         actionBtn.disabled = false;
-        actionBtn.textContent = (idx === questionsList.length - 1) ? 'Finish & View Topics' : 'Next Question →';
+        actionBtn.textContent = (idx === questionsList.length - 1) ? 'Finish Topic →' : 'Next Question →';
         actionBtn.onclick = () => {
           if (idx < questionsList.length - 1) {
             loadQuestion(idx + 1);
@@ -999,6 +1004,7 @@
             exitTopicPractice();
           }
         };
+        skipBtn.style.display = 'none';
       } else {
         instantStatusBadge.textContent = '';
         explanationBoxContainer.innerHTML = '';
@@ -1006,6 +1012,13 @@
         actionBtn.disabled = (selectedChoice === undefined);
         actionBtn.textContent = 'Check Answer';
         actionBtn.onclick = () => submitCurrentQuestion(idx);
+
+        skipBtn.style.display = (idx === questionsList.length - 1) ? 'none' : 'inline-flex';
+        skipBtn.onclick = () => {
+          if (idx < questionsList.length - 1) {
+            loadQuestion(idx + 1);
+          }
+        };
       }
 
       document.getElementById('prev-btn').disabled = (idx === 0);
@@ -1021,7 +1034,6 @@
       updateActiveTopicState(activeTopic.id, (tState, rootData) => {
         tState.submitted[idx] = true;
         
-        // Log to Activity Log Table
         const now = new Date();
         rootData.logs.unshift({
           date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
@@ -1036,7 +1048,7 @@
       loadQuestion(idx);
     }
 
-    // 7. Palette Logic
+    // 7. Drawer Logic
     function renderPaletteBubbles() {
       bubbleGrid.innerHTML = '';
       questionsList.forEach((_, idx) => {
@@ -1111,7 +1123,6 @@
       barsContainer.innerHTML = '';
       let hasAnyData = false;
 
-      // Calculate across all tracks
       ['gate', 'placement'].forEach(tKey => {
         TRACKS[tKey].topics.forEach(tObj => {
           const state = data.topics[tObj.id];
@@ -1182,7 +1193,6 @@
       showScreen(dashboardScreen);
     }
 
-    // Dashboard Buttons
     document.getElementById('open-dash-btn-track').onclick = renderDashboard;
     document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
     document.getElementById('close-dash-btn').onclick = () => {
