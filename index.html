@@ -133,7 +133,6 @@
       color: var(--accent-gold);
     }
 
-    /* Fixed Consistent Standardized Buttons */
     .btn-gold {
       background-color: var(--accent-gold);
       color: #080a0f;
@@ -181,6 +180,16 @@
       font-size: 0.8rem;
     }
 
+    .btn-pyq-toggle {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.08);
+      font-weight: 600;
+    }
+    .btn-pyq-toggle:hover {
+      background: rgba(245, 158, 11, 0.18);
+    }
+
     .btn-logout {
       color: #f87171;
       border-color: rgba(239, 68, 68, 0.4);
@@ -190,7 +199,7 @@
       background: rgba(239, 68, 68, 0.1);
     }
 
-    /* Meta Row (Expected Time & Bookmark) */
+    /* Meta Row */
     .question-meta-row {
       display: flex;
       justify-content: space-between;
@@ -260,22 +269,21 @@
     }
     input[type="text"]:focus { border-bottom-color: var(--accent-gold); }
 
-    /* Screen 2: Track Select (3 Track Cards) */
-    #tracks-screen { max-width: 820px; }
+    /* Screen 2: Track Select */
+    #tracks-screen { max-width: 780px; }
     .track-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.5rem;
       margin-top: 1.5rem;
     }
     @media (min-width: 640px) {
       .track-grid { grid-template-columns: 1fr 1fr; }
-      .track-grid .full-span { grid-column: span 2; }
     }
     .track-card {
       border: 1.5px solid var(--border-line);
       border-radius: 12px;
-      padding: 1.5rem;
+      padding: 1.75rem 1.5rem;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
@@ -298,13 +306,13 @@
     }
     .track-title {
       font-family: 'Source Serif 4', serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
       color: var(--text-main);
     }
     .track-desc {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 1.25rem;
@@ -316,7 +324,7 @@
       font-weight: 600;
     }
 
-    /* Screen 3: Topics & Papers List */
+    /* Screen 3: Topics List */
     .topic-list {
       list-style: none;
       display: grid;
@@ -472,7 +480,7 @@
       top: 0;
       right: -440px;
       width: 100%;
-      max-width: 390px;
+      max-width: 380px;
       height: 100vh;
       background-color: var(--drawer-bg);
       border-left: 1px solid var(--card-border);
@@ -647,7 +655,7 @@
   <div class="palette-overlay" id="palette-overlay"></div>
   <aside class="palette-drawer" id="palette-drawer">
     <div class="palette-header">
-      <span style="font-weight: 600;" id="palette-header-title">Questions Navigation</span>
+      <span style="font-weight: 600;">Questions Navigation</span>
       <button class="btn-outline btn-header-small" id="close-palette-btn">✕</button>
     </div>
 
@@ -658,7 +666,7 @@
     <div class="palette-legend-bar">
       <div>🟢 Correct: <strong id="pal-count-correct" style="color:#059669;">0</strong></div>
       <div>🔴 Incorrect: <strong id="pal-count-wrong" style="color:#dc2626;">0</strong></div>
-      <div>⚪ Unchecked: <strong id="pal-count-unchecked" style="color:var(--text-muted);">65</strong></div>
+      <div>⚪ Unchecked: <strong id="pal-count-unchecked" style="color:var(--text-muted);">0</strong></div>
       <div>⭐ Bookmarked: <strong id="pal-count-starred" style="color:var(--accent-gold);">0</strong></div>
     </div>
 
@@ -698,45 +706,31 @@
     <h2 style="font-family: 'Source Serif 4', serif; font-size: 1.8rem; margin: 0.4rem 0 1rem;">Select Preparation Track</h2>
 
     <div class="track-grid">
-      <!-- Track 1: Topic Practice -->
       <div class="track-card" id="gate-track-btn">
         <div>
-          <div class="track-badge">Topic Wise</div>
-          <div class="track-title">GATE CS Topics</div>
+          <div class="track-badge">Competitive Exam</div>
+          <div class="track-title">GATE CS Prep</div>
           <div class="track-desc">
-            Core Computer Science, Engineering Mathematics, Discrete Math, Algorithms, OS, DBMS, TOC, and Networks.
+            Core Computer Science, Engineering Mathematics, Discrete Math, Algorithms, OS, DBMS, TOC, Networks &amp; 30 Years PYQ Papers.
           </div>
         </div>
-        <div class="track-meta">13 Subjects &bull; 150 Qs each &rarr;</div>
+        <div class="track-meta">13 Subjects &bull; 30+ PYQ Papers &rarr;</div>
       </div>
 
-      <!-- Track 2: Placement Prep -->
       <div class="track-card" id="placement-track-btn">
         <div>
           <div class="track-badge">Campus &amp; Industry</div>
           <div class="track-title">Placement Prep</div>
           <div class="track-desc">
-            DSA Coding Concepts, System Design, SQL Queries, OOPS &amp; Java/C++, Aptitude, Logical Reasoning &amp; Core CS.
+            DSA Coding Concepts, System Design, SQL Queries, OOPS &amp; Java/C++, Aptitude, Logical Reasoning &amp; Core CS MCQs.
           </div>
         </div>
         <div class="track-meta">10 Modules &bull; 150 Qs each &rarr;</div>
       </div>
-
-      <!-- Track 3: 30 Years PYQ Papers -->
-      <div class="track-card full-span" id="pyq-track-btn" style="border-color: rgba(245, 158, 11, 0.35);">
-        <div>
-          <div class="track-badge">Full Mock Exam Pattern</div>
-          <div class="track-title">GATE CS PYQ Papers (1995–2026)</div>
-          <div class="track-desc">
-            Complete 30 Years past question papers formatted with exact GATE blueprint: <strong>Aptitude (15 Marks) + Core CS (85 Marks) = 65 Questions (100 Marks)</strong> with 3-Hour countdown timer.
-          </div>
-        </div>
-        <div class="track-meta">32 Full Papers &bull; 65 Qs (100 Marks) &bull; 3 Hours &rarr;</div>
-      </div>
     </div>
   </main>
 
-  <!-- 3. TOPICS & PAPERS LIST -->
+  <!-- 3. TOPICS & PYQ PAPERS DASHBOARD -->
   <main class="card hidden" id="topics-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -749,12 +743,21 @@
         <button class="btn-outline btn-header-small" id="back-to-tracks-btn">&larr; Tracks</button>
       </div>
     </header>
-    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
-      <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);" id="track-name-badge">
+
+    <!-- Header Row with Top-Right PYQ Papers Button Replacement -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+      <div style="font-size: 0.8rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);" id="track-name-badge">
         GATE CS Subjects
       </div>
-      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-gold);" id="track-count-badge">Available</div>
+      
+      <!-- Replaced 150 questions text with this button -->
+      <div id="pyq-header-btn-wrap">
+        <button class="btn-outline btn-header-small btn-pyq-toggle" id="toggle-pyq-mode-btn">
+          GATE PYQ Papers
+        </button>
+      </div>
     </div>
+
     <ul class="topic-list" id="topic-container"></ul>
   </main>
 
@@ -782,10 +785,9 @@
       <div id="instant-status-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:600;"></div>
     </div>
 
-    <!-- Expected Time & Bookmark Alignment Row -->
     <div class="question-meta-row">
       <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-        <span class="expected-time-pill" id="expected-time-badge">⏱ Expected Time: 1min 30sec</span>
+        <span class="expected-time-pill">⏱ Expected Time: 1min 30sec</span>
         <span class="marks-badge" id="question-marks-badge" style="display:none;">1 Mark</span>
       </div>
       <button class="btn-bookmark" id="bookmark-btn">☆ Bookmark</button>
@@ -884,15 +886,15 @@
 
   <script>
     // --- 1. Master Tracks & 30-Year PYQ Papers Data ---
-    const PYQ_YEARS = [];
+    // Naming strictly as "[Year] GATE CS"
+    const PYQ_PAPERS_LIST = [];
     for (let yr = 2026; yr >= 1995; yr--) {
-      PYQ_YEARS.push({ id: `gate-cs-${yr}`, title: `GATE CS ${yr} Question Paper`, isPYQ: true, totalQ: 65, totalMarks: 100 });
+      PYQ_PAPERS_LIST.push({ id: `gate-cs-${yr}`, title: `${yr} GATE CS`, isPYQ: true, totalQ: 65, totalMarks: 100 });
     }
 
     const TRACKS = {
       gate: {
         title: "GATE CS Subjects",
-        badge: "150 Questions Available",
         topics: [
           { id: "ga", title: "General Aptitude", totalQ: 150 },
           { id: "em", title: "Engineering Mathematics", totalQ: 150 },
@@ -911,7 +913,6 @@
       },
       placement: {
         title: "Placement Preparation Modules",
-        badge: "150 Questions Available",
         topics: [
           { id: "dsa-interview", title: "Data Structures & Algorithms (Interview)", totalQ: 150 },
           { id: "oops", title: "Object Oriented Programming (C++/Java)", totalQ: 150 },
@@ -924,11 +925,6 @@
           { id: "verbal-ability", title: "Verbal Ability & English", totalQ: 150 },
           { id: "web-tech", title: "Web Tech & Full Stack Basics (JS/React/Node)", totalQ: 150 }
         ]
-      },
-      pyq: {
-        title: "GATE CS 30 Years PYQ Papers (1995–2026)",
-        badge: "65 Qs (100 Marks) &bull; 3 Hours",
-        topics: PYQ_YEARS
       }
     };
 
@@ -943,7 +939,6 @@
       ]
     };
 
-    // Bank Generator for Topics (150 Qs) or Full GATE PYQs (65 Qs with Aptitude & Core Sections)
     function generateTopicBank(topic) {
       if (topic.isPYQ) {
         const bank = [];
@@ -1011,6 +1006,7 @@
     // --- State Storage ---
     let currentUser = localStorage.getItem('quizgate_active_user') || "Makane";
     let currentTrackKey = "gate";
+    let isShowingPYQs = false; // Toggle between Topics and PYQs inside GATE
     let activeTopic = null;
     let questionsList = [];
     let currentIndex = 0;
@@ -1053,7 +1049,7 @@
       if (!data.topics[topicId]) {
         data.topics[topicId] = {
           lastIndex: 0,
-          totalSeconds: (activeTopic && activeTopic.isPYQ) ? 10800 : 0, // 3 hours countdown for PYQ
+          totalSeconds: (activeTopic && activeTopic.isPYQ) ? 10800 : 0,
           qTimes: {},
           userChoices: {},
           submitted: {},
@@ -1091,6 +1087,10 @@
     const overlay = document.getElementById('palette-overlay');
     const bubbleGrid = document.getElementById('bubble-grid');
     const paletteTabsWrap = document.getElementById('palette-range-tabs');
+
+    const togglePyqModeBtn = document.getElementById('toggle-pyq-mode-btn');
+    const pyqHeaderBtnWrap = document.getElementById('pyq-header-btn-wrap');
+    const trackNameBadge = document.getElementById('track-name-badge');
 
     const totalTimerWrap = document.getElementById('total-timer-wrap');
     const totalTimerVal = document.getElementById('total-timer-val');
@@ -1141,18 +1141,40 @@
       showScreen(tracksScreen);
     });
 
-    // 2. Track Navigation (3 Tracks)
+    // 2. Track Navigation
     document.getElementById('gate-track-btn').onclick = () => selectTrack('gate');
     document.getElementById('placement-track-btn').onclick = () => selectTrack('placement');
-    document.getElementById('pyq-track-btn').onclick = () => selectTrack('pyq');
 
     function selectTrack(trackKey) {
       currentTrackKey = trackKey;
-      const trackData = TRACKS[trackKey];
-      document.getElementById('track-name-badge').textContent = trackData.title;
-      document.getElementById('track-count-badge').innerHTML = trackData.badge;
-      renderTopics(trackData.topics);
+      isShowingPYQs = false;
+      renderCurrentTopicView();
       showScreen(topicsScreen);
+    }
+
+    // Toggle button in Top-Right
+    togglePyqModeBtn.onclick = () => {
+      isShowingPYQs = !isShowingPYQs;
+      renderCurrentTopicView();
+    };
+
+    function renderCurrentTopicView() {
+      if (currentTrackKey === 'gate') {
+        pyqHeaderBtnWrap.style.display = 'block';
+        if (isShowingPYQs) {
+          trackNameBadge.textContent = 'GATE CS PYQ Papers (1995–2026)';
+          togglePyqModeBtn.textContent = '← Topic Practice';
+          renderTopics(PYQ_PAPERS_LIST);
+        } else {
+          trackNameBadge.textContent = 'GATE CS Subjects';
+          togglePyqModeBtn.textContent = 'GATE PYQ Papers';
+          renderTopics(TRACKS.gate.topics);
+        }
+      } else {
+        pyqHeaderBtnWrap.style.display = 'none';
+        trackNameBadge.textContent = TRACKS[currentTrackKey].title;
+        renderTopics(TRACKS[currentTrackKey].topics);
+      }
     }
 
     document.getElementById('back-to-tracks-btn').onclick = () => showScreen(tracksScreen);
@@ -1534,7 +1556,7 @@
 
     function exitTopicPractice() {
       stopTimers();
-      renderTopics(TRACKS[currentTrackKey].topics);
+      renderCurrentTopicView();
       showScreen(topicsScreen);
     }
     document.getElementById('exit-topic-btn').onclick = exitTopicPractice;
@@ -1552,43 +1574,44 @@
       barsContainer.innerHTML = '';
       let hasAnyData = false;
 
-      ['gate', 'placement', 'pyq'].forEach(tKey => {
-        TRACKS[tKey].topics.forEach(tObj => {
-          const state = data.topics[tObj.id];
-          if (state && state.submitted && Object.keys(state.submitted).length > 0) {
-            hasAnyData = true;
-            const submittedCount = Object.keys(state.submitted).length;
-            const totalQuestionsInTopic = tObj.totalQ || 150;
-            totalAnswered += submittedCount;
-            totalSecAll += (state.totalSeconds || 0);
+      // Group all topics and pyq papers together for dashboard mastery
+      const allEntries = [...TRACKS.gate.topics, ...TRACKS.placement.topics, ...PYQ_PAPERS_LIST];
 
-            const bank = generateTopicBank(tObj);
-            let correct = 0;
-            Object.keys(state.submitted).forEach(qIdx => {
-              if (state.userChoices[qIdx] === bank[qIdx].correct) correct++;
-            });
-            totalCorrect += correct;
+      allEntries.forEach(tObj => {
+        const state = data.topics[tObj.id];
+        if (state && state.submitted && Object.keys(state.submitted).length > 0) {
+          hasAnyData = true;
+          const submittedCount = Object.keys(state.submitted).length;
+          const totalQuestionsInTopic = tObj.totalQ || 150;
+          totalAnswered += submittedCount;
+          totalSecAll += (state.totalSeconds || 0);
 
-            const accPct = Math.round((correct / submittedCount) * 100);
-            const completionPct = Math.min(100, Math.round((submittedCount / totalQuestionsInTopic) * 100));
-            const trackTag = tKey === 'pyq' ? 'GATE PYQ' : (tKey === 'gate' ? 'GATE CS' : 'Placement');
+          const bank = generateTopicBank(tObj);
+          let correct = 0;
+          Object.keys(state.submitted).forEach(qIdx => {
+            if (state.userChoices[qIdx] === bank[qIdx].correct) correct++;
+          });
+          totalCorrect += correct;
 
-            const div = document.createElement('div');
-            div.className = 'history-card-row';
-            div.innerHTML = `
-              <div class="history-row-header">
-                <div class="history-subject-name">${tObj.title} <span class="tag-track" style="font-size:0.65rem; margin-left:0.4rem;">${trackTag}</span></div>
-                <div class="history-score-stat">
-                  ${completionPct}% completed <span>(${submittedCount}/${totalQuestionsInTopic} &bull; ${accPct}% accuracy)</span>
-                </div>
+          const accPct = Math.round((correct / submittedCount) * 100);
+          const completionPct = Math.min(100, Math.round((submittedCount / totalQuestionsInTopic) * 100));
+          const trackTag = tObj.isPYQ ? 'GATE PYQ' : (TRACKS.gate.topics.some(x => x.id === tObj.id) ? 'GATE CS' : 'Placement');
+
+          const div = document.createElement('div');
+          div.className = 'history-card-row';
+          div.innerHTML = `
+            <div class="history-row-header">
+              <div class="history-subject-name">${tObj.title} <span class="tag-track" style="font-size:0.65rem; margin-left:0.4rem;">${trackTag}</span></div>
+              <div class="history-score-stat">
+                ${completionPct}% completed <span>(${submittedCount}/${totalQuestionsInTopic} &bull; ${accPct}% accuracy)</span>
               </div>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: ${completionPct}%;"></div>
-              </div>
-            `;
-            barsContainer.appendChild(div);
-          }
-        });
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: ${completionPct}%;"></div>
+            </div>
+          `;
+          barsContainer.appendChild(div);
+        }
       });
 
       if (!hasAnyData) {
@@ -1635,7 +1658,7 @@
     document.getElementById('open-dash-btn-track').onclick = renderDashboard;
     document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
     document.getElementById('close-dash-btn').onclick = () => {
-      renderTopics(TRACKS[currentTrackKey].topics);
+      renderCurrentTopicView();
       showScreen(topicsScreen);
     };
 
