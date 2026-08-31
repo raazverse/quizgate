@@ -118,7 +118,7 @@
     .user-nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
       flex-wrap: wrap;
@@ -163,8 +163,18 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      transition: border-color 0.15s ease;
     }
     .btn-outline:hover { border-color: var(--accent-gold); }
+
+    .btn-logout {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .btn-logout:hover {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
 
     .btn-bookmark {
       background: transparent;
@@ -405,50 +415,100 @@
       align-items: center;
     }
 
-    /* Question Drawer */
+    /* Arranged Question Palette Drawer */
     .palette-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.65);
       backdrop-filter: blur(2px);
       z-index: 200;
       display: none;
     }
     .palette-overlay.open { display: block; }
+    
     .palette-drawer {
       position: fixed;
       top: 0;
-      right: -360px;
+      right: -420px;
       width: 100%;
-      max-width: 350px;
+      max-width: 390px;
       height: 100vh;
       background-color: var(--drawer-bg);
       border-left: 1px solid var(--card-border);
-      padding: 1.5rem;
+      padding: 1.25rem;
       z-index: 300;
       transition: right 0.25s ease;
       display: flex;
       flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
     }
     .palette-drawer.open { right: 0; }
+
     .palette-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-line);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.9rem;
     }
+
+    /* Palette Filter Range Tabs */
+    .palette-tabs-wrap {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-line);
+      margin-bottom: 0.75rem;
+    }
+    .palette-tabs-wrap::-webkit-scrollbar { height: 3px; }
+    .palette-tabs-wrap::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 4px; }
+
+    .palette-tab-btn {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .palette-tab-btn.active, .palette-tab-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .palette-legend-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem 0.6rem;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-line);
+      margin-bottom: 0.85rem;
+    }
+
     .bubble-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.6rem;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.5rem;
       overflow-y: auto;
-      padding-right: 0.25rem;
+      padding-right: 0.3rem;
       flex: 1;
     }
+    .bubble-grid::-webkit-scrollbar { width: 4px; }
+    .bubble-grid::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 4px; }
+
     .q-bubble {
       aspect-ratio: 1;
       display: flex;
@@ -459,20 +519,22 @@
       background: var(--bubble-bg);
       color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       border: 1.5px solid transparent;
       position: relative;
+      transition: transform 0.1s ease, border-color 0.1s ease;
     }
+    .q-bubble:hover { transform: scale(1.06); border-color: var(--accent-gold); }
     .q-bubble.correct { background: var(--bubble-correct); color: #fff; }
     .q-bubble.wrong { background: var(--bubble-wrong); color: #fff; }
-    .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); }
+    .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
     .q-bubble .star-tag {
       position: absolute;
-      top: 2px;
-      right: 3px;
-      font-size: 0.65rem;
+      top: 1px;
+      right: 2px;
+      font-size: 0.55rem;
       line-height: 1;
     }
 
@@ -537,16 +599,33 @@
     <button class="theme-toggle-btn" id="theme-btn">☀️ Theme</button>
   </div>
 
-  <!-- Question List Drawer -->
+  <!-- Arranged Question List Drawer -->
   <div class="palette-overlay" id="palette-overlay"></div>
   <aside class="palette-drawer" id="palette-drawer">
     <div class="palette-header">
-      <span>Questions (1–150)</span>
+      <span style="font-weight: 600;">Questions Navigation</span>
       <button class="btn-outline" style="padding: 0.2rem 0.5rem;" id="close-palette-btn">✕</button>
     </div>
-    <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom: 0.75rem; font-family: 'JetBrains Mono', monospace;">
-      🟢 Correct &nbsp; 🔴 Incorrect &nbsp; ⚪ Unchecked &nbsp; ⭐ Bookmarked
+
+    <!-- Quick Range Filter Tabs -->
+    <div class="palette-tabs-wrap" id="palette-range-tabs">
+      <button class="palette-tab-btn active" data-range="all">All (1-150)</button>
+      <button class="palette-tab-btn" data-range="1-30">1–30</button>
+      <button class="palette-tab-btn" data-range="31-60">31–60</button>
+      <button class="palette-tab-btn" data-range="61-90">61–90</button>
+      <button class="palette-tab-btn" data-range="91-120">91–120</button>
+      <button class="palette-tab-btn" data-range="121-150">121–150</button>
+      <button class="palette-tab-btn" data-range="bookmarks">⭐ Bookmarked</button>
     </div>
+
+    <!-- Legend Counters -->
+    <div class="palette-legend-bar">
+      <div>🟢 Correct: <strong id="pal-count-correct" style="color:#059669;">0</strong></div>
+      <div>🔴 Incorrect: <strong id="pal-count-wrong" style="color:#dc2626;">0</strong></div>
+      <div>⚪ Unchecked: <strong id="pal-count-unchecked" style="color:var(--text-muted);">150</strong></div>
+      <div>⭐ Bookmarked: <strong id="pal-count-starred" style="color:var(--accent-gold);">0</strong></div>
+    </div>
+
     <div class="bubble-grid" id="bubble-grid"></div>
   </aside>
 
@@ -574,6 +653,7 @@
       <div class="user-nav-actions">
         <span class="user-tag" id="user-display-track">User: <strong>Student</strong></span>
         <button class="btn-outline" id="open-dash-btn-track">Dashboard</button>
+        <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </header>
 
@@ -618,6 +698,7 @@
         <span class="user-tag" id="user-display-topics">User: <strong>Student</strong></span>
         <button class="btn-outline" id="open-dash-btn-topics">Dashboard</button>
         <button class="btn-outline" id="back-to-tracks-btn">&larr; Tracks</button>
+        <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </header>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
@@ -679,6 +760,7 @@
       <div class="user-nav-actions">
         <button class="btn-outline" id="open-logs-btn">Activity Logs &rarr;</button>
         <button class="btn-outline" id="close-dash-btn">&larr; Topics</button>
+        <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </header>
 
@@ -824,6 +906,7 @@
     let activeTopic = null;
     let questionsList = [];
     let currentIndex = 0;
+    let activePaletteRange = "all";
 
     let globalTimerInterval = null;
 
@@ -915,6 +998,16 @@
       const name = currentUser || "Student";
       document.getElementById('user-display-track').innerHTML = `User: <strong>${name}</strong>`;
       document.getElementById('user-display-topics').innerHTML = `User: <strong>${name}</strong>`;
+    }
+
+    function logoutUser() {
+      if (confirm("Are you sure you want to log out?")) {
+        stopTimers();
+        currentUser = "";
+        localStorage.removeItem('quizgate_active_user');
+        document.getElementById('username').value = "";
+        showScreen(loginScreen);
+      }
     }
 
     if (currentUser) {
@@ -1159,42 +1252,89 @@
       loadQuestion(idx);
     }
 
-    // 7. Drawer Logic
+    // 7. Arranged Palette Logic with Filter Tabs
     function renderPaletteBubbles() {
       bubbleGrid.innerHTML = '';
+      const state = getActiveTopicState(activeTopic.id);
+
+      let start = 0, end = questionsList.length;
+      if (activePaletteRange === "1-30") { start = 0; end = 30; }
+      else if (activePaletteRange === "31-60") { start = 30; end = 60; }
+      else if (activePaletteRange === "61-90") { start = 60; end = 90; }
+      else if (activePaletteRange === "91-120") { start = 90; end = 120; }
+      else if (activePaletteRange === "121-150") { start = 120; end = 150; }
+
+      let matchCount = 0;
+
       questionsList.forEach((_, idx) => {
+        const isBookmarked = state.bookmarks && state.bookmarks[idx];
+        if (activePaletteRange === "bookmarks" && !isBookmarked) return;
+        if (activePaletteRange !== "all" && activePaletteRange !== "bookmarks") {
+          if (idx < start || idx >= end) return;
+        }
+
+        matchCount++;
         const b = document.createElement('div');
         b.className = 'q-bubble';
-        b.innerHTML = `<span class="q-num">${idx + 1}</span>`;
+        b.innerHTML = `<span class="q-num">${idx + 1}</span>${isBookmarked ? '<span class="star-tag">⭐</span>' : ''}`;
+        
+        if (state.submitted && state.submitted[idx]) {
+          const isCorrect = (state.userChoices[idx] === questionsList[idx].correct);
+          b.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+        if (idx === currentIndex) b.classList.add('current');
+
         b.onclick = () => {
           loadQuestion(idx);
           togglePalette(false);
         };
         bubbleGrid.appendChild(b);
       });
-      updatePaletteBubbles();
+
+      if (matchCount === 0) {
+        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; font-family:\'JetBrains Mono\';">No questions in this filter.</div>';
+      }
+
+      updatePaletteCounters();
+    }
+
+    function updatePaletteCounters() {
+      const state = getActiveTopicState(activeTopic.id);
+      let correct = 0, wrong = 0, starred = 0;
+
+      questionsList.forEach((_, i) => {
+        if (state.bookmarks && state.bookmarks[i]) starred++;
+        if (state.submitted && state.submitted[i]) {
+          if (state.userChoices[i] === questionsList[i].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const unchecked = questionsList.length - (correct + wrong);
+      document.getElementById('pal-count-correct').textContent = correct;
+      document.getElementById('pal-count-wrong').textContent = wrong;
+      document.getElementById('pal-count-unchecked').textContent = unchecked;
+      document.getElementById('pal-count-starred').textContent = starred;
     }
 
     function updatePaletteBubbles() {
-      const state = getActiveTopicState(activeTopic.id);
-      const bubbles = bubbleGrid.children;
-      for (let i = 0; i < bubbles.length; i++) {
-        bubbles[i].className = 'q-bubble';
-        const isBookmarked = state.bookmarks && state.bookmarks[i];
-        
-        bubbles[i].innerHTML = `<span class="q-num">${i + 1}</span>${isBookmarked ? '<span class="star-tag">⭐</span>' : ''}`;
-
-        if (state.submitted && state.submitted[i]) {
-          const isCorrect = (state.userChoices[i] === questionsList[i].correct);
-          bubbles[i].classList.add(isCorrect ? 'correct' : 'wrong');
-        }
-        if (i === currentIndex) bubbles[i].classList.add('current');
-      }
+      renderPaletteBubbles();
     }
+
+    // Range Tab Click Listeners
+    document.querySelectorAll('.palette-tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.palette-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePaletteRange = btn.getAttribute('data-range');
+        renderPaletteBubbles();
+      };
+    });
 
     function togglePalette(open) {
       drawer.classList.toggle('open', open);
       overlay.classList.toggle('open', open);
+      if (open) renderPaletteBubbles();
     }
 
     document.getElementById('open-palette-btn').onclick = () => togglePalette(true);
