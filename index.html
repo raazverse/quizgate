@@ -137,15 +137,19 @@
       background-color: var(--accent-gold);
       color: #080a0f;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       border: none;
-      padding: 0.75rem 1.4rem;
+      height: 42px;
+      min-width: 160px;
+      padding: 0 1.25rem;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.4rem;
+      white-space: nowrap;
       transition: background-color 0.15s ease;
     }
     .btn-gold:hover:not(:disabled) { background-color: var(--accent-gold-light); }
@@ -157,15 +161,24 @@
       border: 1.5px solid var(--border-line);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
-      padding: 0.4rem 0.85rem;
+      height: 42px;
+      padding: 0 1.1rem;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.4rem;
+      white-space: nowrap;
       transition: border-color 0.15s ease;
     }
     .btn-outline:hover { border-color: var(--accent-gold); }
+
+    .btn-header-small {
+      height: 36px;
+      padding: 0 0.85rem;
+      font-size: 0.8rem;
+    }
 
     .btn-logout {
       color: #f87171;
@@ -182,7 +195,8 @@
       color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
-      padding: 0.35rem 0.7rem;
+      height: 36px;
+      padding: 0 0.8rem;
       border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
@@ -327,7 +341,8 @@
       color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
-      padding: 0.45rem 0.9rem;
+      height: 36px;
+      padding: 0 0.85rem;
       border-radius: 4px;
       cursor: pointer;
     }
@@ -406,12 +421,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
     .quiz-actions-right {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.75rem;
       align-items: center;
     }
 
@@ -603,7 +618,7 @@
   <aside class="palette-drawer" id="palette-drawer">
     <div class="palette-header">
       <span style="font-weight: 600;">Questions Navigation</span>
-      <button class="btn-outline" style="padding: 0.2rem 0.5rem;" id="close-palette-btn">✕</button>
+      <button class="btn-outline btn-header-small" id="close-palette-btn">✕</button>
     </div>
 
     <!-- 50-Question Filter Tabs -->
@@ -634,12 +649,12 @@
     <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">Interactive CS Practice Engine</h1>
     <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your student name to resume practice.</p>
     <form id="login-form">
-      <input type="text" id="username" placeholder="e.g. rohan_k" required autocomplete="off" />
-      <button type="submit" class="btn-gold">Continue &rarr;</button>
+      <input type="text" id="username" placeholder="Makane" value="Makane" required autocomplete="off" />
+      <button type="submit" class="btn-gold" style="width: 100%;">Continue &rarr;</button>
     </form>
   </main>
 
-  <!-- 2. TRACK SELECTION SCREEN (No Outer Logout Button) -->
+  <!-- 2. TRACK SELECTION SCREEN -->
   <main class="card hidden" id="tracks-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -647,8 +662,8 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <span class="user-tag" id="user-display-track">User: <strong>Student</strong></span>
-        <button class="btn-outline" id="open-dash-btn-track">Dashboard</button>
+        <span class="user-tag" id="user-display-track">User: <strong>Makane</strong></span>
+        <button class="btn-outline btn-header-small" id="open-dash-btn-track">Dashboard</button>
       </div>
     </header>
 
@@ -682,7 +697,7 @@
     </div>
   </main>
 
-  <!-- 3. TOPICS DASHBOARD (No Outer Logout Button) -->
+  <!-- 3. TOPICS DASHBOARD -->
   <main class="card hidden" id="topics-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -690,9 +705,9 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <span class="user-tag" id="user-display-topics">User: <strong>Student</strong></span>
-        <button class="btn-outline" id="open-dash-btn-topics">Dashboard</button>
-        <button class="btn-outline" id="back-to-tracks-btn">&larr; Tracks</button>
+        <span class="user-tag" id="user-display-topics">User: <strong>Makane</strong></span>
+        <button class="btn-outline btn-header-small" id="open-dash-btn-topics">Dashboard</button>
+        <button class="btn-outline btn-header-small" id="back-to-tracks-btn">&larr; Tracks</button>
       </div>
     </header>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
@@ -707,7 +722,7 @@
   <!-- 4. ACTIVE QUESTION VIEW -->
   <main class="card hidden" id="question-screen">
     <div class="header" style="margin-bottom: 1.25rem;">
-      <button class="btn-outline" id="exit-topic-btn">&larr; Exit Topic</button>
+      <button class="btn-outline btn-header-small" id="exit-topic-btn">&larr; Exit Topic</button>
       
       <div class="timer-boxes-wrap">
         <div class="timer-pill">Total: <strong id="total-timer-val">00:00</strong></div>
@@ -717,7 +732,7 @@
       <div style="display:flex; gap:0.5rem; align-items:center;">
         <button class="btn-bookmark" id="bookmark-btn">☆ Bookmark</button>
         <button class="palette-toggle-btn" id="open-palette-btn">Questions (1–150)</button>
-        <button class="btn-outline" style="padding: 0.45rem 0.75rem;" id="reset-topic-btn">↺ Reset</button>
+        <button class="btn-outline btn-header-small" id="reset-topic-btn">↺ Reset</button>
       </div>
     </div>
 
@@ -736,15 +751,15 @@
     <div id="explanation-box-container"></div>
 
     <div class="quiz-actions">
-      <button class="btn-outline" id="prev-btn">&larr; Previous</button>
+      <button class="btn-outline" id="prev-btn" style="min-width: 130px;">&larr; Previous</button>
       <div class="quiz-actions-right">
-        <button class="btn-outline" id="skip-btn">Skip &rarr;</button>
+        <button class="btn-outline" id="skip-btn" style="min-width: 110px;">Skip &rarr;</button>
         <button class="btn-gold" id="action-btn" disabled>Check Answer</button>
       </div>
     </div>
   </main>
 
-  <!-- 5. USER PERFORMANCE DASHBOARD (Logout Placed Strictly Here Between Logs & Topics) -->
+  <!-- 5. USER PERFORMANCE DASHBOARD -->
   <main class="card hidden" id="dashboard-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -752,9 +767,9 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <button class="btn-outline" id="open-logs-btn">Activity Logs &rarr;</button>
-        <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
-        <button class="btn-outline" id="close-dash-btn">&larr; Topics</button>
+        <button class="btn-outline btn-header-small" id="open-logs-btn">Activity Logs &rarr;</button>
+        <button class="btn-outline btn-header-small btn-logout" onclick="logoutUser()">🚪 Logout</button>
+        <button class="btn-outline btn-header-small" id="close-dash-btn">&larr; Topics</button>
       </div>
     </header>
 
@@ -795,7 +810,7 @@
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
-      <button class="btn-outline" id="close-logs-btn">&larr; Back to Dashboard</button>
+      <button class="btn-outline btn-header-small" id="close-logs-btn">&larr; Back to Dashboard</button>
     </header>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="logs-user-title">
@@ -895,7 +910,7 @@
     }
 
     // --- State Storage ---
-    let currentUser = localStorage.getItem('quizgate_active_user') || "";
+    let currentUser = localStorage.getItem('quizgate_active_user') || "Makane";
     let currentTrackKey = "gate";
     let activeTopic = null;
     let questionsList = [];
@@ -989,7 +1004,7 @@
     }
 
     function updateNavUsernames() {
-      const name = currentUser || "Student";
+      const name = currentUser || "Makane";
       document.getElementById('user-display-track').innerHTML = `User: <strong>${name}</strong>`;
       document.getElementById('user-display-topics').innerHTML = `User: <strong>${name}</strong>`;
     }
@@ -999,7 +1014,7 @@
         stopTimers();
         currentUser = "";
         localStorage.removeItem('quizgate_active_user');
-        document.getElementById('username').value = "";
+        document.getElementById('username').value = "Makane";
         showScreen(loginScreen);
       }
     }
@@ -1189,7 +1204,7 @@
             exitTopicPractice();
           }
         };
-        skipBtn.style.display = 'none';
+        skipBtn.style.visibility = 'hidden';
       } else {
         instantStatusBadge.textContent = '';
         explanationBoxContainer.innerHTML = '';
@@ -1198,7 +1213,7 @@
         actionBtn.textContent = 'Check Answer';
         actionBtn.onclick = () => submitCurrentQuestion(idx);
 
-        skipBtn.style.display = (idx === questionsList.length - 1) ? 'none' : 'inline-flex';
+        skipBtn.style.visibility = (idx === questionsList.length - 1) ? 'hidden' : 'visible';
         skipBtn.onclick = () => {
           if (idx < questionsList.length - 1) {
             loadQuestion(idx + 1);
@@ -1309,7 +1324,6 @@
       renderPaletteBubbles();
     }
 
-    // Auto-detect matching 50-question range for current question
     function autoSelectActiveQuestionRange() {
       if (currentIndex >= 0 && currentIndex < 50) activePaletteRange = "1-50";
       else if (currentIndex >= 50 && currentIndex < 100) activePaletteRange = "51-100";
@@ -1455,7 +1469,7 @@
       showScreen(logsScreen);
     }
 
-    // Dashboard & Logs Navigation Buttons
+    // Navigation Wiring
     document.getElementById('open-dash-btn-track').onclick = renderDashboard;
     document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
     document.getElementById('close-dash-btn').onclick = () => {
