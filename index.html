@@ -279,6 +279,18 @@
     }
     .timer-pill strong { color: var(--accent-gold); }
 
+    .expected-time-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
     .palette-toggle-btn {
       background: var(--card-bg);
       border: 1px solid var(--border-line);
@@ -326,7 +338,6 @@
       pointer-events: none;
     }
 
-    /* Explanation Component */
     .explanation-box {
       background: rgba(255, 255, 255, 0.03);
       border-left: 3px solid var(--accent-gold);
@@ -437,7 +448,7 @@
     .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); }
 
     /* Dashboard & Analytics */
-    #dashboard-screen { max-width: 860px; }
+    #dashboard-screen, #logs-screen { max-width: 860px; }
     .stats-summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -584,7 +595,7 @@
       <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);" id="track-name-badge">
         GATE CS Subjects
       </div>
-      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-gold);">Saved Automatically</div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-gold);">150 Questions Available</div>
     </div>
     <ul class="topic-list" id="topic-container"></ul>
   </main>
@@ -613,6 +624,7 @@
       <div id="instant-status-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:600;"></div>
     </div>
 
+    <div id="expected-time-container"></div>
     <div class="question-statement" id="question-text">Loading question...</div>
     <ul class="options-list" id="options-container"></ul>
 
@@ -627,20 +639,23 @@
     </div>
   </main>
 
-  <!-- 5. USER ANALYTICS DASHBOARD -->
+  <!-- 5. USER PERFORMANCE DASHBOARD -->
   <main class="card hidden" id="dashboard-screen">
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
-      <button class="btn-outline" id="close-dash-btn">&larr; Back to Topics</button>
+      <div class="user-nav-actions">
+        <button class="btn-outline" id="open-logs-btn">Activity Logs &rarr;</button>
+        <button class="btn-outline" id="close-dash-btn">&larr; Topics</button>
+      </div>
     </header>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="dash-user-title">
-      USER &mdash; LIVE ATTEMPT HISTORY &amp; ANALYTICS
+      USER &mdash; ATTEMPT HISTORY &amp; ANALYTICS
     </div>
-    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Live Performance Overview</h2>
+    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Performance Overview</h2>
 
     <div class="stats-summary-grid">
       <div class="stat-card">
@@ -665,10 +680,23 @@
       Topic Mastery Progress
     </div>
     <div id="mastery-bars-container"></div>
+  </main>
 
-    <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin: 2rem 0 0.5rem;">
-      Recent Activity Logs
+  <!-- 6. DEDICATED ACTIVITY LOGS PAGE -->
+  <main class="card hidden" id="logs-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+      </div>
+      <button class="btn-outline" id="close-logs-btn">&larr; Back to Dashboard</button>
+    </header>
+
+    <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="logs-user-title">
+      USER &mdash; RECENT ACTIVITY LOGS
     </div>
+    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Activity History</h2>
+
     <div class="table-container">
       <table class="log-table">
         <thead>
@@ -727,15 +755,15 @@
 
     const SEED_QUESTIONS = {
       "ds": [
-        { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1, exp: "Summing sift-down costs over all levels yields a geometric series bounded by O(n)." },
-        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2, exp: "Subtree sizes enable O(1) branching choices along a single tree path of height h." }
+        { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1, exp: "Summing sift-down costs over all levels yields a geometric series bounded by O(n).", expectedSec: 90 },
+        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2, exp: "Subtree sizes enable O(1) branching choices along a single tree path of height h.", expectedSec: 120 }
       ],
       "algo": [
-        { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0, exp: "Median of medians guarantees balanced partitions, solving to T(n) = O(n)." },
-        { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0, exp: "Relaxing all edges V times gives an asymptotic time complexity of O(V * E)." }
+        { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0, exp: "Median of medians guarantees balanced partitions, solving to T(n) = O(n).", expectedSec: 90 },
+        { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0, exp: "Relaxing all edges V times gives an asymptotic time complexity of O(V * E).", expectedSec: 75 }
       ],
       "dsa-interview": [
-        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0, exp: "A Doubly Linked List paired with a Hash Map offers O(1) lookup, insertion, and deletion." }
+        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0, exp: "A Doubly Linked List paired with a Hash Map offers O(1) lookup, insertion, and deletion.", expectedSec: 60 }
       ]
     };
 
@@ -745,6 +773,7 @@
       while (bank.length < 150) {
         const num = bank.length + 1;
         const optLetter = ['A','B','C','D'][num % 4];
+        const defaultTimes = [60, 90, 120, 75];
         bank.push({
           q: `[${topic.title} - Question ${num}]: Which of the following statements represents standard academic and industry best practice for ${topic.title}?`,
           options: [
@@ -754,7 +783,8 @@
             `None of the above statements are valid.`
           ],
           correct: (num % 4),
-          exp: `For ${topic.title}, option ${optLetter} is established by standard textbook theory and optimal algorithm design principles.`
+          exp: `For ${topic.title}, option ${optLetter} is established by standard textbook theory and optimal algorithm design principles.`,
+          expectedSec: defaultTimes[num % defaultTimes.length]
         });
       }
       return bank;
@@ -830,6 +860,7 @@
     const topicsScreen = document.getElementById('topics-screen');
     const questionScreen = document.getElementById('question-screen');
     const dashboardScreen = document.getElementById('dashboard-screen');
+    const logsScreen = document.getElementById('logs-screen');
 
     const drawer = document.getElementById('palette-drawer');
     const overlay = document.getElementById('palette-overlay');
@@ -837,6 +868,7 @@
 
     const totalTimerVal = document.getElementById('total-timer-val');
     const qTimerVal = document.getElementById('q-timer-val');
+    const expectedTimeContainer = document.getElementById('expected-time-container');
     const actionBtn = document.getElementById('action-btn');
     const skipBtn = document.getElementById('skip-btn');
     const explanationBoxContainer = document.getElementById('explanation-box-container');
@@ -845,7 +877,7 @@
     document.getElementById('theme-btn').onclick = () => document.body.classList.toggle('light-mode');
 
     function showScreen(screen) {
-      [loginScreen, tracksScreen, topicsScreen, questionScreen, dashboardScreen].forEach(s => s.classList.add('hidden'));
+      [loginScreen, tracksScreen, topicsScreen, questionScreen, dashboardScreen, logsScreen].forEach(s => s.classList.add('hidden'));
       screen.classList.remove('hidden');
     }
 
@@ -970,6 +1002,9 @@
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
+      // Expected time badge
+      expectedTimeContainer.innerHTML = `<span class="expected-time-pill">⏱ Expected Time: ${q.expectedSec || 90}s</span>`;
+
       totalTimerVal.textContent = formatTime(state.totalSeconds || 0);
       qTimerVal.textContent = formatTime(state.qTimes[idx] || 0);
 
@@ -1071,7 +1106,7 @@
           qNum: idx + 1,
           isCorrect: (userChoice === questionsList[idx].correct)
         });
-        if (rootData.logs.length > 50) rootData.logs.pop();
+        if (rootData.logs.length > 100) rootData.logs.pop();
       });
 
       loadQuestion(idx);
@@ -1138,10 +1173,10 @@
     }
     document.getElementById('exit-topic-btn').onclick = exitTopicPractice;
 
-    // 8. Dashboard Renderer & Progress Bar Calculation
+    // 8. Performance Dashboard Renderer
     function renderDashboard() {
       const data = getStoredUserData();
-      document.getElementById('dash-user-title').textContent = `${currentUser.toUpperCase()} \u2014 LIVE ATTEMPT HISTORY & ANALYTICS`;
+      document.getElementById('dash-user-title').textContent = `${currentUser.toUpperCase()} \u2014 ATTEMPT HISTORY & ANALYTICS`;
 
       let totalAnswered = 0;
       let totalCorrect = 0;
@@ -1168,7 +1203,6 @@
             });
             totalCorrect += correct;
 
-            // Accuracy % and Completion %
             const accPct = Math.round((correct / submittedCount) * 100);
             const completionPct = Math.min(100, Math.round((submittedCount / totalQuestionsInTopic) * 100));
 
@@ -1201,12 +1235,18 @@
       document.getElementById('stat-overall-acc').textContent = `${overallAcc}%`;
       document.getElementById('stat-total-time').textContent = formatTimeVerbose(totalSecAll);
 
-      // Render Activity Log Table
+      showScreen(dashboardScreen);
+    }
+
+    // 9. Dedicated Activity Logs Page Renderer
+    function renderActivityLogs() {
+      const data = getStoredUserData();
+      document.getElementById('logs-user-title').textContent = `${currentUser.toUpperCase()} \u2014 RECENT ACTIVITY LOGS`;
       const tbody = document.getElementById('history-log-tbody');
       tbody.innerHTML = '';
 
       if (!data.logs || data.logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:1.5rem;">No activity recorded yet.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:2rem;">No activity recorded yet.</td></tr>';
       } else {
         data.logs.forEach(log => {
           const tr = document.createElement('tr');
@@ -1221,15 +1261,19 @@
         });
       }
 
-      showScreen(dashboardScreen);
+      showScreen(logsScreen);
     }
 
+    // Dashboard & Logs Navigation Buttons
     document.getElementById('open-dash-btn-track').onclick = renderDashboard;
     document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
     document.getElementById('close-dash-btn').onclick = () => {
       renderTopics(TRACKS[currentTrackKey].topics);
       showScreen(topicsScreen);
     };
+
+    document.getElementById('open-logs-btn').onclick = renderActivityLogs;
+    document.getElementById('close-logs-btn').onclick = renderDashboard;
   </script>
 </body>
 </html>
