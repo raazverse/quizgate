@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Default: Dark Theme */
     :root {
       --bg-body: #080a0f;
       --card-bg: #0f172a;
@@ -33,7 +32,6 @@
       --footer-text: #475569;
     }
 
-    /* Light Theme Palette */
     body.light-mode {
       --bg-body: #f1ede4;
       --card-bg: #faf7f0;
@@ -77,7 +75,6 @@
       position: relative;
     }
 
-    /* Top-Right Theme Toggle */
     .theme-toggle-container {
       position: fixed;
       top: 1.25rem;
@@ -110,7 +107,6 @@
       transform: scale(1.03);
     }
 
-    /* Main Container Card */
     .card {
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -122,7 +118,6 @@
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Common Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -196,7 +191,6 @@
       margin-bottom: 1rem;
     }
 
-    /* Screen 1: Login */
     #login-screen {
       max-width: 580px;
     }
@@ -262,7 +256,6 @@
       border-bottom-color: var(--accent-gold);
     }
 
-    /* Buttons */
     .btn-gold {
       background-color: var(--accent-gold);
       color: var(--btn-text);
@@ -312,7 +305,6 @@
       background: rgba(245, 158, 11, 0.05);
     }
 
-    /* Screen 2: Topics */
     .topic-list {
       list-style: none;
       display: grid;
@@ -368,7 +360,6 @@
       color: var(--accent-gold);
     }
 
-    /* Screen 3: Quiz */
     #question-screen {
       max-width: 680px;
     }
@@ -456,7 +447,6 @@
       align-items: center;
     }
 
-    /* Screen 4: Results */
     #results-screen {
       max-width: 680px;
     }
@@ -549,7 +539,6 @@
       margin-top: 2.5rem;
     }
 
-    /* Screen 5: History */
     #history-screen {
       max-width: 680px;
     }
@@ -621,7 +610,6 @@
 </head>
 <body>
 
-  <!-- Top-Right Fixed Theme Switch Button -->
   <div class="theme-toggle-container">
     <button class="theme-toggle-btn" id="theme-btn" aria-label="Toggle Light and Dark Mode">
       <span id="theme-icon">☀️</span>
@@ -743,324 +731,10 @@
     &copy; 2026 Quiz Gate. All copyrights reserved.
   </footer>
 
-  <script>
-    // --- 13 GATE CS Topics ---
-    const TOPICS = [
-      {
-        id: "ga",
-        title: "General Aptitude",
-        questions: [
-          {
-            q: "If 'P ⊕ Q' means 'P is father of Q' and 'P * Q' means 'P is sister of Q', which expression represents 'N is aunt of M'?",
-            options: ["N * J ⊕ M", "M ⊕ J * N", "J ⊕ N * M", "N ⊕ J * M"],
-            correct: 0,
-            exp: "N * J means N is the sister of J. J ⊕ M means J is the father of M. Thus, N is the paternal aunt of M."
-          },
-          {
-            q: "A sequence starts 2, 6, 12, 20, 30, ... What is the 10th term in this sequence?",
-            options: ["110", "90", "132", "100"],
-            correct: 0,
-            exp: "The n-th term is given by n(n + 1). For n = 10, term = 10 * 11 = 110."
-          },
-          {
-            q: "Which word is nearest in meaning to 'EPHEMERAL'?",
-            options: ["Transient", "Permanent", "Eternal", "Immutable"],
-            correct: 0,
-            exp: "Ephemeral means lasting for a very short duration; transient is its exact synonym."
-          }
-        ]
-      },
-      {
-        id: "em",
-        title: "Engineering Mathematics",
-        questions: [
-          {
-            q: "The eigenvalues of a 2x2 matrix A are 3 and -2. What is the determinant of matrix (A² + 3I)?",
-            options: ["84", "48", "72", "12"],
-            correct: 0,
-            exp: "Eigenvalues of A² + 3I are (3² + 3) = 12 and ((-2)² + 3) = 7. Determinant = 12 * 7 = 84."
-          },
-          {
-            q: "What is the value of lim (x → 0) [(sin x - x) / x³]?",
-            options: ["-1/6", "1/6", "-1/3", "0"],
-            correct: 0,
-            exp: "Using Taylor expansion: sin x = x - x³/6 + O(x⁵). Thus (sin x - x)/x³ = -1/6."
-          },
-          {
-            q: "If a fair coin is tossed 4 times, what is the probability of getting exactly 2 heads?",
-            options: ["3/8", "1/2", "5/16", "1/4"],
-            correct: 0,
-            exp: "P(X = 2) = C(4,2) * (1/2)⁴ = 6 / 16 = 3/8."
-          }
-        ]
-      },
-      {
-        id: "dm",
-        title: "Discrete Mathematics",
-        questions: [
-          {
-            q: "Let G be a simple connected planar graph with 10 vertices and 15 edges. How many faces does G divide the plane into?",
-            options: ["7", "6", "8", "5"],
-            correct: 0,
-            exp: "Euler's planar formula: V - E + F = 2 => 10 - 15 + F = 2 => F = 7 faces."
-          },
-          {
-            q: "How many relations on a set of n elements are both reflexive and symmetric?",
-            options: ["2^(n(n-1)/2)", "2^(n²)", "2^(n(n+1)/2)", "2^(n-1)"],
-            correct: 0,
-            exp: "Diagonal elements are fixed. Choices are strictly for n(n-1)/2 off-diagonal pairs: 2^(n(n-1)/2)."
-          },
-          {
-            q: "What is the chromatic number of an odd cycle C_2k+1 (k ≥ 1)?",
-            options: ["3", "2", "k", "2k+1"],
-            correct: 0,
-            exp: "Any odd-length cycle requires 3 colors to guarantee proper vertex coloring."
-          }
-        ]
-      },
-      {
-        id: "c-prog",
-        title: "Programming in C",
-        questions: [
-          {
-            q: "What is the output of `5 + 3 * 2 % 10 - 4 / 2` in standard C?",
-            options: ["9", "7", "5", "6"],
-            correct: 0,
-            exp: "3*2 = 6; 6 % 10 = 6; 4 / 2 = 2. Then 5 + 6 - 2 = 9."
-          },
-          {
-            q: "If `int a[] = {10, 20, 30, 40}; int *p = a;`, what is the value of `*(p + 2)`?",
-            options: ["30", "20", "40", "Garbage"],
-            correct: 0,
-            exp: "Pointer arithmetic moves 2 elements forward, dereferencing a[2] = 30."
-          },
-          {
-            q: "Which parameter passing technique is natively supported in pure C?",
-            options: ["Pass by value only", "Pass by reference only", "Both value and reference", "Pass by name"],
-            correct: 0,
-            exp: "C natively supports pass-by-value only (pointers are values containing memory addresses)."
-          }
-        ]
-      },
-      {
-        id: "ds",
-        title: "Data Structures",
-        questions: [
-          {
-            q: "A max-heap is built from an array of n distinct elements using the bottom-up build-heap procedure. What is the tightest asymptotic running time?",
-            options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"],
-            correct: 1,
-            exp: "Summing the sift-down work over all levels gives a convergent geometric series bounded by O(n)."
-          },
-          {
-            q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?",
-            options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"],
-            correct: 2,
-            exp: "At each node we check size in O(1) and traverse down one path of height h, giving O(h)."
-          },
-          {
-            q: "What is the amortized cost per operation on a dynamic array that doubles its size when full?",
-            options: ["O(n^2)", "O(1) amortized", "O(log n)", "O(n)"],
-            correct: 1,
-            exp: "The doubling cost is amortized across all preceding insertions, resulting in O(1) amortized."
-          }
-        ]
-      },
-      {
-        id: "algo",
-        title: "Algorithms",
-        questions: [
-          {
-            q: "What is the worst-case time complexity of finding the k-th smallest element using Median-of-Medians?",
-            options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
-            correct: 0,
-            exp: "Median of medians guarantees a balanced partition giving T(n) ≤ T(n/5) + T(7n/10) + O(n) = O(n)."
-          },
-          {
-            q: "Bellman-Ford algorithm checks for negative weight cycles in a graph with V vertices and E edges in:",
-            options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"],
-            correct: 0,
-            exp: "Relaxing all edges V times gives O(V * E) time complexity."
-          },
-          {
-            q: "0/1 Knapsack problem with capacity W and n items can be solved via DP in:",
-            options: ["O(n * W) pseudo-polynomial time", "O(n log n)", "O(2^n) strictly", "O(W log n)"],
-            correct: 0,
-            exp: "The 2D DP table computation runs in O(n*W), which is pseudo-polynomial in input size."
-          }
-        ]
-      },
-      {
-        id: "dl",
-        title: "Digital Logic",
-        questions: [
-          {
-            q: "How many 2-to-1 multiplexers are required to implement a 4-variable Boolean function?",
-            options: ["7", "8", "15", "16"],
-            correct: 0,
-            exp: "Tree of MUX: 4 at level 1, 2 at level 2, 1 at level 3 = 7 total multiplexers."
-          },
-          {
-            q: "A Johnson counter constructed with 4 flip-flops has how many distinct states?",
-            options: ["8", "16", "4", "10"],
-            correct: 0,
-            exp: "An n-bit Johnson counter has 2n states. For n = 4, states = 2 * 4 = 8."
-          },
-          {
-            q: "The minimum number of NAND gates required to build a 2-input XOR gate is:",
-            options: ["4", "5", "3", "6"],
-            correct: 0,
-            exp: "Standard realization of A ⊕ B using NAND logic requires exactly 4 gates."
-          }
-        ]
-      },
-      {
-        id: "coa",
-        title: "Computer Organization & Architecture",
-        questions: [
-          {
-            q: "In an ideal 5-stage pipeline without hazards, clock cycles needed to execute 100 instructions is:",
-            options: ["104", "100", "500", "105"],
-            correct: 0,
-            exp: "Cycles = k + (n - 1) = 5 + 99 = 104 cycles."
-          },
-          {
-            q: "A 4-way set associative cache has 64 KB total size and 64-byte blocks. How many sets are there?",
-            options: ["256", "512", "1024", "128"],
-            correct: 0,
-            exp: "Total blocks = 64 KB / 64 B = 1024. Sets = 1024 / 4 = 256 sets."
-          },
-          {
-            q: "Which addressing mode facilitates runtime program relocation?",
-            options: ["PC-Relative / Base Register", "Direct", "Immediate", "Absolute"],
-            correct: 0,
-            exp: "PC-relative references addresses as offsets, allowing code relocation without modification."
-          }
-        ]
-      },
-      {
-        id: "toc",
-        title: "Theory of Computation",
-        questions: [
-          {
-            q: "The language L = {aⁿ bⁿ cⁿ | n ≥ 1} is:",
-            options: ["Context-Sensitive (Not CFL)", "Context-Free", "Regular", "Unrestricted only"],
-            correct: 0,
-            exp: "Matching 3 dependent counts cannot be done on a single stack; it requires a context-sensitive grammar."
-          },
-          {
-            q: "Which of the following problems is decidable for Turing machines?",
-            options: ["None of these (All non-trivial semantic properties are undecidable)", "Halting", "Emptiness", "Equivalence"],
-            correct: 0,
-            exp: "By Rice's Theorem, all non-trivial properties of Turing machine languages are undecidable."
-          },
-          {
-            q: "Regular languages are NOT closed under:",
-            options: ["Subset operation", "Union", "Intersection", "Complement"],
-            correct: 0,
-            exp: "A subset of a regular language is not necessarily regular (e.g. {aⁿ bⁿ} ⊂ a*b*)."
-          }
-        ]
-      },
-      {
-        id: "cd",
-        title: "Compiler Design",
-        questions: [
-          {
-            q: "Which bottom-up parser is strictly the most powerful among LR parsers?",
-            options: ["Canonical LR(1)", "LALR(1)", "SLR(1)", "Operator Precedence"],
-            correct: 0,
-            exp: "CLR(1) retains distinct lookaheads without state merging, making it strictly the most powerful."
-          },
-          {
-            q: "Static Single Assignment (SSA) form guarantees that:",
-            options: ["Every variable is defined exactly once", "No loops exist", "Registers are globally fixed", "Dead code is absent"],
-            correct: 0,
-            exp: "SSA requires that each variable has exactly one definition site."
-          },
-          {
-            q: "Left recursion in grammar causes infinite loops in which parser?",
-            options: ["Top-Down (LL(1))", "Bottom-Up (LR(1))", "Shift-Reduce", "CLR(1)"],
-            correct: 0,
-            exp: "Top-down predictive recursive descent parsers loop infinitely on left-recursive grammars."
-          }
-        ]
-      },
-      {
-        id: "os",
-        title: "Operating Systems",
-        questions: [
-          {
-            q: "Belady's Anomaly can occur in which page replacement algorithm?",
-            options: ["FIFO", "LRU", "Optimal", "LFU strictly stack based"],
-            correct: 0,
-            exp: "FIFO is not a stack-based algorithm, making it susceptible to Belady's Anomaly."
-          },
-          {
-            q: "Which condition is NOT strictly required for a deadlock to occur?",
-            options: ["Preemption", "Mutual Exclusion", "Hold and Wait", "Circular Wait"],
-            correct: 0,
-            exp: "Deadlock requires NO PREEMPTION. Allowing preemption breaks deadlock."
-          },
-          {
-            q: "In Unix, `fork()` returns what value to the newly created child process?",
-            options: ["0", "Child PID", "Parent PID", "-1"],
-            correct: 0,
-            exp: "fork() returns 0 to the child and the child's PID to the parent."
-          }
-        ]
-      },
-      {
-        id: "dbms",
-        title: "Database Management Systems",
-        questions: [
-          {
-            q: "A schedule is conflict serializable if and only if its precedence graph is:",
-            options: ["Acyclic (no cycles)", "Cyclic", "Complete", "Bipartite"],
-            correct: 0,
-            exp: "An acyclic serialization graph guarantees that transactions can be topologically ordered into a serial schedule."
-          },
-          {
-            q: "A relation in BCNF is guaranteed to eliminate all anomalies caused by:",
-            options: ["Functional dependencies", "Join dependencies", "Multivalued dependencies", "Candidate keys"],
-            correct: 0,
-            exp: "In BCNF, every determinant is a superkey, eliminating all FD-based redundancy."
-          },
-          {
-            q: "In a B+ tree index, leaf nodes contain data pointers while internal nodes store:",
-            options: ["Search keys and node pointers", "Full data records", "Only hash buckets", "Parent pointers only"],
-            correct: 0,
-            exp: "Internal nodes only store router keys and subtree pointers."
-          }
-        ]
-      },
-      {
-        id: "cn",
-        title: "Computer Networks",
-        questions: [
-          {
-            q: "In IPv4 packets, which field prevents packets from circulating endlessly in loops?",
-            options: ["TTL (Time To Live)", "Checksum", "Identification", "Window Size"],
-            correct: 0,
-            exp: "Routers decrement TTL on each hop; packets with TTL = 0 are discarded."
-          },
-          {
-            q: "What is the maximum data payload size in a standard Ethernet frame?",
-            options: ["1500 bytes", "64 bytes", "1518 bytes", "65535 bytes"],
-            correct: 0,
-            exp: "Standard Ethernet MTU is 1500 bytes of IP payload."
-          },
-          {
-            q: "Which protocol operates over UDP port 53 to resolve domain names?",
-            options: ["DNS", "HTTP", "FTP", "SMTP"],
-            correct: 0,
-            exp: "DNS queries use UDP port 53 for low latency resolution."
-          }
-        ]
-      }
-    ];
+  <!-- External Questions Script Linked Here -->
+  <script src="questions.js"></script>
 
-    // --- State Storage ---
+  <script>
     let currentUser = "";
     let topicHistory = {};
     let currentTopic = null;
@@ -1070,7 +744,6 @@
     let timerInterval = null;
     let secondsLeft = 224;
 
-    // --- DOM Elements ---
     const themeBtn = document.getElementById('theme-btn');
     const themeIcon = document.getElementById('theme-icon');
     const themeLabel = document.getElementById('theme-label');
@@ -1105,7 +778,6 @@
     const historyUserBadge = document.getElementById('history-user-badge');
     const historyItemsContainer = document.getElementById('history-items-container');
 
-    // --- Theme Switcher Logic ---
     function applyTheme(isLight) {
       if (isLight) {
         document.body.classList.add('light-mode');
@@ -1132,13 +804,11 @@
       applyTheme(!isCurrentlyLight);
     });
 
-    // --- Navigation Helper ---
     function showScreen(screen) {
       [loginScreen, topicsScreen, questionScreen, resultsScreen, historyScreen].forEach(s => s.classList.add('hidden'));
       screen.classList.remove('hidden');
     }
 
-    // --- 1. Login Handler ---
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = usernameInput.value.trim();
@@ -1150,9 +820,13 @@
       showScreen(topicsScreen);
     });
 
-    // --- 2. Topics Screen Rendering ---
     function renderTopicList() {
       topicContainer.innerHTML = '';
+      if (typeof TOPICS === 'undefined' || !Array.isArray(TOPICS)) {
+        topicContainer.innerHTML = '<div style="color:red; font-family: monospace;">questions.js failed to load. Check that questions.js exists in the same folder.</div>';
+        return;
+      }
+
       TOPICS.forEach((topic, idx) => {
         const li = document.createElement('li');
         const hist = topicHistory[topic.id];
@@ -1176,7 +850,6 @@
       });
     }
 
-    // --- 3. Start Quiz Flow ---
     function startTopicQuiz(topic) {
       currentTopic = topic;
       currentQIndex = 0;
@@ -1256,7 +929,6 @@
     nextBtn.addEventListener('click', () => recordAnswer(false));
     skipBtn.addEventListener('click', () => recordAnswer(true));
 
-    // --- 4. Quiz Completion & Review ---
     function finishTopicQuiz() {
       clearInterval(timerInterval);
       const correctCount = currentQuizAnswers.filter(a => a.isCorrect).length;
@@ -1326,7 +998,6 @@
       startTopicQuiz(currentTopic);
     });
 
-    // --- 5. Attempt History View ---
     openHistoryBtn.addEventListener('click', () => {
       const records = Object.values(topicHistory).filter(h => h.attemptsCount > 0);
       historyItemsContainer.innerHTML = '';
