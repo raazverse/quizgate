@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz Gate - GATE CS Practice</title>
+  <title>Quiz Gate - CS Learning & Practice Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@
       --bubble-bg: #1e293b;
       --bubble-answered: #059669;
       --bubble-current: #f59e0b;
+      --track-hover: rgba(245, 158, 11, 0.05);
     }
 
     body.light-mode {
@@ -37,6 +38,7 @@
       --bubble-bg: #e2ddd3;
       --bubble-answered: #10b981;
       --bubble-current: #b45309;
+      --track-hover: rgba(180, 83, 9, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -76,7 +78,7 @@
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       padding: clamp(1.75rem, 4.5vw, 3rem);
       border-radius: clamp(16px, 2.5vw, 24px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -118,6 +120,9 @@
       padding: 0.75rem 1.4rem;
       border-radius: 6px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .btn-danger {
@@ -131,6 +136,7 @@
       cursor: pointer;
     }
 
+    /* Screen 1: Login */
     #login-screen { max-width: 580px; }
     input[type="text"] {
       width: 100%;
@@ -144,6 +150,65 @@
       margin: 1rem 0 2rem;
     }
 
+    /* Screen 2: Track Choice Cards */
+    #tracks-screen { max-width: 780px; }
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .track-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .track-card {
+      border: 1.5px solid var(--border-line);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .track-card:hover {
+      border-color: var(--accent-gold);
+      background-color: var(--track-hover);
+      transform: translateY(-2px);
+    }
+    .track-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .track-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+    .track-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+    .track-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Screen 3: Topics List */
     .topic-list {
       list-style: none;
       display: grid;
@@ -155,12 +220,13 @@
       display: grid;
       grid-template-columns: 2rem 1fr auto;
       align-items: center;
-      padding: 0.9rem 0;
+      padding: 0.95rem 0;
       border-bottom: 1px solid var(--border-line);
       cursor: pointer;
     }
     .topic-item:hover { opacity: 0.8; }
 
+    /* Screen 4: Quiz Top Bar & Questions */
     .quiz-top-bar {
       display: flex;
       justify-content: space-between;
@@ -207,6 +273,7 @@
       gap: 0.5rem;
     }
 
+    /* Palette Drawer */
     .palette-overlay {
       position: fixed;
       inset: 0;
@@ -300,30 +367,75 @@
       <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
       <div class="brand-logo-text">QUIZ <span>GATE</span></div>
     </div>
-    <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">GATE CSE Comprehensive Test Series</h1>
-    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your student name to begin.</p>
+    <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">Comprehensive CS Practice Engine</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your student name to get started.</p>
     <form id="login-form">
       <input type="text" id="username" placeholder="e.g. rohan_k" required autocomplete="off" />
-      <button type="submit" class="btn-gold">Start Practice &rarr;</button>
+      <button type="submit" class="btn-gold">Continue &rarr;</button>
     </form>
   </main>
 
-  <!-- 2. TOPICS DASHBOARD -->
+  <!-- 2. TRACK SELECTION SCREEN (GATE vs PLACEMENT) -->
+  <main class="card hidden" id="tracks-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+      </div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;" id="user-display-track">Student</div>
+    </header>
+
+    <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);">
+      Choose Your Goal
+    </div>
+    <h2 style="font-family: 'Source Serif 4', serif; font-size: 1.8rem; margin: 0.4rem 0 1rem;">Select Preparation Track</h2>
+
+    <div class="track-grid">
+      <!-- Track 1: GATE CS -->
+      <div class="track-card" id="gate-track-btn">
+        <div>
+          <div class="track-badge">Competitive Exam</div>
+          <div class="track-title">GATE CS Prep</div>
+          <div class="track-desc">
+            Core Computer Science, Engineering Mathematics, Discrete Math, Algorithms, OS, DBMS, TOC, and Computer Networks.
+          </div>
+        </div>
+        <div class="track-meta">13 Subjects &bull; 150+ Qs each &rarr;</div>
+      </div>
+
+      <!-- Track 2: Placement Prep -->
+      <div class="track-card" id="placement-track-btn">
+        <div>
+          <div class="track-badge">Campus &amp; Industry</div>
+          <div class="track-title">Placement Prep</div>
+          <div class="track-desc">
+            DSA Coding Concepts, System Design, SQL Queries, OOPS &amp; Java/C++, Aptitude, Logical Reasoning &amp; Core CS MCQs.
+          </div>
+        </div>
+        <div class="track-meta">10 Modules &bull; 150+ Qs each &rarr;</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. TOPICS DASHBOARD -->
   <main class="card hidden" id="topics-screen">
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;" id="user-display">Student</div>
+      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="back-to-tracks-btn">&larr; Switch Track</button>
     </header>
-    <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted); margin-bottom:1rem;">
-      Select Subject (150 Questions Each)
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
+      <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);" id="track-name-badge">
+        GATE CS Subjects
+      </div>
+      <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-gold);">150 Qs Available</div>
     </div>
     <ul class="topic-list" id="topic-container"></ul>
   </main>
 
-  <!-- 3. QUESTION PRACTICE ENGINE -->
+  <!-- 4. QUESTION PRACTICE ENGINE -->
   <main class="card hidden" id="question-screen">
     <div class="quiz-top-bar">
       <div>
@@ -345,7 +457,7 @@
     </div>
   </main>
 
-  <!-- 4. RESULTS REVIEW -->
+  <!-- 5. RESULTS REVIEW -->
   <main class="card hidden" id="results-screen">
     <div class="brand-logo-wrap" style="margin-bottom: 1.5rem;">
       <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
@@ -354,55 +466,93 @@
     <h2 style="font-family: 'Source Serif 4', serif; font-size: 2rem; margin-bottom: 0.5rem;">Test Summary</h2>
     <div id="score-summary" style="font-family:'JetBrains Mono', monospace; font-size: 1.1rem; color: var(--accent-gold); margin-bottom: 1.5rem;"></div>
     <div id="review-list" style="max-height: 50vh; overflow-y: auto; padding-right: 0.5rem;"></div>
-    <button class="btn-outline" style="margin-top: 1.5rem;" id="back-to-topics">&larr; Back to Topics</button>
+    <button class="btn-outline" style="margin-top: 1.5rem;" id="back-to-topics">&larr; Back to Subjects</button>
   </main>
 
   <footer class="app-footer">&copy; 2026 Quiz Gate. All copyrights reserved.</footer>
 
   <script>
-    // --- Master Topics Manifest ---
-    const ALL_TOPICS = [
-      { id: "ga", title: "General Aptitude" },
-      { id: "em", title: "Engineering Mathematics" },
-      { id: "dm", title: "Discrete Mathematics" },
-      { id: "c-prog", title: "Programming in C" },
-      { id: "ds", title: "Data Structures" },
-      { id: "algo", title: "Algorithms" },
-      { id: "dl", title: "Digital Logic" },
-      { id: "coa", title: "Computer Organization & Architecture" },
-      { id: "toc", title: "Theory of Computation" },
-      { id: "cd", title: "Compiler Design" },
-      { id: "os", title: "Operating Systems" },
-      { id: "dbms", title: "Database Management Systems" },
-      { id: "cn", title: "Computer Networks" }
-    ];
+    // --- 1. Master Course Tracks Data ---
+    const TRACKS = {
+      gate: {
+        title: "GATE CS Subjects",
+        topics: [
+          { id: "ga", title: "General Aptitude" },
+          { id: "em", title: "Engineering Mathematics" },
+          { id: "dm", title: "Discrete Mathematics" },
+          { id: "c-prog", title: "Programming in C" },
+          { id: "ds", title: "Data Structures" },
+          { id: "algo", title: "Algorithms" },
+          { id: "dl", title: "Digital Logic" },
+          { id: "coa", title: "Computer Organization & Architecture" },
+          { id: "toc", title: "Theory of Computation" },
+          { id: "cd", title: "Compiler Design" },
+          { id: "os", title: "Operating Systems" },
+          { id: "dbms", title: "Database Management Systems" },
+          { id: "cn", title: "Computer Networks" }
+        ]
+      },
+      placement: {
+        title: "Placement Preparation Modules",
+        topics: [
+          { id: "dsa-interview", title: "Data Structures & Algorithms (Interview)" },
+          { id: "oops", title: "Object Oriented Programming (C++/Java)" },
+          { id: "dbms-sql", title: "DBMS & SQL Query Practice" },
+          { id: "os-core", title: "Operating Systems (Interview Core)" },
+          { id: "cn-interview", title: "Computer Networks (Protocols & Sockets)" },
+          { id: "system-design", title: "Low-Level & High-Level System Design" },
+          { id: "quant-apt", title: "Quantitative Aptitude" },
+          { id: "logical-reasoning", title: "Logical Reasoning & Puzzles" },
+          { id: "verbal-ability", title: "Verbal Ability & English" },
+          { id: "web-tech", title: "Web Tech & Full Stack Basics (JS/React/Node)" }
+        ]
+      }
+    };
 
-    // Seed questions to start with
+    // --- 2. Seed Question Bank for Realistic Testing ---
     const SEED_QUESTIONS = {
+      // GATE Core Examples
       "ds": [
         { q: "A max-heap is built from an array of n distinct elements using bottom-up build-heap. What is the tightest asymptotic running time?", options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"], correct: 1 },
-        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2 },
-        { q: "What is the worst-case lookup time in an AVL tree containing n elements?", options: ["O(log n)", "O(n)", "O(1)", "O(n log n)"], correct: 0 }
+        { q: "For a BST storing subtree sizes at every node, what is the worst-case time to find the k-th smallest element?", options: ["O(n)", "O(log n)", "O(h), where h is height", "O(1)"], correct: 2 }
       ],
       "algo": [
         { q: "What is the worst-case time complexity of Quickselect with deterministic Median-of-Medians?", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], correct: 0 },
         { q: "The Bellman-Ford algorithm detects negative weight cycles in a graph with V vertices and E edges in:", options: ["O(V * E)", "O(V + E)", "O(V^2)", "O(E log V)"], correct: 0 }
+      ],
+      // Placement Core Examples
+      "dsa-interview": [
+        { q: "Which data structure is most optimal for implementing an LRU (Least Recently Used) Cache?", options: ["Doubly Linked List + Hash Map", "Singly Linked List + Binary Search", "Array + Stack", "Min-Heap only"], correct: 0 },
+        { q: "What is the time complexity to find a cycle in a linked list using Floyd's Tortoise and Hare algorithm?", options: ["O(n) time, O(1) space", "O(n log n) time, O(n) space", "O(n^2) time, O(1) space", "O(1) time, O(n) space"], correct: 0 }
+      ],
+      "oops": [
+        { q: "Which of the following OOP concepts is achieved via method overriding at runtime?", options: ["Run-time Polymorphism", "Compile-time Polymorphism", "Encapsulation only", "Operator Overloading"], correct: 0 },
+        { q: "Why are virtual destructors used in C++ base classes?", options: ["To prevent memory leaks when deleting derived objects via base pointers", "To make the class abstract", "To prevent inheritance", "To speed up compilation"], correct: 0 }
+      ],
+      "dbms-sql": [
+        { q: "In SQL, which clause is strictly required when filtering the output of an aggregate function like COUNT() or AVG()?", options: ["HAVING", "WHERE", "GROUP BY only", "ORDER BY"], correct: 0 },
+        { q: "What is the difference between TRUNCATE and DELETE in SQL?", options: ["TRUNCATE is DDL and cannot be rolled back easily; DELETE is DML", "DELETE cannot use WHERE clauses", "TRUNCATE deletes row-by-row with logs", "Both are identical"], correct: 0 }
+      ],
+      "system-design": [
+        { q: "Which database partitioning technique distributes data evenly across nodes using a ring structure and virtual nodes?", options: ["Consistent Hashing", "Round Robin Partitioning", "Range Partitioning", "Vertical Sharding"], correct: 0 },
+        { q: "In the CAP Theorem, which two properties are prioritized by distributed databases like Cassandra under network partition?", options: ["Availability and Partition Tolerance (AP)", "Consistency and Availability (CA)", "Consistency and Partition Tolerance (CP)", "All three simultaneously"], correct: 0 }
       ]
     };
 
-    // Generates a complete 150-question bank for any topic seamlessly
-    function generateTopicBank(topic) {
+    // Topic Bank Synthesizer up to 150 Qs
+    function generateTopicBank(topic, trackKey) {
       const seeds = SEED_QUESTIONS[topic.id] || [];
       const bank = [...seeds];
+      const prefix = trackKey === 'gate' ? 'GATE CSE' : 'Placement Prep';
       while (bank.length < 150) {
         const num = bank.length + 1;
         bank.push({
-          q: `[${topic.title} - Question ${num}]: Which of the following statements is asymptotically correct for GATE CSE topic ${topic.title}?`,
+          q: `[${topic.title} - Question ${num}]: Which of the following statements represents standard industry/academic best practice for ${topic.title}?`,
           options: [
-            `Standard property A for ${topic.title} holds strictly.`,
-            `Worst-case complexity is bounded by logarithmic factor.`,
-            `The optimal approach requires O(n) auxiliary space.`,
-            `None of the above statements are true.`
+            `Standard design property A for ${topic.title} holds true under ideal conditions.`,
+            `The optimal approach requires logarithmic auxiliary space overhead.`,
+            `Worst-case evaluation complexity scales quadratically with input size.`,
+            `None of the above statements are valid.`
           ],
           correct: (num % 4)
         });
@@ -412,13 +562,15 @@
 
     // App State
     let currentUser = "";
+    let currentTrackKey = "gate";
     let activeTopic = null;
     let questionsList = [];
     let userAnswers = {};
     let currentIndex = 0;
 
-    // Screens
+    // Screen Elements
     const loginScreen = document.getElementById('login-screen');
+    const tracksScreen = document.getElementById('tracks-screen');
     const topicsScreen = document.getElementById('topics-screen');
     const questionScreen = document.getElementById('question-screen');
     const resultsScreen = document.getElementById('results-screen');
@@ -430,26 +582,39 @@
     document.getElementById('theme-btn').onclick = () => document.body.classList.toggle('light-mode');
 
     function showScreen(screen) {
-      [loginScreen, topicsScreen, questionScreen, resultsScreen].forEach(s => s.classList.add('hidden'));
+      [loginScreen, tracksScreen, topicsScreen, questionScreen, resultsScreen].forEach(s => s.classList.add('hidden'));
       screen.classList.remove('hidden');
     }
 
-    // 1. Direct Login Transition
+    // 1. Login Handler
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const val = document.getElementById('username').value.trim();
       if (!val) return;
       currentUser = val;
-      document.getElementById('user-display').textContent = currentUser;
-      renderTopics();
-      showScreen(topicsScreen);
+      document.getElementById('user-display-track').textContent = currentUser;
+      showScreen(tracksScreen);
     });
 
-    // 2. Render Topics
-    function renderTopics() {
+    // 2. Track Selection Handlers
+    document.getElementById('gate-track-btn').onclick = () => selectTrack('gate');
+    document.getElementById('placement-track-btn').onclick = () => selectTrack('placement');
+
+    function selectTrack(trackKey) {
+      currentTrackKey = trackKey;
+      const trackData = TRACKS[trackKey];
+      document.getElementById('track-name-badge').textContent = trackData.title;
+      renderTopics(trackData.topics);
+      showScreen(topicsScreen);
+    }
+
+    document.getElementById('back-to-tracks-btn').onclick = () => showScreen(tracksScreen);
+
+    // 3. Render Topics List
+    function renderTopics(topics) {
       const container = document.getElementById('topic-container');
       container.innerHTML = '';
-      ALL_TOPICS.forEach((t, i) => {
+      topics.forEach((t, i) => {
         const li = document.createElement('li');
         li.className = 'topic-item';
         li.innerHTML = `
@@ -462,10 +627,10 @@
       });
     }
 
-    // 3. Start Topic Quiz
+    // 4. Start Quiz
     function startTopic(topic) {
       activeTopic = topic;
-      questionsList = generateTopicBank(topic);
+      questionsList = generateTopicBank(topic, currentTrackKey);
       userAnswers = {};
       currentIndex = 0;
 
@@ -475,7 +640,7 @@
       showScreen(questionScreen);
     }
 
-    // 4. Render Active Question
+    // 5. Render Question
     function loadQuestion(idx) {
       currentIndex = idx;
       const q = questionsList[idx];
@@ -502,7 +667,7 @@
       updatePaletteBubbles();
     }
 
-    // 5. Drawer Palette Logic
+    // 6. Question Palette Drawer
     function renderPaletteBubbles() {
       bubbleGrid.innerHTML = '';
       questionsList.forEach((_, idx) => {
@@ -536,7 +701,7 @@
     document.getElementById('close-palette-btn').onclick = () => togglePalette(false);
     overlay.onclick = () => togglePalette(false);
 
-    // Navigation Controls
+    // Nav Controls
     document.getElementById('prev-btn').onclick = () => { if (currentIndex > 0) loadQuestion(currentIndex - 1); };
     document.getElementById('next-btn').onclick = () => {
       if (currentIndex < questionsList.length - 1) {
@@ -546,10 +711,10 @@
       }
     };
     document.getElementById('submit-test-btn').onclick = () => {
-      if (confirm("Are you sure you want to submit the test now?")) submitTest();
+      if (confirm("Are you sure you want to submit your test now?")) submitTest();
     };
 
-    // 6. Test Evaluation & Summary
+    // 7. Results & Summary
     function submitTest() {
       let correct = 0;
       const review = document.getElementById('review-list');
