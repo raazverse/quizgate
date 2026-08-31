@@ -415,7 +415,7 @@
       align-items: center;
     }
 
-    /* Arranged Question Palette Drawer */
+    /* 50-Question Segmented Palette Drawer */
     .palette-overlay {
       position: fixed;
       inset: 0;
@@ -454,7 +454,6 @@
       font-size: 0.9rem;
     }
 
-    /* Palette Filter Range Tabs */
     .palette-tabs-wrap {
       display: flex;
       gap: 0.35rem;
@@ -471,8 +470,8 @@
       border: 1px solid var(--border-line);
       color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
@@ -599,7 +598,7 @@
     <button class="theme-toggle-btn" id="theme-btn">☀️ Theme</button>
   </div>
 
-  <!-- Arranged Question List Drawer -->
+  <!-- 50-Question Segmented Palette Drawer -->
   <div class="palette-overlay" id="palette-overlay"></div>
   <aside class="palette-drawer" id="palette-drawer">
     <div class="palette-header">
@@ -607,14 +606,11 @@
       <button class="btn-outline" style="padding: 0.2rem 0.5rem;" id="close-palette-btn">✕</button>
     </div>
 
-    <!-- Quick Range Filter Tabs -->
+    <!-- 50-Question Filter Tabs -->
     <div class="palette-tabs-wrap" id="palette-range-tabs">
-      <button class="palette-tab-btn active" data-range="all">All (1-150)</button>
-      <button class="palette-tab-btn" data-range="1-30">1–30</button>
-      <button class="palette-tab-btn" data-range="31-60">31–60</button>
-      <button class="palette-tab-btn" data-range="61-90">61–90</button>
-      <button class="palette-tab-btn" data-range="91-120">91–120</button>
-      <button class="palette-tab-btn" data-range="121-150">121–150</button>
+      <button class="palette-tab-btn active" data-range="1-50">1–50</button>
+      <button class="palette-tab-btn" data-range="51-100">51–100</button>
+      <button class="palette-tab-btn" data-range="101-150">101–150</button>
       <button class="palette-tab-btn" data-range="bookmarks">⭐ Bookmarked</button>
     </div>
 
@@ -643,7 +639,7 @@
     </form>
   </main>
 
-  <!-- 2. TRACK SELECTION SCREEN -->
+  <!-- 2. TRACK SELECTION SCREEN (No Outer Logout Button) -->
   <main class="card hidden" id="tracks-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -653,7 +649,6 @@
       <div class="user-nav-actions">
         <span class="user-tag" id="user-display-track">User: <strong>Student</strong></span>
         <button class="btn-outline" id="open-dash-btn-track">Dashboard</button>
-        <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </header>
 
@@ -687,7 +682,7 @@
     </div>
   </main>
 
-  <!-- 3. TOPICS DASHBOARD -->
+  <!-- 3. TOPICS DASHBOARD (No Outer Logout Button) -->
   <main class="card hidden" id="topics-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -698,7 +693,6 @@
         <span class="user-tag" id="user-display-topics">User: <strong>Student</strong></span>
         <button class="btn-outline" id="open-dash-btn-topics">Dashboard</button>
         <button class="btn-outline" id="back-to-tracks-btn">&larr; Tracks</button>
-        <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </header>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
@@ -750,7 +744,7 @@
     </div>
   </main>
 
-  <!-- 5. USER PERFORMANCE DASHBOARD -->
+  <!-- 5. USER PERFORMANCE DASHBOARD (Logout Placed Strictly Here Between Logs & Topics) -->
   <main class="card hidden" id="dashboard-screen">
     <header class="header">
       <div class="brand-logo-wrap">
@@ -759,8 +753,8 @@
       </div>
       <div class="user-nav-actions">
         <button class="btn-outline" id="open-logs-btn">Activity Logs &rarr;</button>
-        <button class="btn-outline" id="close-dash-btn">&larr; Topics</button>
         <button class="btn-outline btn-logout" onclick="logoutUser()">🚪 Logout</button>
+        <button class="btn-outline" id="close-dash-btn">&larr; Topics</button>
       </div>
     </header>
 
@@ -906,7 +900,7 @@
     let activeTopic = null;
     let questionsList = [];
     let currentIndex = 0;
-    let activePaletteRange = "all";
+    let activePaletteRange = "1-50";
 
     let globalTimerInterval = null;
 
@@ -1083,7 +1077,6 @@
       currentIndex = state.lastIndex || 0;
 
       document.getElementById('topic-badge').textContent = topic.title;
-      renderPaletteBubbles();
       loadQuestion(currentIndex);
       startTimers();
       showScreen(questionScreen);
@@ -1126,7 +1119,6 @@
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
-      // Update Bookmark Button state
       if (isBookmarked) {
         bookmarkBtn.classList.add('active');
         bookmarkBtn.innerHTML = '★ Bookmarked';
@@ -1169,7 +1161,6 @@
         opts.appendChild(li);
       });
 
-      // Explanation Box
       if (isSubmitted) {
         const isCorrect = selectedChoice === q.correct;
         instantStatusBadge.textContent = isCorrect ? '✓ CORRECT' : '✗ INCORRECT';
@@ -1252,24 +1243,21 @@
       loadQuestion(idx);
     }
 
-    // 7. Arranged Palette Logic with Filter Tabs
+    // 7. 50-Question Segmented Palette Logic
     function renderPaletteBubbles() {
       bubbleGrid.innerHTML = '';
       const state = getActiveTopicState(activeTopic.id);
 
-      let start = 0, end = questionsList.length;
-      if (activePaletteRange === "1-30") { start = 0; end = 30; }
-      else if (activePaletteRange === "31-60") { start = 30; end = 60; }
-      else if (activePaletteRange === "61-90") { start = 60; end = 90; }
-      else if (activePaletteRange === "91-120") { start = 90; end = 120; }
-      else if (activePaletteRange === "121-150") { start = 120; end = 150; }
+      let start = 0, end = 50;
+      if (activePaletteRange === "51-100") { start = 50; end = 100; }
+      else if (activePaletteRange === "101-150") { start = 100; end = 150; }
 
       let matchCount = 0;
 
       questionsList.forEach((_, idx) => {
         const isBookmarked = state.bookmarks && state.bookmarks[idx];
         if (activePaletteRange === "bookmarks" && !isBookmarked) return;
-        if (activePaletteRange !== "all" && activePaletteRange !== "bookmarks") {
+        if (activePaletteRange !== "bookmarks") {
           if (idx < start || idx >= end) return;
         }
 
@@ -1292,7 +1280,7 @@
       });
 
       if (matchCount === 0) {
-        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; font-family:\'JetBrains Mono\';">No questions in this filter.</div>';
+        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; font-family:\'JetBrains Mono\';">No questions in this range.</div>';
       }
 
       updatePaletteCounters();
@@ -1321,7 +1309,17 @@
       renderPaletteBubbles();
     }
 
-    // Range Tab Click Listeners
+    // Auto-detect matching 50-question range for current question
+    function autoSelectActiveQuestionRange() {
+      if (currentIndex >= 0 && currentIndex < 50) activePaletteRange = "1-50";
+      else if (currentIndex >= 50 && currentIndex < 100) activePaletteRange = "51-100";
+      else if (currentIndex >= 100 && currentIndex < 150) activePaletteRange = "101-150";
+
+      document.querySelectorAll('.palette-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-range') === activePaletteRange);
+      });
+    }
+
     document.querySelectorAll('.palette-tab-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.palette-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1332,6 +1330,7 @@
     });
 
     function togglePalette(open) {
+      if (open) autoSelectActiveQuestionRange();
       drawer.classList.toggle('open', open);
       overlay.classList.toggle('open', open);
       if (open) renderPaletteBubbles();
