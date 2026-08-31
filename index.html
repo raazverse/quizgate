@@ -189,25 +189,49 @@
       background: rgba(239, 68, 68, 0.1);
     }
 
+    /* Above Question Meta Row (Expected Time & Bookmark) */
+    .question-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
     .btn-bookmark {
       background: transparent;
       border: 1px solid var(--border-line);
       color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
-      height: 36px;
-      padding: 0 0.8rem;
+      height: 32px;
+      padding: 0 0.75rem;
       border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
       transition: all 0.15s ease;
     }
+    .btn-bookmark:hover { border-color: var(--accent-gold); }
     .btn-bookmark.active {
       border-color: var(--accent-gold);
       background: rgba(245, 158, 11, 0.12);
       color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .expected-time-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      height: 32px;
+      padding: 0 0.65rem;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: inline-flex;
+      align-items: center;
     }
 
     /* Screen 1: Login */
@@ -323,18 +347,6 @@
     }
     .timer-pill strong { color: var(--accent-gold); }
 
-    .expected-time-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 0.25rem 0.55rem;
-      border-radius: 4px;
-      background: rgba(245, 158, 11, 0.12);
-      color: var(--accent-gold);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      display: inline-block;
-      margin-bottom: 0.75rem;
-    }
-
     .palette-toggle-btn {
       background: var(--card-bg);
       border: 1px solid var(--border-line);
@@ -430,7 +442,7 @@
       align-items: center;
     }
 
-    /* 50-Question Segmented Palette Drawer */
+    /* Question Drawer & Compact Fixed Bubble Grid */
     .palette-overlay {
       position: fixed;
       inset: 0;
@@ -444,9 +456,9 @@
     .palette-drawer {
       position: fixed;
       top: 0;
-      right: -420px;
+      right: -440px;
       width: 100%;
-      max-width: 390px;
+      max-width: 380px;
       height: 100vh;
       background-color: var(--drawer-bg);
       border-left: 1px solid var(--card-border);
@@ -512,42 +524,46 @@
       margin-bottom: 0.85rem;
     }
 
+    /* Fixed Compact Bubble Grid */
     .bubble-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
       gap: 0.5rem;
       overflow-y: auto;
       padding-right: 0.3rem;
       flex: 1;
+      align-content: start;
     }
     .bubble-grid::-webkit-scrollbar { width: 4px; }
     .bubble-grid::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 4px; }
 
     .q-bubble {
-      aspect-ratio: 1;
+      width: 100%;
+      height: 44px;
+      min-height: 44px;
+      max-height: 44px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       border-radius: 6px;
       background: var(--bubble-bg);
       color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       border: 1.5px solid transparent;
       position: relative;
       transition: transform 0.1s ease, border-color 0.1s ease;
     }
-    .q-bubble:hover { transform: scale(1.06); border-color: var(--accent-gold); }
+    .q-bubble:hover { transform: scale(1.05); border-color: var(--accent-gold); }
     .q-bubble.correct { background: var(--bubble-correct); color: #fff; }
     .q-bubble.wrong { background: var(--bubble-wrong); color: #fff; }
     .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
     .q-bubble .star-tag {
       position: absolute;
-      top: 1px;
-      right: 2px;
+      top: 2px;
+      right: 3px;
       font-size: 0.55rem;
       line-height: 1;
     }
@@ -719,7 +735,7 @@
     <ul class="topic-list" id="topic-container"></ul>
   </main>
 
-  <!-- 4. ACTIVE QUESTION VIEW -->
+  <!-- 4. ACTIVE QUESTION VIEW (Bookmark Aligned with Expected Time) -->
   <main class="card hidden" id="question-screen">
     <div class="header" style="margin-bottom: 1.25rem;">
       <button class="btn-outline btn-header-small" id="exit-topic-btn">&larr; Exit Topic</button>
@@ -730,7 +746,6 @@
       </div>
 
       <div style="display:flex; gap:0.5rem; align-items:center;">
-        <button class="btn-bookmark" id="bookmark-btn">☆ Bookmark</button>
         <button class="palette-toggle-btn" id="open-palette-btn">Questions (1–150)</button>
         <button class="btn-outline btn-header-small" id="reset-topic-btn">↺ Reset</button>
       </div>
@@ -744,7 +759,12 @@
       <div id="instant-status-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:600;"></div>
     </div>
 
-    <div><span class="expected-time-pill">⏱ Expected Time: 1min 30sec</span></div>
+    <!-- Aligned Row: Expected Time on Left | Bookmark Button on Right -->
+    <div class="question-meta-row">
+      <span class="expected-time-pill">⏱ Expected Time: 1min 30sec</span>
+      <button class="btn-bookmark" id="bookmark-btn">☆ Bookmark</button>
+    </div>
+
     <div class="question-statement" id="question-text">Loading question...</div>
     <ul class="options-list" id="options-container"></ul>
 
@@ -1134,6 +1154,7 @@
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
+      // Update Bookmark Button state
       if (isBookmarked) {
         bookmarkBtn.classList.add('active');
         bookmarkBtn.innerHTML = '★ Bookmarked';
@@ -1258,7 +1279,7 @@
       loadQuestion(idx);
     }
 
-    // 7. 50-Question Segmented Palette Logic
+    // 7. Compact 50-Question Segmented Palette
     function renderPaletteBubbles() {
       bubbleGrid.innerHTML = '';
       const state = getActiveTopicState(activeTopic.id);
@@ -1279,7 +1300,7 @@
         matchCount++;
         const b = document.createElement('div');
         b.className = 'q-bubble';
-        b.innerHTML = `<span class="q-num">${idx + 1}</span>${isBookmarked ? '<span class="star-tag">⭐</span>' : ''}`;
+        b.innerHTML = `<span>${idx + 1}</span>${isBookmarked ? '<span class="star-tag">⭐</span>' : ''}`;
         
         if (state.submitted && state.submitted[idx]) {
           const isCorrect = (state.userChoices[idx] === questionsList[idx].correct);
@@ -1295,7 +1316,7 @@
       });
 
       if (matchCount === 0) {
-        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; font-family:\'JetBrains Mono\';">No questions in this range.</div>';
+        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; font-family:\'JetBrains Mono\';">No questions in this filter.</div>';
       }
 
       updatePaletteCounters();
