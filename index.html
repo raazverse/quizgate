@@ -9,16 +9,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* Default: Dark Theme */
     :root {
-      --bg-black: #080a0f;
-      --card-blue: #0f172a;
+      --bg-body: #080a0f;
+      --card-bg: #0f172a;
       --card-border: #1e293b;
       --accent-gold: #f59e0b;
       --accent-gold-light: #fbbf24;
-      --text-white: #f8fafc;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border-line: #1e293b;
-      --btn-hover: #1e293b;
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      --option-hover: rgba(255, 255, 255, 0.04);
+      --option-selected-bg: rgba(245, 158, 11, 0.12);
+      --badge-correct-bg: rgba(16, 185, 129, 0.15);
+      --badge-correct-text: #34d399;
+      --badge-incorrect-bg: rgba(239, 68, 68, 0.15);
+      --badge-incorrect-text: #f87171;
+      --badge-skipped-bg: rgba(148, 163, 184, 0.15);
+      --badge-skipped-text: #94a3b8;
+      --btn-text: #080a0f;
+      --bar-bg: #1e293b;
+      --footer-text: #475569;
+    }
+
+    /* Light Theme Palette */
+    body.light-mode {
+      --bg-body: #f1ede4;
+      --card-bg: #faf7f0;
+      --card-border: #e2ddd3;
+      --accent-gold: #b45309;
+      --accent-gold-light: #d97706;
+      --text-main: #1b2430;
+      --text-muted: #64748b;
+      --border-line: #e2ddd3;
+      --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+      --option-hover: rgba(0, 0, 0, 0.03);
+      --option-selected-bg: rgba(180, 83, 9, 0.08);
+      --badge-correct-bg: #d1fae5;
+      --badge-correct-text: #065f46;
+      --badge-incorrect-bg: #fee2e2;
+      --badge-incorrect-text: #991b1b;
+      --badge-skipped-bg: #e2e8f0;
+      --badge-skipped-text: #475569;
+      --btn-text: #ffffff;
+      --bar-bg: #e2ddd3;
+      --footer-text: #94a3b8;
     }
 
     * {
@@ -28,7 +64,7 @@
     }
 
     body {
-      background-color: var(--bg-black);
+      background-color: var(--bg-body);
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
       display: flex;
@@ -36,21 +72,57 @@
       justify-content: center;
       align-items: center;
       padding: clamp(1rem, 3vw, 2.5rem);
-      color: var(--text-white);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      position: relative;
+    }
+
+    /* Top-Right Theme Toggle */
+    .theme-toggle-container {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 1000;
+    }
+
+    .theme-toggle-btn {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-line);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent-gold);
+      transform: scale(1.03);
     }
 
     /* Main Container Card */
     .card {
-      background-color: var(--card-blue);
+      background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       width: 100%;
       max-width: 840px;
       padding: clamp(1.75rem, 4.5vw, 3rem);
       border-radius: clamp(16px, 2.5vw, 24px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Common App Header */
+    /* Common Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -80,7 +152,7 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1.1;
-      color: var(--text-white);
+      color: var(--text-main);
     }
 
     .brand-logo-text span {
@@ -124,9 +196,7 @@
       margin-bottom: 1rem;
     }
 
-    /* =========================================
-       SCREEN 1: LOGIN
-       ========================================= */
+    /* Screen 1: Login */
     #login-screen {
       max-width: 580px;
     }
@@ -150,7 +220,7 @@
       font-size: clamp(1.85rem, 3.5vw, 2.35rem);
       line-height: 1.2;
       margin-bottom: 1.25rem;
-      color: #ffffff;
+      color: var(--text-main);
     }
 
     p.lead {
@@ -183,7 +253,7 @@
       padding: 0.6rem 0;
       font-size: 1.15rem;
       font-family: inherit;
-      color: #ffffff;
+      color: var(--text-main);
       outline: none;
       transition: border-color 0.2s ease;
     }
@@ -195,7 +265,7 @@
     /* Buttons */
     .btn-gold {
       background-color: var(--accent-gold);
-      color: #080a0f;
+      color: var(--btn-text);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.95rem;
       font-weight: 600;
@@ -223,7 +293,7 @@
 
     .btn-outline {
       background: transparent;
-      color: #ffffff;
+      color: var(--text-main);
       border: 1.5px solid var(--border-line);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.95rem;
@@ -242,9 +312,7 @@
       background: rgba(245, 158, 11, 0.05);
     }
 
-    /* =========================================
-       SCREEN 2: TOPICS LIST
-       ========================================= */
+    /* Screen 2: Topics */
     .topic-list {
       list-style: none;
       display: grid;
@@ -283,7 +351,7 @@
     .topic-name {
       font-size: 0.95rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-main);
       line-height: 1.35;
     }
 
@@ -300,9 +368,7 @@
       color: var(--accent-gold);
     }
 
-    /* =========================================
-       SCREEN 3: QUESTION & QUIZ SCREEN
-       ========================================= */
+    /* Screen 3: Quiz */
     #question-screen {
       max-width: 680px;
     }
@@ -337,7 +403,7 @@
       line-height: 1.5;
       font-weight: 500;
       margin-bottom: 2rem;
-      color: #f1f5f9;
+      color: var(--text-main);
     }
 
     .options-list {
@@ -359,11 +425,11 @@
     }
 
     .option-item:hover {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--option-hover);
     }
 
     .option-item.selected {
-      background: rgba(245, 158, 11, 0.1);
+      background: var(--option-selected-bg);
       border-color: var(--accent-gold);
     }
 
@@ -381,7 +447,7 @@
 
     .option-text {
       font-size: 1rem;
-      color: #e2e8f0;
+      color: var(--text-main);
     }
 
     .quiz-actions {
@@ -390,9 +456,7 @@
       align-items: center;
     }
 
-    /* =========================================
-       SCREEN 4: RESULTS REVIEW SCREEN
-       ========================================= */
+    /* Screen 4: Results */
     #results-screen {
       max-width: 680px;
     }
@@ -440,28 +504,28 @@
     }
 
     .pill-badge.correct {
-      background-color: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background-color: var(--badge-correct-bg);
+      color: var(--badge-correct-text);
+      border: 1px solid currentColor;
     }
 
     .pill-badge.incorrect {
-      background-color: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      background-color: var(--badge-incorrect-bg);
+      color: var(--badge-incorrect-text);
+      border: 1px solid currentColor;
     }
 
     .pill-badge.skipped {
-      background-color: rgba(148, 163, 184, 0.15);
-      color: #94a3b8;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background-color: var(--badge-skipped-bg);
+      color: var(--badge-skipped-text);
+      border: 1px solid currentColor;
     }
 
     .review-q-text {
       font-size: 1rem;
       line-height: 1.45;
       font-weight: 500;
-      color: #f1f5f9;
+      color: var(--text-main);
       margin-bottom: 0.75rem;
     }
 
@@ -485,9 +549,7 @@
       margin-top: 2.5rem;
     }
 
-    /* =========================================
-       SCREEN 5: ATTEMPT HISTORY SCREEN
-       ========================================= */
+    /* Screen 5: History */
     #history-screen {
       max-width: 680px;
     }
@@ -506,7 +568,7 @@
     .history-subject-name {
       font-size: 1.05rem;
       font-weight: 600;
-      color: #f8fafc;
+      color: var(--text-main);
       max-width: 60%;
       line-height: 1.35;
     }
@@ -525,14 +587,14 @@
     .progress-bar-bg {
       width: 100%;
       height: 7px;
-      background-color: var(--border-line);
+      background-color: var(--bar-bg);
       border-radius: 4px;
       overflow: hidden;
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
       border-radius: 4px;
     }
 
@@ -543,13 +605,12 @@
       padding: 2.5rem 0;
     }
 
-    /* Footer Copyrights */
     .app-footer {
       margin-top: 2rem;
       text-align: center;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
-      color: #475569;
+      color: var(--footer-text);
       letter-spacing: 0.05em;
     }
 
@@ -560,10 +621,18 @@
 </head>
 <body>
 
+  <!-- Top-Right Fixed Theme Switch Button -->
+  <div class="theme-toggle-container">
+    <button class="theme-toggle-btn" id="theme-btn" aria-label="Toggle Light and Dark Mode">
+      <span id="theme-icon">☀️</span>
+      <span id="theme-label">Light Mode</span>
+    </button>
+  </div>
+
   <!-- 1. LOGIN SCREEN -->
   <main class="card" id="login-screen">
     <div class="login-brand-header">
-      <img src="logo.png.jpeg" alt="Quiz Gate Logo" class="brand-logo-img" />
+      <img src="logo.png" alt="Quiz Gate Logo" class="brand-logo-img" />
       <div>
         <div class="badge" style="margin-bottom: 0.25rem;">GATE CS &bull; PRACTICE</div>
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
@@ -588,7 +657,7 @@
   <main class="card hidden" id="topics-screen">
     <header class="header">
       <div class="brand-logo-wrap">
-        <img src="logo.png.jpeg" alt="Quiz Gate Logo" class="brand-logo-img" />
+        <img src="logo.png" alt="Quiz Gate Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-meta-link">
@@ -605,7 +674,7 @@
   <main class="card hidden" id="question-screen">
     <header class="header">
       <div class="brand-logo-wrap">
-        <img src="logo.png.jpeg" alt="Quiz Gate Logo" class="brand-logo-img" />
+        <img src="logo.png" alt="Quiz Gate Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="quiz-timer" id="timer">03:44</div>
@@ -632,12 +701,12 @@
 
   <!-- 4. REVIEW & SCORE SCREEN -->
   <main class="card hidden" id="results-screen">
-    <div class="header">
+    <header class="header">
       <div class="brand-logo-wrap">
-        <img src="logo.png.jpeg" alt="Quiz Gate Logo" class="brand-logo-img" />
+        <img src="logo.png" alt="Quiz Gate Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
-    </div>
+    </header>
 
     <div class="big-score-header">
       <div class="big-score" id="score-numerator">1</div>
@@ -656,7 +725,7 @@
   <main class="card hidden" id="history-screen">
     <header class="header">
       <div class="brand-logo-wrap">
-        <img src="logo.png.jpeg" alt="Quiz Gate Logo" class="brand-logo-img" />
+        <img src="logo.png" alt="Quiz Gate Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
     </header>
@@ -670,13 +739,12 @@
     </div>
   </main>
 
-  <!-- Copyright Footer -->
   <footer class="app-footer">
     &copy; 2026 Quiz Gate. All copyrights reserved.
   </footer>
 
   <script>
-    // --- 13 GATE CS Topics Data ---
+    // --- 13 GATE CS Topics ---
     const TOPICS = [
       {
         id: "ga",
@@ -994,7 +1062,7 @@
 
     // --- State Storage ---
     let currentUser = "";
-    let topicHistory = {}; // { [topicId]: { bestScore, attemptsCount, latestAnswers } }
+    let topicHistory = {};
     let currentTopic = null;
     let currentQIndex = 0;
     let currentQuizAnswers = [];
@@ -1003,6 +1071,10 @@
     let secondsLeft = 224;
 
     // --- DOM Elements ---
+    const themeBtn = document.getElementById('theme-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+
     const loginScreen = document.getElementById('login-screen');
     const topicsScreen = document.getElementById('topics-screen');
     const questionScreen = document.getElementById('question-screen');
@@ -1033,12 +1105,40 @@
     const historyUserBadge = document.getElementById('history-user-badge');
     const historyItemsContainer = document.getElementById('history-items-container');
 
-    // --- Navigation Flow ---
+    // --- Theme Switcher Logic ---
+    function applyTheme(isLight) {
+      if (isLight) {
+        document.body.classList.add('light-mode');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark Mode';
+        localStorage.setItem('quizgate_theme', 'light');
+      } else {
+        document.body.classList.remove('light-mode');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light Mode';
+        localStorage.setItem('quizgate_theme', 'dark');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('quizgate_theme');
+    if (savedTheme === 'light') {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isCurrentlyLight = document.body.classList.contains('light-mode');
+      applyTheme(!isCurrentlyLight);
+    });
+
+    // --- Navigation Helper ---
     function showScreen(screen) {
       [loginScreen, topicsScreen, questionScreen, resultsScreen, historyScreen].forEach(s => s.classList.add('hidden'));
       screen.classList.remove('hidden');
     }
 
+    // --- 1. Login Handler ---
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = usernameInput.value.trim();
@@ -1050,7 +1150,7 @@
       showScreen(topicsScreen);
     });
 
-    // --- Topics List Rendering ---
+    // --- 2. Topics Screen Rendering ---
     function renderTopicList() {
       topicContainer.innerHTML = '';
       TOPICS.forEach((topic, idx) => {
@@ -1076,7 +1176,7 @@
       });
     }
 
-    // --- Quiz Execution & Countdown ---
+    // --- 3. Start Quiz Flow ---
     function startTopicQuiz(topic) {
       currentTopic = topic;
       currentQIndex = 0;
@@ -1156,7 +1256,7 @@
     nextBtn.addEventListener('click', () => recordAnswer(false));
     skipBtn.addEventListener('click', () => recordAnswer(true));
 
-    // --- Review Screen Rendering ---
+    // --- 4. Quiz Completion & Review ---
     function finishTopicQuiz() {
       clearInterval(timerInterval);
       const correctCount = currentQuizAnswers.filter(a => a.isCorrect).length;
@@ -1203,14 +1303,14 @@
 
         let yourAnswerHtml = '';
         if (!ans.isCorrect || ans.isSkipped) {
-          yourAnswerHtml = `<div class="review-answer-line" style="color:var(--text-muted);"><strong style="color:#ffffff;">Your answer:</strong> ${userOptText}</div>`;
+          yourAnswerHtml = `<div class="review-answer-line" style="color:var(--text-muted);"><strong style="color:var(--text-main);">Your answer:</strong> ${userOptText}</div>`;
         }
 
         div.innerHTML = `
           <div class="pill-badge ${badgeClass}">${badgeText}</div>
           <div class="review-q-text">${q.q}</div>
           ${yourAnswerHtml}
-          <div class="review-answer-line" style="color:var(--accent-gold);"><strong style="color:#ffffff;">Correct answer:</strong> ${correctOptText}</div>
+          <div class="review-answer-line" style="color:var(--accent-gold);"><strong style="color:var(--text-main);">Correct answer:</strong> ${correctOptText}</div>
           <div class="review-explanation">${q.exp}</div>
         `;
         reviewList.appendChild(div);
@@ -1226,7 +1326,7 @@
       startTopicQuiz(currentTopic);
     });
 
-    // --- History View ---
+    // --- 5. Attempt History View ---
     openHistoryBtn.addEventListener('click', () => {
       const records = Object.values(topicHistory).filter(h => h.attemptsCount > 0);
       historyItemsContainer.innerHTML = '';
