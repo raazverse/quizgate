@@ -121,6 +121,16 @@
       gap: 0.6rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .user-tag {
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .user-tag strong {
+      color: var(--accent-gold);
     }
 
     .btn-gold {
@@ -146,8 +156,8 @@
       color: var(--text-main);
       border: 1.5px solid var(--border-line);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      padding: 0.75rem 1.4rem;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
@@ -316,18 +326,35 @@
       pointer-events: none;
     }
 
+    /* Explanation Component */
     .explanation-box {
       background: rgba(255, 255, 255, 0.03);
       border-left: 3px solid var(--accent-gold);
-      padding: 1.1rem;
-      border-radius: 0 6px 6px 0;
+      padding: 1.25rem;
+      border-radius: 0 8px 8px 0;
       margin-bottom: 1.5rem;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       line-height: 1.55;
       animation: fadeIn 0.25s ease-in-out;
     }
     .explanation-box.is-correct { border-left-color: #059669; }
     .explanation-box.is-wrong { border-left-color: #dc2626; }
+
+    .exp-correct-banner {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #059669;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .exp-text-body {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -505,9 +532,8 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="open-dash-btn-track">
-          <span id="user-display-track">Student</span> Dashboard
-        </button>
+        <span class="user-tag" id="user-display-track">User: <strong>Student</strong></span>
+        <button class="btn-outline" id="open-dash-btn-track">Dashboard</button>
       </div>
     </header>
 
@@ -549,10 +575,9 @@
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
       <div class="user-nav-actions">
-        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="open-dash-btn-topics">
-          <span id="user-display-topics">Student</span> Dashboard
-        </button>
-        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="back-to-tracks-btn">&larr; Tracks</button>
+        <span class="user-tag" id="user-display-topics">User: <strong>Student</strong></span>
+        <button class="btn-outline" id="open-dash-btn-topics">Dashboard</button>
+        <button class="btn-outline" id="back-to-tracks-btn">&larr; Tracks</button>
       </div>
     </header>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem;">
@@ -567,7 +592,7 @@
   <!-- 4. ACTIVE QUESTION VIEW -->
   <main class="card hidden" id="question-screen">
     <div class="header" style="margin-bottom: 1.25rem;">
-      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="exit-topic-btn">&larr; Exit Topic</button>
+      <button class="btn-outline" id="exit-topic-btn">&larr; Exit Topic</button>
       
       <div class="timer-boxes-wrap">
         <div class="timer-pill">Total: <strong id="total-timer-val">00:00</strong></div>
@@ -576,7 +601,7 @@
 
       <div style="display:flex; gap:0.5rem; align-items:center;">
         <button class="palette-toggle-btn" id="open-palette-btn">Questions (1–150)</button>
-        <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="reset-topic-btn">↺ Reset</button>
+        <button class="btn-outline" style="padding: 0.45rem 0.75rem;" id="reset-topic-btn">↺ Reset</button>
       </div>
     </div>
 
@@ -609,7 +634,7 @@
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
         <div class="brand-logo-text">QUIZ <span>GATE</span></div>
       </div>
-      <button class="btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" id="close-dash-btn">&larr; Back to Topics</button>
+      <button class="btn-outline" id="close-dash-btn">&larr; Back to Topics</button>
     </header>
 
     <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="dash-user-title">
@@ -651,8 +676,8 @@
             <th>Date &amp; Time</th>
             <th>Track</th>
             <th>Topic</th>
-            <th>Checked</th>
-            <th>Accuracy</th>
+            <th>Question</th>
+            <th>Result</th>
           </tr>
         </thead>
         <tbody id="history-log-tbody"></tbody>
@@ -719,6 +744,7 @@
       const bank = [...seeds];
       while (bank.length < 150) {
         const num = bank.length + 1;
+        const optLetter = ['A','B','C','D'][num % 4];
         bank.push({
           q: `[${topic.title} - Question ${num}]: Which of the following statements represents standard academic and industry best practice for ${topic.title}?`,
           options: [
@@ -728,7 +754,7 @@
             `None of the above statements are valid.`
           ],
           correct: (num % 4),
-          exp: `For ${topic.title}, property choice ${['A','B','C','D'][num % 4]} is established by standard textbook theory and optimal algorithm design principles.`
+          exp: `For ${topic.title}, option ${optLetter} is established by standard textbook theory and optimal algorithm design principles.`
         });
       }
       return bank;
@@ -741,7 +767,6 @@
     let questionsList = [];
     let currentIndex = 0;
 
-    // Timer States
     let globalTimerInterval = null;
 
     function formatTime(sec) {
@@ -826,8 +851,8 @@
 
     function updateNavUsernames() {
       const name = currentUser || "Student";
-      document.getElementById('user-display-track').textContent = name;
-      document.getElementById('user-display-topics').textContent = name;
+      document.getElementById('user-display-track').innerHTML = `User: <strong>${name}</strong>`;
+      document.getElementById('user-display-topics').innerHTML = `User: <strong>${name}</strong>`;
     }
 
     if (currentUser) {
@@ -945,7 +970,6 @@
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
-      // Update timer displays immediately
       totalTimerVal.textContent = formatTime(state.totalSeconds || 0);
       qTimerVal.textContent = formatTime(state.qTimes[idx] || 0);
 
@@ -980,18 +1004,23 @@
         opts.appendChild(li);
       });
 
-      // Explanation Box and Action Button States
+      // Explanation Box
       if (isSubmitted) {
         const isCorrect = selectedChoice === q.correct;
         instantStatusBadge.textContent = isCorrect ? '✓ CORRECT' : '✗ INCORRECT';
         instantStatusBadge.style.color = isCorrect ? '#059669' : '#dc2626';
 
+        const correctLetter = letters[q.correct];
+        const correctText = q.options[q.correct];
+
         explanationBoxContainer.innerHTML = `
           <div class="explanation-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
-            <div style="font-family:'JetBrains Mono'; font-weight:600; font-size:0.8rem; margin-bottom:0.35rem; color:${isCorrect ? '#059669' : '#dc2626'};">
-              ${isCorrect ? '✓ Correct Answer Selected' : '✗ Incorrect Answer'} &bull; Time Spent: ${formatTimeVerbose(state.qTimes[idx] || 0)}
+            <div class="exp-correct-banner" style="color: ${isCorrect ? '#059669' : '#f59e0b'};">
+              Correct Answer: <strong>Option ${correctLetter} &mdash; ${correctText}</strong>
             </div>
-            <div><strong>Explanation:</strong> ${q.exp}</div>
+            <div class="exp-text-body">
+              <strong style="color: var(--text-main);">Explanation:</strong> ${q.exp}
+            </div>
           </div>
         `;
 
@@ -1025,7 +1054,7 @@
       updatePaletteBubbles();
     }
 
-    // 6. Submit Individual Question Immediately
+    // 6. Submit Question
     function submitCurrentQuestion(idx) {
       const state = getActiveTopicState(activeTopic.id);
       const userChoice = state.userChoices[idx];
@@ -1102,7 +1131,6 @@
       }
     };
 
-    // Exit Topic Button
     function exitTopicPractice() {
       stopTimers();
       renderTopics(TRACKS[currentTrackKey].topics);
@@ -1110,7 +1138,7 @@
     }
     document.getElementById('exit-topic-btn').onclick = exitTopicPractice;
 
-    // 8. Dashboard Renderer
+    // 8. Dashboard Renderer & Progress Bar Calculation
     function renderDashboard() {
       const data = getStoredUserData();
       document.getElementById('dash-user-title').textContent = `${currentUser.toUpperCase()} \u2014 LIVE ATTEMPT HISTORY & ANALYTICS`;
@@ -1129,6 +1157,7 @@
           if (state && state.submitted && Object.keys(state.submitted).length > 0) {
             hasAnyData = true;
             const submittedCount = Object.keys(state.submitted).length;
+            const totalQuestionsInTopic = 150;
             totalAnswered += submittedCount;
             totalSecAll += (state.totalSeconds || 0);
 
@@ -1139,7 +1168,9 @@
             });
             totalCorrect += correct;
 
-            const pct = Math.round((correct / submittedCount) * 100);
+            // Accuracy % and Completion %
+            const accPct = Math.round((correct / submittedCount) * 100);
+            const completionPct = Math.min(100, Math.round((submittedCount / totalQuestionsInTopic) * 100));
 
             const div = document.createElement('div');
             div.className = 'history-card-row';
@@ -1147,11 +1178,11 @@
               <div class="history-row-header">
                 <div class="history-subject-name">${tObj.title} <span class="tag-track" style="font-size:0.65rem; margin-left:0.4rem;">${tKey === 'gate' ? 'GATE CS' : 'Placement'}</span></div>
                 <div class="history-score-stat">
-                  ${pct}% acc <span>(${submittedCount}/150 answered &bull; ${formatTimeVerbose(state.totalSeconds || 0)})</span>
+                  ${completionPct}% completed <span>(${submittedCount}/${totalQuestionsInTopic} &bull; ${accPct}% accuracy &bull; ${formatTimeVerbose(state.totalSeconds || 0)})</span>
                 </div>
               </div>
               <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: ${pct}%;"></div>
+                <div class="progress-bar-fill" style="width: ${completionPct}%;"></div>
               </div>
             `;
             barsContainer.appendChild(div);
