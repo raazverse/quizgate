@@ -245,7 +245,6 @@
       gap: 0.4rem;
     }
 
-    /* Screen Layouts */
     #login-screen { max-width: 580px; }
     input[type="text"] {
       width: 100%;
@@ -452,7 +451,6 @@
       align-items: center;
     }
 
-    /* Palette Drawer */
     .palette-overlay {
       position: fixed;
       inset: 0;
@@ -855,66 +853,10 @@
 
   <footer class="app-footer">&copy; 2026 Quiz Gate. All copyrights reserved.</footer>
 
-  <script src="data/ga.js"></script>
+  <script src="questions.js"></script>
 
   <script>
-    // --- 52 Built-in General Aptitude Questions (Ensures immediate live function on Netlify) ---
-    const DEFAULT_GA_QUESTIONS = [
-      { q: "If 'P ⊕ Q' means 'P is father of Q' and 'P * Q' means 'P is sister of Q', which expression represents 'N is aunt of M'?", options: ["N * J ⊕ M", "M ⊕ J * N", "J ⊕ N * M", "N ⊕ J * M"], correct: 0, marks: 1, exp: "N * J indicates N is sister of J. J ⊕ M indicates J is father of M. Thus, N is the paternal aunt of M." },
-      { q: "A sequence starts 2, 6, 12, 20, 30, ... What is the 10th term in this sequence?", options: ["110", "90", "132", "100"], correct: 0, marks: 1, exp: "The n-th term pattern is n(n + 1). For n = 10, term = 10 * 11 = 110." },
-      { q: "Which word is nearest in meaning to 'EPHEMERAL'?", options: ["Transient", "Permanent", "Eternal", "Immutable"], correct: 0, marks: 1, exp: "Ephemeral means lasting for a very short period of time; transient is its direct synonym." },
-      { q: "A train running at 72 km/h crosses a 200 m long platform in 22 seconds. What is the length of the train?", options: ["240 m", "220 m", "200 m", "180 m"], correct: 0, marks: 2, exp: "Speed = 72 * (5/18) = 20 m/s. Total distance = Speed * Time = 20 * 22 = 440 m. Train length = 440 - 200 = 240 m." },
-      { q: "In a class of 60 students, 40 like Mathematics, 30 like Physics, and 20 like both. How many students like neither Mathematics nor Physics?", options: ["10", "15", "5", "20"], correct: 0, marks: 1, exp: "Using Set formula: n(M ∪ P) = n(M) + n(P) - n(M ∩ P) = 40 + 30 - 20 = 50. Students liking neither = 60 - 50 = 10." },
-      { q: "Find the missing number in the series: 3, 8, 15, 24, 35, ?", options: ["48", "46", "50", "49"], correct: 0, marks: 1, exp: "The n-th term is (n + 1)^2 - 1. For n = 6: (6 + 1)^2 - 1 = 49 - 1 = 48." },
-      { q: "Choose the grammatically correct sentence:", options: ["Neither the teacher nor the students were present in the laboratory.", "Neither the teacher nor the students was present in the laboratory.", "Neither the students nor the teacher were present in the laboratory.", "Neither the teacher nor the student were present in the laboratory."], correct: 0, marks: 1, exp: "When two subjects are connected by 'neither... nor', the verb agrees in number with the subject closer to it ('students' is plural, so 'were' is correct)." },
-      { q: "If log₁₀(x) + log₁₀(x - 3) = 1, then the value of x is:", options: ["5", "-2", "2", "10"], correct: 0, marks: 2, exp: "log₁₀(x(x - 3)) = 1 => x(x - 3) = 10 => x^2 - 3x - 10 = 0 => (x - 5)(x + 2) = 0. Since log requires positive arguments, x = 5." },
-      { q: "A sum of money invested at simple interest triples itself in 8 years. In how many years will it become 5 times itself at the same rate?", options: ["16 years", "12 years", "20 years", "24 years"], correct: 0, marks: 2, exp: "SI = 2P in 8 years => Rate = 25%. For 5 times, SI = 4P => Time = (4P * 100) / (P * 25) = 16 years." },
-      { q: "Select the pair that best expresses a relationship similar to that expressed in the original pair: ARCHITECT : BLUEPRINT", options: ["Author : Novel", "Tailor : Cloth", "Judge : Verdict", "Doctor : Medicine"], correct: 0, marks: 1, exp: "An architect creates a blueprint as an original design document, just as an author writes a novel." },
-      { q: "The average age of a group of 10 students is 15 years. When the age of the teacher is included, the average increases by 2 years. What is the teacher's age?", options: ["37 years", "35 years", "33 years", "40 years"], correct: 0, marks: 2, exp: "Total age of 10 students = 150. New total for 11 = 11 * 17 = 187. Teacher's age = 187 - 150 = 37 years." },
-      { q: "Identify the antonym of 'BENEVOLENT':", options: ["Malevolent", "Magnanimous", "Altruistic", "Munificent"], correct: 0, marks: 1, exp: "Benevolent means well-meaning and kindly; malevolent means wishing to do evil." },
-      { q: "If 12 men can complete a work in 15 days working 8 hours a day, in how many days can 10 men complete the same work working 9 hours a day?", options: ["16 days", "18 days", "14 days", "20 days"], correct: 0, marks: 2, exp: "(12 * 15 * 8) = (10 * D2 * 9) => 1440 = 90 * D2 => D2 = 16 days." },
-      { q: "Two fair six-faced dice are rolled simultaneously. What is the probability that the sum of the numbers is greater than 9?", options: ["1/6", "1/9", "5/36", "1/4"], correct: 0, marks: 2, exp: "Favorable pairs for sum > 9 are (4,6),(5,5),(6,4),(5,6),(6,5),(6,6) = 6 pairs. P = 6/36 = 1/6." },
-      { q: "Which of the following numbers is divisible by 11?", options: ["4832718", "4832715", "4832717", "4832719"], correct: 0, marks: 1, exp: "(8 + 7 + 3 + 4) - (1 + 2 + 8) = 22 - 11 = 11, which is divisible by 11." },
-      { q: "A person travels from A to B at 40 km/h and returns from B to A at 60 km/h. What is the average speed for the entire journey?", options: ["48 km/h", "50 km/h", "52 km/h", "45 km/h"], correct: 0, marks: 2, exp: "Average speed = (2 * 40 * 60) / (40 + 60) = 4800 / 100 = 48 km/h." },
-      { q: "Fill in the blank: 'The committee ________ divided in their opinions.'", options: ["were", "was", "is", "has"], correct: 0, marks: 1, exp: "When a collective noun acts as divided individuals, it takes a plural verb ('were')." },
-      { q: "In a code language, 'ROSE' is coded as '6821' and 'CHAIR' is coded as '73456'. How is 'SEARCH' coded?", options: ["214673", "214763", "214637", "216473"], correct: 0, marks: 1, exp: "S=2, E=1, A=4, R=6, C=7, H=3. Hence, SEARCH = 214673." },
-      { q: "A shopkeeper marks an article 40% above the cost price and allows a discount of 25% on the marked price. What is the profit percentage?", options: ["5%", "10%", "15%", "8%"], correct: 0, marks: 2, exp: "CP = 100, MP = 140, SP = 140 * 0.75 = 105. Profit = 5%." },
-      { q: "If 2^(x+3) = 32, what is the value of 3^(x-1)?", options: ["3", "1", "9", "27"], correct: 0, marks: 1, exp: "2^(x+3) = 2^5 => x = 2. Then, 3^(2-1) = 3^1 = 3." },
-      { q: "All cats are dogs. Some dogs are birds. Which of the following conclusions logically follows?", options: ["Neither conclusion follows definitely", "All cats are birds", "Some birds are cats", "All birds are dogs"], correct: 0, marks: 1, exp: "No necessary overlap exists between cats and birds; thus neither follows definitely." },
-      { q: "Find the perimeter of a right-angled triangle whose hypotenuse is 13 cm and one leg is 5 cm.", options: ["30 cm", "28 cm", "32 cm", "36 cm"], correct: 0, marks: 1, exp: "Other leg = √(169 - 25) = 12 cm. Perimeter = 5 + 12 + 13 = 30 cm." },
-      { q: "Choose the word with the correct spelling:", options: ["Accommodation", "Acommodation", "Accomodation", "Acomodation"], correct: 0, marks: 1, exp: "Correct spelling is 'Accommodation' (double c, double m)." },
-      { q: "A tank is filled by pipe A in 6 hours and emptied by pipe B in 8 hours. If both are open, how long to fill the tank?", options: ["24 hours", "14 hours", "18 hours", "12 hours"], correct: 0, marks: 2, exp: "Net rate = (1/6) - (1/8) = 1/24. Time = 24 hours." },
-      { q: "What is the angle between the hour hand and the minute hand of a clock at 3:30?", options: ["75°", "90°", "60°", "85°"], correct: 0, marks: 2, exp: "Angle = |(30 * 3) - (11/2 * 30)| = |90 - 165| = 75°." },
-      { q: "If the radius of a cylinder is doubled while its height is halved, its volume will be:", options: ["Doubled", "Halved", "Same", "Quadrupled"], correct: 0, marks: 2, exp: "V2 = π(2r)^2(h/2) = 2πr^2h = 2 * V1 (doubled)." },
-      { q: "Which idiom means 'to face a difficult situation with courage'?", options: ["Bite the bullet", "Break the ice", "Burn the midnight oil", "Bark up the wrong tree"], correct: 0, marks: 1, exp: "'Bite the bullet' means to face a difficult situation bravely." },
-      { q: "How many diagonals does a regular convex octagon (8 sides) have?", options: ["20", "24", "16", "28"], correct: 0, marks: 1, exp: "Number of diagonals = n(n - 3)/2 = 8(5)/2 = 20." },
-      { q: "If x + (1/x) = 3, what is the value of x^3 + (1/x^3)?", options: ["18", "27", "21", "24"], correct: 0, marks: 2, exp: "x^3 + 1/x^3 = 3^3 - 3(3) = 27 - 9 = 18." },
-      { q: "Statements: Some actors are singers. All singers are dancers. Conclusion: Some actors are dancers.", options: ["Conclusion follows", "Conclusion does not follow", "Cannot be determined", "None of these"], correct: 0, marks: 1, exp: "Actors who are singers must be dancers because all singers are dancers." },
-      { q: "A can do a work in 10 days, B in 15 days. If they work on alternate days starting with A, how many days to finish?", options: ["12 days", "11 days", "13 days", "14 days"], correct: 0, marks: 2, exp: "2-day work = 3 + 2 = 5 units out of 30. Total days = (30/5) * 2 = 12 days." },
-      { q: "Choose the correct preposition: 'He is proficient ________ English and French.'", options: ["in", "with", "at", "for"], correct: 0, marks: 1, exp: "'Proficient' is followed by 'in' for languages." },
-      { q: "The population of a town increases by 10% annually. If current population is 20,000, what will it be after 2 years?", options: ["24,200", "24,000", "22,000", "25,000"], correct: 0, marks: 1, exp: "20000 * 1.10^2 = 24,200." },
-      { q: "Find the units digit of 7^95 - 3^58.", options: ["4", "6", "0", "2"], correct: 0, marks: 2, exp: "7^95 units digit is 3; 3^58 units digit is 9. Unit digit = 13 - 9 = 4." },
-      { q: "Pointing to a photograph, a woman says: 'He is the only son of the wife of my husband.' Who is he to her?", options: ["Son", "Brother", "Husband", "Father"], correct: 0, marks: 1, exp: "Wife of her husband is herself. Her only son is her son." },
-      { q: "If 15% of A is equal to 20% of B, then A : B is:", options: ["4 : 3", "3 : 4", "5 : 4", "4 : 5"], correct: 0, marks: 1, exp: "A/B = 20/15 = 4/3." },
-      { q: "Fill in the blank: 'You ________ consult a doctor before starting this strict workout regime.'", options: ["should", "might", "could", "would"], correct: 0, marks: 1, exp: "'Should' is used to express advice." },
-      { q: "A card is drawn from a 52-card deck. What is the probability that it is either a King or a Heart?", options: ["4/13", "1/13", "17/52", "1/4"], correct: 0, marks: 2, exp: "(4 + 13 - 1) / 52 = 16/52 = 4/13." },
-      { q: "Which word represents 'a person who hates or distrusts humankind'?", options: ["Misanthrope", "Philanthropist", "Misogynist", "Ascetic"], correct: 0, marks: 1, exp: "A misanthrope dislikes humankind." },
-      { q: "Find the HCF of 2/3, 8/9, 64/81, and 10/27.", options: ["2/81", "2/3", "160/3", "160/81"], correct: 0, marks: 2, exp: "HCF = HCF(2,8,64,10) / LCM(3,9,81,27) = 2 / 81." },
-      { q: "If SOUTH-EAST becomes NORTH, what will WEST become?", options: ["SOUTH-EAST", "NORTH-WEST", "SOUTH-WEST", "NORTH-EAST"], correct: 0, marks: 1, exp: "135° anti-clockwise rotation turns West into South-East." },
-      { q: "Three numbers are in ratio 3 : 4 : 5 and their LCM is 2400. What is their HCF?", options: ["40", "20", "80", "120"], correct: 0, marks: 2, exp: "60x = 2400 => x = 40." },
-      { q: "Choose the correct passive voice: 'The chef prepared a gourmet dinner.'", options: ["A gourmet dinner was prepared by the chef.", "A gourmet dinner is prepared by the chef.", "A gourmet dinner had been prepared by the chef.", "A gourmet dinner has been prepared by the chef."], correct: 0, marks: 1, exp: "'was prepared' is the correct past passive form." },
-      { q: "A solid hemisphere has a radius of 6 cm. What is its total surface area?", options: ["108π cm²", "72π cm²", "144π cm²", "216π cm²"], correct: 0, marks: 2, exp: "TSA = 3πr^2 = 3 * π * 36 = 108π cm²." },
-      { q: "In how many distinct ways can the letters of the word 'LOGIC' be arranged?", options: ["120", "60", "24", "720"], correct: 0, marks: 1, exp: "5! = 120 distinct permutations." },
-      { q: "If a + b = 10 and ab = 21, what is the value of a^2 + b^2?", options: ["58", "62", "79", "100"], correct: 0, marks: 1, exp: "10^2 - 2(21) = 100 - 42 = 58." },
-      { q: "A sum invested at compound interest doubles in 4 years. In how many years will it become 8 times itself?", options: ["12 years", "8 years", "16 years", "24 years"], correct: 0, marks: 2, exp: "8 = 2^3 => 3 * 4 = 12 years." },
-      { q: "Select the synonym for 'UBIQUITOUS':", options: ["Omnipresent", "Rare", "Inconspicuous", "Scarce"], correct: 0, marks: 1, exp: "Ubiquitous means found everywhere (omnipresent)." },
-      { q: "A wheel of diameter 70 cm makes 100 revolutions. What is the total distance covered? (π = 22/7)", options: ["220 m", "440 m", "110 m", "22 m"], correct: 0, marks: 2, exp: "Circumference = (22/7)*70 = 220 cm. Total = 220 * 100 = 22,000 cm = 220 m." },
-      { q: "Find the remainder when 2^31 is divided by 7.", options: ["2", "1", "4", "3"], correct: 0, marks: 2, exp: "(2^3)^10 * 2 = 8^10 * 2 ≡ 1^10 * 2 ≡ 2 (mod 7)." },
-      { q: "Which word correctly completes: 'She had ________ been warned about the mountain path.'", options: ["already", "all ready", "ready", "readily"], correct: 0, marks: 1, exp: "'Already' is the temporal adverb meaning beforehand." },
-      { q: "The ratio of the areas of two squares is 16 : 25. What is the ratio of their perimeters?", options: ["4 : 5", "16 : 25", "2 : 5", "8 : 15"], correct: 0, marks: 1, exp: "Ratio of side lengths = √(16/25) = 4/5. Perimeter ratio = 4/5." }
-    ];
-
-    // --- Master Tracks Definition ---
+    // --- Master Track Structure ---
     const PYQ_PAPERS_LIST = [];
     for (let yr = 2026; yr >= 1995; yr--) {
       PYQ_PAPERS_LIST.push({ id: `gate-cs-${yr}`, title: `${yr} GATE CS`, isPYQ: true, totalQ: 65, totalMarks: 100 });
@@ -956,21 +898,15 @@
       }
     };
 
-    // Resilient Question Fetcher
+    // Question Fetcher reading from questions.js
     function getTopicQuestions(topic) {
-      // 1. Check external data file first
       if (typeof window.QUESTION_BANK !== 'undefined' && window.QUESTION_BANK[topic.id] && window.QUESTION_BANK[topic.id].length > 0) {
         return window.QUESTION_BANK[topic.id];
       }
 
-      // 2. Check built-in General Aptitude
-      if (topic.id === "ga") {
-        return DEFAULT_GA_QUESTIONS;
-      }
-
-      // 3. Check PYQ Paper pattern
       if (topic.isPYQ) {
         const bank = [];
+        // Section 1: General Aptitude (Q1 to Q10)
         for (let i = 1; i <= 10; i++) {
           const marks = (i <= 5) ? 1 : 2;
           bank.push({
@@ -982,6 +918,7 @@
             marks: marks
           });
         }
+        // Section 2: Core CS (Q11 to Q65)
         for (let i = 11; i <= 65; i++) {
           const marks = (i <= 35) ? 1 : 2;
           bank.push({
@@ -996,14 +933,13 @@
         return bank;
       }
 
-      // 4. Default placeholder for other topics until you add their files
       return [
         {
-          q: `[${topic.title} - Question 1]: Create "data/${topic.id}.js" to add real questions for this subject.`,
+          q: `[${topic.title} - Question 1]: Add questions for "${topic.id}" into questions.js to populate this set.`,
           options: ["Option A", "Option B", "Option C", "Option D"],
           correct: 0,
           marks: 1,
-          exp: `Edit data/${topic.id}.js to customize all questions for ${topic.title}.`
+          exp: `Edit questions.js under "${topic.id}" to customize all questions for ${topic.title}.`
         }
       ];
     }
@@ -1278,7 +1214,6 @@
       document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
       document.getElementById('question-text').textContent = q.q;
 
-      // Clean Marks Display (Removing &bull; from Section Text)
       const qMarks = q.marks || 1;
       const sectionText = q.section ? `${q.section} | ` : '';
       marksDisplayPill.innerHTML = `${sectionText}${qMarks} Mark${qMarks > 1 ? 's' : ''}`;
@@ -1659,6 +1594,7 @@
       showScreen(logsScreen);
     }
 
+    // Navigation Wiring
     document.getElementById('open-dash-btn-track').onclick = renderDashboard;
     document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
     document.getElementById('close-dash-btn').onclick = () => {
