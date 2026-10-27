@@ -3,99 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz Gate - Interactive CS Practice</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <title>Quiz Gate - CS Practice</title>
 
   <style>
     :root {
-      --bg-body: #080a0f;
-      --card-bg: #0f172a;
-      --card-border: #1e293b;
-      --accent-gold: #f59e0b;
-      --accent-gold-light: #fbbf24;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-line: #1e293b;
-      --drawer-bg: #0b1120;
-      --bubble-bg: #1e293b;
-      --bubble-correct: #059669;
-      --bubble-wrong: #dc2626;
-      --bubble-current: #f59e0b;
-      --track-hover: rgba(245, 158, 11, 0.05);
-      --stat-card-bg: #131d35;
-      --bar-bg: #1e293b;
-      --opt-correct-bg: rgba(5, 150, 105, 0.18);
-      --opt-correct-border: #059669;
-      --opt-wrong-bg: rgba(220, 38, 38, 0.18);
-      --opt-wrong-border: #dc2626;
+      --bg-body: #1a1b1e;
+      --card-bg: #232427;
+      --card-border: #34363b;
+      --accent: #7aa2f7;
+      --accent-hover: #93b4fa;
+      --accent-text: #11131a;
+      --text-main: #e8e8e6;
+      --text-muted: #9a9ca3;
+      --border-line: #34363b;
+      --drawer-bg: #202125;
+      --bubble-bg: #2e3035;
+      --bubble-correct: #3f8f5f;
+      --bubble-wrong: #b84a4a;
+      --track-hover: #292b2f;
+      --stat-card-bg: #2a2c30;
+      --bar-bg: #34363b;
+      --good: #5cb27f;
+      --bad: #d46a6a;
+      --opt-correct-bg: rgba(63, 143, 95, 0.18);
+      --opt-correct-border: #3f8f5f;
+      --opt-wrong-bg: rgba(184, 74, 74, 0.18);
+      --opt-wrong-border: #b84a4a;
+      --selected-bg: rgba(122, 162, 247, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body.light-mode {
-      --bg-body: #f1ede4;
-      --card-bg: #faf7f0;
-      --card-border: #e2ddd3;
-      --accent-gold: #b45309;
-      --accent-gold-light: #d97706;
-      --text-main: #1b2430;
-      --text-muted: #64748b;
-      --border-line: #e2ddd3;
-      --drawer-bg: #f5f1e8;
-      --bubble-bg: #e2ddd3;
-      --bubble-correct: #10b981;
-      --bubble-wrong: #ef4444;
-      --bubble-current: #b45309;
-      --track-hover: rgba(180, 83, 9, 0.05);
-      --stat-card-bg: #eae4d8;
-      --bar-bg: #e2ddd3;
-      --opt-correct-bg: #d1fae5;
-      --opt-correct-border: #059669;
-      --opt-wrong-bg: #fee2e2;
-      --opt-wrong-border: #dc2626;
+      --bg-body: #f4f4f2;
+      --card-bg: #ffffff;
+      --card-border: #d9d9d4;
+      --accent: #2a5db0;
+      --accent-hover: #1f4a91;
+      --accent-text: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #5f6670;
+      --border-line: #d9d9d4;
+      --drawer-bg: #fafaf8;
+      --bubble-bg: #e8e8e4;
+      --bubble-correct: #2f8a57;
+      --bubble-wrong: #c0463f;
+      --track-hover: #f4f6fa;
+      --stat-card-bg: #f4f4f2;
+      --bar-bg: #e4e4df;
+      --good: #2f8a57;
+      --bad: #c0463f;
+      --opt-correct-bg: #e3f3ea;
+      --opt-correct-border: #2f8a57;
+      --opt-wrong-bg: #f8e4e2;
+      --opt-wrong-border: #c0463f;
+      --selected-bg: #e8effa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-body);
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font);
+      font-size: 16px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: clamp(1rem, 3vw, 2.5rem);
+      padding: 1.25rem;
       color: var(--text-main);
       overflow-x: hidden;
     }
 
+    button { font-family: inherit; }
+
     .theme-toggle-container {
       position: fixed;
-      top: 1.25rem;
-      right: 1.25rem;
+      top: 1rem;
+      right: 1rem;
       z-index: 100;
     }
 
     .theme-toggle-btn {
       background: var(--card-bg);
-      border: 1.5px solid var(--border-line);
+      border: 1px solid var(--border-line);
       color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      padding: 0.45rem 0.85rem;
-      border-radius: 20px;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
       cursor: pointer;
     }
+    .theme-toggle-btn:hover { border-color: var(--accent); }
 
     .card {
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       width: 100%;
       max-width: 860px;
-      padding: clamp(1.75rem, 4.5vw, 3rem);
-      border-radius: clamp(16px, 2.5vw, 24px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      padding: 2rem;
+      border-radius: 8px;
       position: relative;
     }
 
@@ -103,101 +109,76 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid var(--border-line);
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    .brand-logo-wrap { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; cursor: pointer; }
-    .brand-logo-img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
-    .brand-logo-text { font-family: 'Source Serif 4', serif; font-size: 1.35rem; font-weight: 700; color: var(--text-main); }
-    .brand-logo-text span { color: var(--accent-gold); }
+    .brand-logo-wrap { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; cursor: pointer; }
+    .brand-logo-img { width: 38px; height: 38px; border-radius: 4px; object-fit: cover; }
+    .brand-logo-text { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+    .brand-logo-text span { color: var(--accent); }
 
     .user-nav-actions {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       flex-wrap: wrap;
     }
 
-    .user-tag {
-      color: var(--text-muted);
-      margin-right: 0.25rem;
-    }
-
-    .user-tag strong {
-      color: var(--accent-gold);
-    }
+    .user-tag { color: var(--text-muted); margin-right: 0.25rem; }
+    .user-tag strong { color: var(--text-main); font-weight: 600; }
 
     .btn-gold {
-      background-color: var(--accent-gold);
-      color: #080a0f;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.95rem;
       font-weight: 600;
       border: none;
-      height: 42px;
-      min-width: 160px;
-      padding: 0 1.25rem;
-      border-radius: 6px;
+      height: 40px;
+      min-width: 150px;
+      padding: 0 1.1rem;
+      border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
       white-space: nowrap;
-      transition: background-color 0.15s ease;
     }
-    .btn-gold:hover:not(:disabled) { background-color: var(--accent-gold-light); }
-    .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-outline {
       background: transparent;
       color: var(--text-main);
-      border: 1.5px solid var(--border-line);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      height: 42px;
-      padding: 0 1.1rem;
-      border-radius: 6px;
+      border: 1px solid var(--border-line);
+      font-size: 0.9rem;
+      height: 40px;
+      padding: 0 1rem;
+      border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
       white-space: nowrap;
-      transition: border-color 0.15s ease;
     }
-    .btn-outline:hover { border-color: var(--accent-gold); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); }
+    .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-header-small {
-      height: 36px;
-      padding: 0 0.85rem;
-      font-size: 0.8rem;
+      height: 34px;
+      padding: 0 0.8rem;
+      font-size: 0.85rem;
     }
 
-    .btn-pyq-toggle {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.08);
-      font-weight: 600;
-    }
-    .btn-pyq-toggle:hover {
-      background: rgba(245, 158, 11, 0.18);
-    }
+    .btn-pyq-toggle { border-color: var(--accent); color: var(--accent); }
+    .btn-pyq-toggle:hover { background: var(--track-hover); }
 
-    .btn-logout {
-      color: #f87171;
-      border-color: rgba(239, 68, 68, 0.4);
-    }
-    .btn-logout:hover {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.1);
-    }
+    .btn-logout { color: var(--bad); }
+    .btn-logout:hover { border-color: var(--bad); }
 
     .question-meta-row {
       display: flex;
@@ -211,105 +192,82 @@
       background: transparent;
       border: 1px solid var(--border-line);
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      height: 32px;
-      padding: 0 0.75rem;
+      font-size: 0.85rem;
+      height: 30px;
+      padding: 0 0.7rem;
       border-radius: 4px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: all 0.15s ease;
     }
-    .btn-bookmark:hover { border-color: var(--accent-gold); }
+    .btn-bookmark:hover { border-color: var(--accent); }
     .btn-bookmark.active {
-      border-color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.12);
-      color: var(--accent-gold);
+      border-color: var(--accent);
+      color: var(--accent);
       font-weight: 600;
     }
 
     .marks-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      height: 32px;
-      padding: 0 0.75rem;
-      border-radius: 4px;
-      background: rgba(245, 158, 11, 0.12);
-      color: var(--accent-gold);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    #login-screen { max-width: 580px; }
+    #login-screen { max-width: 520px; }
     input[type="text"] {
       width: 100%;
-      border: none;
-      border-bottom: 2px solid var(--border-line);
-      background: transparent;
-      padding: 0.6rem 0;
-      font-size: 1.15rem;
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      background: var(--bg-body);
+      padding: 0.6rem 0.75rem;
+      font-size: 1rem;
+      font-family: inherit;
       color: var(--text-main);
       outline: none;
-      margin: 1rem 0 2rem;
+      margin: 1rem 0 1.5rem;
     }
-    input[type="text"]:focus { border-bottom-color: var(--accent-gold); }
+    input[type="text"]:focus { border-color: var(--accent); }
 
     #tracks-screen { max-width: 780px; }
     .track-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      gap: 1rem;
+      margin-top: 1.25rem;
     }
     @media (min-width: 640px) {
       .track-grid { grid-template-columns: 1fr 1fr; }
     }
     .track-card {
-      border: 1.5px solid var(--border-line);
-      border-radius: 12px;
-      padding: 1.75rem 1.5rem;
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 1.25rem;
       cursor: pointer;
-      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .track-card:hover {
-      border-color: var(--accent-gold);
+      border-color: var(--accent);
       background-color: var(--track-hover);
-      transform: translateY(-2px);
     }
     .track-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
     }
     .track-title {
-      font-family: 'Source Serif 4', serif;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
       color: var(--text-main);
     }
     .track-desc {
       font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
     .track-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent-gold);
+      font-size: 0.85rem;
+      color: var(--accent);
       font-weight: 600;
     }
 
@@ -324,18 +282,18 @@
       display: grid;
       grid-template-columns: 2rem 1fr auto;
       align-items: center;
-      padding: 0.95rem 0;
+      padding: 0.8rem 0;
       border-bottom: 1px solid var(--border-line);
       cursor: pointer;
       gap: 0.5rem;
     }
-    .topic-item:hover { opacity: 0.8; }
+    .topic-item:hover { background: var(--track-hover); }
 
     .quiz-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
@@ -346,49 +304,48 @@
       flex-wrap: wrap;
     }
     .timer-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.65rem;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.6rem;
       border-radius: 4px;
       border: 1px solid var(--border-line);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-main);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
-    .timer-pill strong { color: var(--accent-gold); }
+    .timer-pill strong { color: var(--text-main); font-weight: 600; }
 
     .palette-toggle-btn {
-      background: var(--card-bg);
+      background: transparent;
       border: 1px solid var(--border-line);
       color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      height: 36px;
-      padding: 0 0.85rem;
+      font-size: 0.85rem;
+      height: 34px;
+      padding: 0 0.8rem;
       border-radius: 4px;
       cursor: pointer;
     }
-    .palette-toggle-btn:hover { border-color: var(--accent-gold); }
+    .palette-toggle-btn:hover { border-color: var(--accent); }
 
     .question-statement {
-      font-size: 1.15rem;
-      line-height: 1.55;
-      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
     }
 
-    .options-list { list-style: none; margin-bottom: 1.5rem; }
+    .options-list { list-style: none; margin-bottom: 1.25rem; }
     .option-item {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding: 0.95rem 0.75rem;
-      border-bottom: 1px solid var(--border-line);
-      border-radius: 6px;
+      gap: 0.9rem;
+      padding: 0.8rem 0.75rem;
+      margin-bottom: 0.4rem;
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
+    .option-item:hover { border-color: var(--accent); }
     .option-item.selected {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: var(--accent-gold);
+      background: var(--selected-bg);
+      border-color: var(--accent);
     }
     .option-item.correct-answer {
       background: var(--opt-correct-bg) !important;
@@ -405,23 +362,20 @@
     }
 
     .explanation-box {
-      background: rgba(255, 255, 255, 0.03);
-      border-left: 3px solid var(--accent-gold);
-      padding: 1.25rem;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 1.5rem;
+      background: var(--stat-card-bg);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.1rem;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 1.25rem;
       font-size: 0.95rem;
       line-height: 1.55;
-      animation: fadeIn 0.25s ease-in-out;
     }
-    .explanation-box.is-correct { border-left-color: #059669; }
-    .explanation-box.is-wrong { border-left-color: #dc2626; }
+    .explanation-box.is-correct { border-left-color: var(--good); }
+    .explanation-box.is-wrong { border-left-color: var(--bad); }
 
     .exp-correct-banner {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      color: #059669;
       margin-bottom: 0.5rem;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--border-line);
@@ -429,13 +383,8 @@
 
     .exp-text-body {
       color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      font-size: 0.92rem;
+      line-height: 1.55;
     }
 
     .quiz-actions {
@@ -454,28 +403,26 @@
     .palette-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(2px);
+      background: rgba(0,0,0,0.5);
       z-index: 200;
       display: none;
     }
     .palette-overlay.open { display: block; }
-    
+
     .palette-drawer {
       position: fixed;
       top: 0;
       right: -440px;
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
       height: 100vh;
       background-color: var(--drawer-bg);
       border-left: 1px solid var(--card-border);
       padding: 1.25rem;
       z-index: 300;
-      transition: right 0.25s ease;
+      transition: right 0.2s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
     }
     .palette-drawer.open { right: 0; }
 
@@ -485,8 +432,7 @@
       align-items: center;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-line);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     .palette-tabs-wrap {
@@ -497,172 +443,173 @@
       border-bottom: 1px solid var(--border-line);
       margin-bottom: 0.75rem;
     }
-    .palette-tabs-wrap::-webkit-scrollbar { height: 3px; }
-    .palette-tabs-wrap::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 4px; }
 
     .palette-tab-btn {
       background: transparent;
       border: 1px solid var(--border-line);
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
     .palette-tab-btn.active, .palette-tab-btn:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.08);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .palette-legend-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.4rem 0.6rem;
-      font-size: 0.72rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.02);
       padding: 0.6rem;
-      border-radius: 6px;
+      border-radius: 4px;
       border: 1px solid var(--border-line);
       margin-bottom: 0.85rem;
     }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+    }
+    .dot-correct { background: var(--bubble-correct); }
+    .dot-wrong { background: var(--bubble-wrong); }
+    .dot-unchecked { background: var(--bubble-bg); border: 1px solid var(--text-muted); }
+    .dot-starred { background: var(--accent); }
 
     .bubble-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-      gap: 0.5rem;
+      gap: 0.4rem;
       overflow-y: auto;
       padding-right: 0.3rem;
       flex: 1;
       align-content: start;
     }
-    .bubble-grid::-webkit-scrollbar { width: 4px; }
-    .bubble-grid::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 4px; }
 
     .q-bubble {
       width: 100%;
-      height: 44px;
-      min-height: 44px;
-      max-height: 44px;
+      height: 40px;
+      min-height: 40px;
+      max-height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 6px;
+      border-radius: 4px;
       background: var(--bubble-bg);
       color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
-      font-weight: 600;
       cursor: pointer;
-      border: 1.5px solid transparent;
+      border: 1px solid transparent;
       position: relative;
-      transition: transform 0.1s ease, border-color 0.1s ease;
     }
-    .q-bubble:hover { transform: scale(1.05); border-color: var(--accent-gold); }
+    .q-bubble:hover { border-color: var(--accent); }
     .q-bubble.correct { background: var(--bubble-correct); color: #fff; }
     .q-bubble.wrong { background: var(--bubble-wrong); color: #fff; }
-    .q-bubble.current { border-color: var(--bubble-current); color: var(--accent-gold); box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
+    .q-bubble.current { border: 2px solid var(--accent); font-weight: 700; }
     .q-bubble .star-tag {
       position: absolute;
       top: 2px;
-      right: 3px;
-      font-size: 0.55rem;
+      right: 4px;
+      font-size: 0.6rem;
       line-height: 1;
+      color: var(--accent);
     }
+    .q-bubble.correct .star-tag, .q-bubble.wrong .star-tag { color: #fff; }
 
     #dashboard-screen, #logs-screen { max-width: 860px; }
     .stats-summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-bottom: 2rem;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
     }
     @media (min-width: 640px) { .stats-summary-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
       background: var(--stat-card-bg);
       border: 1px solid var(--border-line);
-      padding: 1.25rem 1rem;
-      border-radius: 8px;
+      padding: 1rem;
+      border-radius: 6px;
     }
     .stat-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      text-transform: uppercase;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.3rem;
     }
     .stat-value {
-      font-family: 'Source Serif 4', serif;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: var(--accent-gold);
+      color: var(--text-main);
       line-height: 1.1;
     }
 
-    .history-card-row { margin-bottom: 1.5rem; }
+    .section-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .page-title { font-size: 1.6rem; font-weight: 700; margin: 0.3rem 0 1.1rem; }
+
+    .history-card-row { margin-bottom: 1.25rem; }
     .history-row-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
     .history-subject-name { font-size: 1rem; font-weight: 600; color: var(--text-main); }
-    .history-score-stat { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent-gold); }
-    .progress-bar-bg { width: 100%; height: 8px; background-color: var(--bar-bg); border-radius: 4px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 4px; }
+    .history-score-stat { font-size: 0.85rem; color: var(--text-muted); }
+    .progress-bar-bg { width: 100%; height: 6px; background-color: var(--bar-bg); border-radius: 3px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
 
     .table-container { width: 100%; overflow-x: auto; margin-top: 1rem; }
-    .log-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .log-table th, .log-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--border-line); text-align: left; }
-    .log-table th { color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; }
-    .tag-track { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; background: rgba(245, 158, 11, 0.15); color: var(--accent-gold); }
+    .log-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .log-table th, .log-table td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border-line); text-align: left; }
+    .log-table th { color: var(--text-muted); font-weight: 600; font-size: 0.82rem; }
+    .tag-track { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 3px; font-size: 0.78rem; border: 1px solid var(--border-line); color: var(--text-muted); }
 
-    .app-footer { margin-top: 2rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #475569; }
+    .app-footer { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
   <div class="theme-toggle-container">
-    <button class="theme-toggle-btn" id="theme-btn">☀️ Theme</button>
+    <button class="theme-toggle-btn" id="theme-btn">Light / Dark</button>
   </div>
 
   <div class="palette-overlay" id="palette-overlay"></div>
   <aside class="palette-drawer" id="palette-drawer">
     <div class="palette-header">
-      <span style="font-weight: 600;">Questions Navigation</span>
-      <button class="btn-outline btn-header-small" id="close-palette-btn">✕</button>
+      <span style="font-weight: 600;">Questions</span>
+      <button class="btn-outline btn-header-small" id="close-palette-btn">Close</button>
     </div>
 
     <div class="palette-tabs-wrap" id="palette-range-tabs"></div>
 
     <div class="palette-legend-bar">
-      <div>🟢 Correct: <strong id="pal-count-correct" style="color:#059669;">0</strong></div>
-      <div>🔴 Incorrect: <strong id="pal-count-wrong" style="color:#dc2626;">0</strong></div>
-      <div>⚪ Unchecked: <strong id="pal-count-unchecked" style="color:var(--text-muted);">0</strong></div>
-      <div>⭐ Bookmarked: <strong id="pal-count-starred" style="color:var(--accent-gold);">0</strong></div>
+      <div><span class="dot dot-correct"></span>Correct: <strong id="pal-count-correct">0</strong></div>
+      <div><span class="dot dot-wrong"></span>Incorrect: <strong id="pal-count-wrong">0</strong></div>
+      <div><span class="dot dot-unchecked"></span>Unchecked: <strong id="pal-count-unchecked">0</strong></div>
+      <div><span class="dot dot-starred"></span>Bookmarked: <strong id="pal-count-starred">0</strong></div>
     </div>
 
     <div class="bubble-grid" id="bubble-grid"></div>
   </aside>
 
   <main class="card" id="login-screen">
-    <div class="brand-logo-wrap" style="margin-bottom: 1.5rem;">
+    <div class="brand-logo-wrap" style="margin-bottom: 1.25rem;">
       <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
-      <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+      <div class="brand-logo-text">Quiz <span>Gate</span></div>
     </div>
-    <h1 style="font-size: 1.9rem; margin-bottom: 0.5rem;">Interactive CS Practice Engine</h1>
-    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your student name to resume practice.</p>
+    <h1 style="font-size: 1.6rem; margin-bottom: 0.4rem;">CS practice questions</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your name to pick up where you left off.</p>
     <form id="login-form">
       <input type="text" id="username" placeholder="Makane" value="Makane" required autocomplete="off" />
-      <button type="submit" class="btn-gold" style="width: 100%;">Continue &rarr;</button>
+      <button type="submit" class="btn-gold" style="width: 100%;">Continue</button>
     </form>
   </main>
 
@@ -670,7 +617,7 @@
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
-        <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
       </div>
       <div class="user-nav-actions">
         <span class="user-tag" id="user-display-track">User: <strong>Makane</strong></span>
@@ -678,32 +625,29 @@
       </div>
     </header>
 
-    <div style="font-size: 0.75rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);">
-      Choose Your Goal
-    </div>
-    <h2 style="font-family: 'Source Serif 4', serif; font-size: 1.8rem; margin: 0.4rem 0 1rem;">Select Preparation Track</h2>
+    <h2 class="page-title" style="margin-top:0;">What are you preparing for?</h2>
 
     <div class="track-grid">
       <div class="track-card" id="gate-track-btn">
         <div>
-          <div class="track-badge">Competitive Exam</div>
-          <div class="track-title">GATE CS Prep</div>
+          <div class="track-badge">Competitive exam</div>
+          <div class="track-title">GATE CS</div>
           <div class="track-desc">
-            Core Computer Science, Engineering Mathematics, Discrete Math, Algorithms, OS, DBMS, TOC, Networks &amp; 30 Years PYQ Papers.
+            Core CS subjects, engineering maths, discrete maths, algorithms, OS, DBMS, TOC, networks and previous year papers.
           </div>
         </div>
-        <div class="track-meta">13 Subjects &bull; 30+ PYQ Papers &rarr;</div>
+        <div class="track-meta">13 subjects, 30+ past papers</div>
       </div>
 
       <div class="track-card" id="placement-track-btn">
         <div>
-          <div class="track-badge">Campus &amp; Industry</div>
-          <div class="track-title">Placement Prep</div>
+          <div class="track-badge">Campus and industry</div>
+          <div class="track-title">Placements</div>
           <div class="track-desc">
-            DSA Coding Concepts, System Design, SQL Queries, OOPS &amp; Java/C++, Aptitude, Logical Reasoning &amp; Core CS MCQs.
+            DSA, system design, SQL, OOP in Java and C++, aptitude, logical reasoning and core CS questions.
           </div>
         </div>
-        <div class="track-meta">10 Modules Available &rarr;</div>
+        <div class="track-meta">10 modules</div>
       </div>
     </div>
   </main>
@@ -712,20 +656,20 @@
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
-        <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
       </div>
       <div class="user-nav-actions">
         <span class="user-tag" id="user-display-topics">User: <strong>Makane</strong></span>
         <button class="btn-outline btn-header-small" id="open-dash-btn-topics">Dashboard</button>
-        <button class="btn-outline btn-header-small" id="back-to-tracks-btn">&larr; Tracks</button>
+        <button class="btn-outline btn-header-small" id="back-to-tracks-btn">Back</button>
       </div>
     </header>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
-      <div style="font-size: 0.8rem; font-family:'JetBrains Mono', monospace; text-transform:uppercase; color:var(--text-muted);" id="track-name-badge">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+      <div style="font-size: 1.1rem; font-weight: 600;" id="track-name-badge">
         GATE CS Subjects
       </div>
-      
+
       <div id="pyq-header-btn-wrap">
         <button class="btn-outline btn-header-small btn-pyq-toggle" id="toggle-pyq-mode-btn">
           GATE PYQ Papers
@@ -738,30 +682,30 @@
 
   <main class="card hidden" id="question-screen">
     <div class="header" style="margin-bottom: 1.25rem;">
-      <button class="btn-outline btn-header-small" id="exit-topic-btn">&larr; Exit</button>
-      
+      <button class="btn-outline btn-header-small" id="exit-topic-btn">Exit</button>
+
       <div class="timer-boxes-wrap">
         <div class="timer-pill" id="total-timer-wrap">Total: <strong id="total-timer-val">00:00</strong></div>
-        <div class="timer-pill">This Q: <strong id="q-timer-val">00:00</strong></div>
+        <div class="timer-pill">This question: <strong id="q-timer-val">00:00</strong></div>
       </div>
 
       <div style="display:flex; gap:0.5rem; align-items:center;">
         <button class="palette-toggle-btn" id="open-palette-btn">Questions</button>
-        <button class="btn-outline btn-header-small" id="reset-topic-btn">↺ Reset</button>
+        <button class="btn-outline btn-header-small" id="reset-topic-btn">Reset</button>
       </div>
     </div>
 
     <div class="quiz-top-bar">
       <div>
-        <span id="topic-badge" style="color: var(--accent-gold); font-weight: 600; font-family:'JetBrains Mono', monospace; font-size: 0.85rem;">Topic</span>
-        <div id="q-counter" style="color: var(--text-muted); font-size: 0.85rem; font-family:'JetBrains Mono', monospace;">Question 1</div>
+        <span id="topic-badge" style="font-weight: 600;">Topic</span>
+        <div id="q-counter" style="color: var(--text-muted); font-size: 0.9rem;">Question 1</div>
       </div>
-      <div id="instant-status-badge" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:600;"></div>
+      <div id="instant-status-badge" style="font-size:0.9rem; font-weight:600;"></div>
     </div>
 
     <div class="question-meta-row">
-      <span class="marks-pill" id="marks-display-pill">Marks: 1 Mark</span>
-      <button class="btn-bookmark" id="bookmark-btn">☆ Bookmark</button>
+      <span class="marks-pill" id="marks-display-pill">1 mark</span>
+      <button class="btn-bookmark" id="bookmark-btn">Bookmark</button>
     </div>
 
     <div class="question-statement" id="question-text">Loading question...</div>
@@ -770,10 +714,10 @@
     <div id="explanation-box-container"></div>
 
     <div class="quiz-actions">
-      <button class="btn-outline" id="prev-btn" style="min-width: 130px;">&larr; Previous</button>
+      <button class="btn-outline" id="prev-btn" style="min-width: 120px;">Previous</button>
       <div class="quiz-actions-right">
-        <button class="btn-outline" id="skip-btn" style="min-width: 110px;">Skip &rarr;</button>
-        <button class="btn-gold" id="action-btn" disabled>Check Answer</button>
+        <button class="btn-outline" id="skip-btn" style="min-width: 100px;">Skip</button>
+        <button class="btn-gold" id="action-btn" disabled>Check answer</button>
       </div>
     </div>
   </main>
@@ -782,41 +726,41 @@
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
-        <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
       </div>
       <div class="user-nav-actions">
-        <button class="btn-outline btn-header-small" id="open-logs-btn">Activity Logs &rarr;</button>
-        <button class="btn-outline btn-header-small btn-logout" onclick="logoutUser()">🚪 Logout</button>
-        <button class="btn-outline btn-header-small" id="close-dash-btn">&larr; Back</button>
+        <button class="btn-outline btn-header-small" id="open-logs-btn">Activity log</button>
+        <button class="btn-outline btn-header-small btn-logout" onclick="logoutUser()">Log out</button>
+        <button class="btn-outline btn-header-small" id="close-dash-btn">Back</button>
       </div>
     </header>
 
-    <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="dash-user-title">
-      USER &mdash; ATTEMPT HISTORY &amp; ANALYTICS
+    <div class="section-label" id="dash-user-title">
+      Your progress
     </div>
-    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Performance Overview</h2>
+    <h2 class="page-title">Performance overview</h2>
 
     <div class="stats-summary-grid">
       <div class="stat-card">
-        <div class="stat-label">Total Answered</div>
+        <div class="stat-label">Answered</div>
         <div class="stat-value" id="stat-total-answered">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Correct Answers</div>
-        <div class="stat-value" style="color:#059669;" id="stat-total-correct">0</div>
+        <div class="stat-label">Correct</div>
+        <div class="stat-value" id="stat-total-correct">0</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Accuracy</div>
         <div class="stat-value" id="stat-overall-acc">0%</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Total Time</div>
-        <div class="stat-value" style="font-size: 1.3rem;" id="stat-total-time">0m</div>
+        <div class="stat-label">Time spent</div>
+        <div class="stat-value" style="font-size: 1.2rem;" id="stat-total-time">0m</div>
       </div>
     </div>
 
-    <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin: 1.5rem 0 0.85rem;">
-      Topic &amp; Paper Mastery Progress
+    <div class="section-label" style="margin: 1.5rem 0 0.75rem;">
+      Progress by topic and paper
     </div>
     <div id="mastery-bars-container"></div>
   </main>
@@ -825,23 +769,23 @@
     <header class="header">
       <div class="brand-logo-wrap">
         <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
-        <div class="brand-logo-text">QUIZ <span>GATE</span></div>
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
       </div>
-      <button class="btn-outline btn-header-small" id="close-logs-btn">&larr; Back to Dashboard</button>
+      <button class="btn-outline btn-header-small" id="close-logs-btn">Back to dashboard</button>
     </header>
 
-    <div style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom: 0.35rem;" id="logs-user-title">
-      USER &mdash; RECENT ACTIVITY LOGS
+    <div class="section-label" id="logs-user-title">
+      Recent activity
     </div>
-    <h2 style="font-family:'Source Serif 4', serif; font-size: 1.85rem; margin-bottom: 1.25rem;">Activity History</h2>
+    <h2 class="page-title">Activity history</h2>
 
     <div class="table-container">
       <table class="log-table">
         <thead>
           <tr>
-            <th>Date &amp; Time</th>
+            <th>Date and time</th>
             <th>Track</th>
-            <th>Topic / Paper</th>
+            <th>Topic / paper</th>
             <th>Question</th>
             <th>Result</th>
           </tr>
@@ -851,7 +795,7 @@
     </div>
   </main>
 
-  <footer class="app-footer">&copy; 2026 Quiz Gate. All copyrights reserved.</footer>
+  <footer class="app-footer">&copy; 2026 Quiz Gate. All rights reserved.</footer>
 
   <script src="questions.js"></script>
 
@@ -1101,7 +1045,7 @@
         pyqHeaderBtnWrap.style.display = 'block';
         if (isShowingPYQs) {
           trackNameBadge.textContent = 'GATE CS PYQ Papers (1995–2026)';
-          togglePyqModeBtn.textContent = '← Topic Practice';
+          togglePyqModeBtn.textContent = 'Back to subjects';
           renderTopics(PYQ_PAPERS_LIST);
         } else {
           trackNameBadge.textContent = 'GATE CS Subjects';
@@ -1126,10 +1070,10 @@
         const li = document.createElement('li');
         li.className = 'topic-item';
         const topicState = data.topics[t.id];
-        
+
         const questions = getTopicQuestions(t);
         const totalQ = questions.length;
-        
+
         let statusText = `0/${totalQ} answered`;
         if (topicState && topicState.submitted) {
           const submittedCount = Object.keys(topicState.submitted).length;
@@ -1139,14 +1083,14 @@
               if (questions[qIdx] && topicState.userChoices[qIdx] === questions[qIdx].correct) correct++;
             });
             const pct = Math.round((correct / submittedCount) * 100);
-            statusText = `${submittedCount}/${totalQ} &bull; ${pct}% acc`;
+            statusText = `${submittedCount}/${totalQ}, ${pct}% correct`;
           }
         }
 
         li.innerHTML = `
-          <span style="font-family:'JetBrains Mono'; color:var(--text-muted);">${(i+1).toString().padStart(2,'0')}</span>
+          <span style="color:var(--text-muted);">${i+1}</span>
           <span style="font-weight:600;">${t.title}</span>
-          <span style="color:var(--accent-gold); font-size:0.75rem; font-family:'JetBrains Mono'; text-align:right;">${statusText} &rarr;</span>
+          <span style="color:var(--text-muted); font-size:0.85rem; text-align:right;">${statusText}</span>
         `;
         li.onclick = () => startTopic(t);
         container.appendChild(li);
@@ -1173,11 +1117,11 @@
       globalTimerInterval = setInterval(() => {
         if (!activeTopic) return;
         const state = getActiveTopicState(activeTopic.id);
-        
+
         let newTotal = state.totalSeconds;
         if (activeTopic.isPYQ) {
           newTotal = Math.max(0, (state.totalSeconds || 10800) - 1);
-          totalTimerWrap.innerHTML = `Time Left: <strong id="total-timer-val">${formatTime(newTotal)}</strong>`;
+          totalTimerWrap.innerHTML = `Time left: <strong id="total-timer-val">${formatTime(newTotal)}</strong>`;
           if (newTotal <= 0) {
             stopTimers();
             alert("Time up for this 3-hour GATE PYQ paper!");
@@ -1215,15 +1159,15 @@
       document.getElementById('question-text').textContent = q.q;
 
       const qMarks = q.marks || 1;
-      const sectionText = q.section ? `${q.section} | ` : '';
-      marksDisplayPill.innerHTML = `${sectionText}${qMarks} Mark${qMarks > 1 ? 's' : ''}`;
+      const sectionText = q.section ? `${q.section}, ` : '';
+      marksDisplayPill.innerHTML = `${sectionText}${qMarks} mark${qMarks > 1 ? 's' : ''}`;
 
       if (isBookmarked) {
         bookmarkBtn.classList.add('active');
-        bookmarkBtn.innerHTML = '★ Bookmarked';
+        bookmarkBtn.innerHTML = 'Bookmarked';
       } else {
         bookmarkBtn.classList.remove('active');
-        bookmarkBtn.innerHTML = '☆ Bookmark';
+        bookmarkBtn.innerHTML = 'Bookmark';
       }
 
       qTimerVal.textContent = formatTime(state.qTimes[idx] || 0);
@@ -1246,8 +1190,8 @@
           }
         }
 
-        li.innerHTML = `<strong style="color:var(--accent-gold); font-family:'JetBrains Mono'; width:1.2rem;">${letters[oIdx]}</strong> <span>${opt}</span>`;
-        
+        li.innerHTML = `<strong style="color:var(--text-muted); width:1.2rem;">${letters[oIdx]}.</strong> <span>${opt}</span>`;
+
         if (!isSubmitted) {
           li.onclick = () => {
             updateActiveTopicState(activeTopic.id, (tState) => {
@@ -1261,16 +1205,16 @@
 
       if (isSubmitted) {
         const isCorrect = selectedChoice === q.correct;
-        instantStatusBadge.textContent = isCorrect ? '✓ CORRECT' : '✗ INCORRECT';
-        instantStatusBadge.style.color = isCorrect ? '#059669' : '#dc2626';
+        instantStatusBadge.textContent = isCorrect ? 'Correct' : 'Incorrect';
+        instantStatusBadge.style.color = isCorrect ? 'var(--good)' : 'var(--bad)';
 
         const correctLetter = letters[q.correct];
         const correctText = q.options[q.correct];
 
         explanationBoxContainer.innerHTML = `
           <div class="explanation-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
-            <div class="exp-correct-banner" style="color: ${isCorrect ? '#059669' : '#f59e0b'};">
-              Correct Answer: <strong>Option ${correctLetter} &mdash; ${correctText}</strong>
+            <div class="exp-correct-banner">
+              Correct answer: <strong>${correctLetter}. ${correctText}</strong>
             </div>
             <div class="exp-text-body">
               <strong style="color: var(--text-main);">Explanation:</strong> ${q.exp}
@@ -1279,7 +1223,7 @@
         `;
 
         actionBtn.disabled = false;
-        actionBtn.textContent = (idx === questionsList.length - 1) ? 'Finish Practice →' : 'Next Question →';
+        actionBtn.textContent = (idx === questionsList.length - 1) ? 'Finish practice' : 'Next question';
         actionBtn.onclick = () => {
           if (idx < questionsList.length - 1) {
             loadQuestion(idx + 1);
@@ -1291,9 +1235,9 @@
       } else {
         instantStatusBadge.textContent = '';
         explanationBoxContainer.innerHTML = '';
-        
+
         actionBtn.disabled = (selectedChoice === undefined);
-        actionBtn.textContent = 'Check Answer';
+        actionBtn.textContent = 'Check answer';
         actionBtn.onclick = () => submitCurrentQuestion(idx);
 
         skipBtn.style.visibility = (idx === questionsList.length - 1) ? 'hidden' : 'visible';
@@ -1324,7 +1268,7 @@
 
       updateActiveTopicState(activeTopic.id, (tState, rootData) => {
         tState.submitted[idx] = true;
-        
+
         const now = new Date();
         rootData.logs.unshift({
           date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
@@ -1347,13 +1291,13 @@
         paletteTabsWrap.innerHTML = `
           <button class="palette-tab-btn active" data-range="aptitude">General Aptitude (1–10)</button>
           <button class="palette-tab-btn" data-range="core">Core CS (11–${totalQ})</button>
-          <button class="palette-tab-btn" data-range="bookmarks">⭐ Bookmarked</button>
+          <button class="palette-tab-btn" data-range="bookmarks">Bookmarked</button>
         `;
         activePaletteRange = "aptitude";
       } else if (totalQ <= 50) {
         paletteTabsWrap.innerHTML = `
           <button class="palette-tab-btn active" data-range="all">1–${totalQ}</button>
-          <button class="palette-tab-btn" data-range="bookmarks">⭐ Bookmarked</button>
+          <button class="palette-tab-btn" data-range="bookmarks">Bookmarked</button>
         `;
         activePaletteRange = "all";
       } else {
@@ -1364,7 +1308,7 @@
           const rangeKey = `${start}-${end}`;
           tabsHtml += `<button class="palette-tab-btn ${i === 0 ? 'active' : ''}" data-range="${rangeKey}">${start}–${end}</button>`;
         }
-        tabsHtml += `<button class="palette-tab-btn" data-range="bookmarks">⭐ Bookmarked</button>`;
+        tabsHtml += `<button class="palette-tab-btn" data-range="bookmarks">Bookmarked</button>`;
         paletteTabsWrap.innerHTML = tabsHtml;
         activePaletteRange = `1-${Math.min(50, totalQ)}`;
       }
@@ -1407,8 +1351,8 @@
         matchCount++;
         const b = document.createElement('div');
         b.className = 'q-bubble';
-        b.innerHTML = `<span>${idx + 1}</span>${isBookmarked ? '<span class="star-tag">⭐</span>' : ''}`;
-        
+        b.innerHTML = `<span>${idx + 1}</span>${isBookmarked ? '<span class="star-tag">★</span>' : ''}`;
+
         if (state.submitted && state.submitted[idx]) {
           const isCorrect = (state.userChoices[idx] === questionsList[idx].correct);
           b.classList.add(isCorrect ? 'correct' : 'wrong');
@@ -1423,7 +1367,7 @@
       });
 
       if (matchCount === 0) {
-        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; font-family:\'JetBrains Mono\';">No questions in this filter.</div>';
+        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 2rem 0;">No questions in this filter.</div>';
       }
 
       updatePaletteCounters();
@@ -1505,7 +1449,7 @@
 
     function renderDashboard() {
       const data = getStoredUserData();
-      document.getElementById('dash-user-title').textContent = `${currentUser.toUpperCase()} \u2014 ATTEMPT HISTORY & ANALYTICS`;
+      document.getElementById('dash-user-title').textContent = `${currentUser}'s progress`;
 
       let totalAnswered = 0;
       let totalCorrect = 0;
@@ -1524,7 +1468,7 @@
           const questions = getTopicQuestions(tObj);
           const totalQuestionsInTopic = questions.length;
           const submittedCount = Object.keys(state.submitted).length;
-          
+
           totalAnswered += submittedCount;
           totalSecAll += (state.totalSeconds || 0);
 
@@ -1542,9 +1486,9 @@
           div.className = 'history-card-row';
           div.innerHTML = `
             <div class="history-row-header">
-              <div class="history-subject-name">${tObj.title} <span class="tag-track" style="font-size:0.65rem; margin-left:0.4rem;">${trackTag}</span></div>
+              <div class="history-subject-name">${tObj.title} <span class="tag-track" style="margin-left:0.4rem;">${trackTag}</span></div>
               <div class="history-score-stat">
-                ${completionPct}% completed <span>(${submittedCount}/${totalQuestionsInTopic} &bull; ${accPct}% accuracy)</span>
+                ${completionPct}% done <span>(${submittedCount}/${totalQuestionsInTopic} answered, ${accPct}% correct)</span>
               </div>
             </div>
             <div class="progress-bar-bg">
@@ -1556,7 +1500,7 @@
       });
 
       if (!hasAnyData) {
-        barsContainer.innerHTML = '<div style="font-family:\'JetBrains Mono\'; color:var(--text-muted); font-size:0.85rem; padding: 1rem 0;">No questions answered yet. Check answers to build analytics.</div>';
+        barsContainer.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem; padding: 1rem 0;">No questions answered yet. Check an answer to start tracking progress.</div>';
       }
 
       const overallAcc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
@@ -1571,12 +1515,12 @@
 
     function renderActivityLogs() {
       const data = getStoredUserData();
-      document.getElementById('logs-user-title').textContent = `${currentUser.toUpperCase()} \u2014 RECENT ACTIVITY LOGS`;
+      document.getElementById('logs-user-title').textContent = `${currentUser}'s recent activity`;
       const tbody = document.getElementById('history-log-tbody');
       tbody.innerHTML = '';
 
       if (!data.logs || data.logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:2rem;">No activity recorded yet.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:2rem;">No activity yet.</td></tr>';
       } else {
         data.logs.forEach(log => {
           const tr = document.createElement('tr');
@@ -1585,7 +1529,7 @@
             <td><span class="tag-track">${log.track}</span></td>
             <td style="font-weight:600; color:var(--text-main);">${log.topic}</td>
             <td>Question ${log.qNum}</td>
-            <td style="color:${log.isCorrect ? '#059669' : '#dc2626'}; font-weight:600;">${log.isCorrect ? '✓ CORRECT' : '✗ INCORRECT'}</td>
+            <td style="color:${log.isCorrect ? 'var(--good)' : 'var(--bad)'}; font-weight:600;">${log.isCorrect ? 'Correct' : 'Incorrect'}</td>
           `;
           tbody.appendChild(tr);
         });
