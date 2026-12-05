@@ -843,7 +843,7 @@
 
   <footer class="app-footer">&copy; 2026 Quiz Gate. All rights reserved.</footer>
 
-  <script src="./questions.js" onerror="window.QUESTION_BANK_LOAD_ERROR = true;"></script>
+  <script src="questions.js"></script>
 
   <script>
     // --- Seeded random helpers (same seed = same result, so saved progress stays valid) ---
@@ -962,19 +962,12 @@
 
     // Question Fetcher reading from questions.js
     function getTopicQuestions(topic) {
-      // GATE year-wise papers are assembled from the General Aptitude and Core CS pools.
+      if (typeof window.QUESTION_BANK !== 'undefined' && window.QUESTION_BANK[topic.id] && window.QUESTION_BANK[topic.id].length > 0) {
+        return window.QUESTION_BANK[topic.id];
+      }
+
       if (topic.isPYQ) {
-        const paper = buildPracticePaper(topic);
-        if (paper.length) return paper;
-      }
-
-      const bank = window.QUESTION_BANK;
-      if (bank && Array.isArray(bank[topic.id]) && bank[topic.id].length > 0) {
-        return bank[topic.id];
-      }
-
-      if (window.QUESTION_BANK_LOAD_ERROR || !bank) {
-        throw new Error('The question bank could not be loaded. Keep index.html and questions.js in the same folder and check that the filename is exactly questions.js.');
+        return buildPracticePaper(topic);
       }
 
       return [
@@ -1205,17 +1198,7 @@
 
     function startTopic(topic) {
       activeTopic = topic;
-      try {
-        questionsList = getTopicQuestions(topic);
-      } catch (error) {
-        console.error(error);
-        alert(error.message);
-        return;
-      }
-      if (!Array.isArray(questionsList) || questionsList.length === 0) {
-        alert(`No questions are available for ${topic.title}. Check the questions.js question bank.`);
-        return;
-      }
+      questionsList = getTopicQuestions(topic);
       const state = getActiveTopicState(topic.id);
       currentIndex = Math.min(state.lastIndex || 0, Math.max(0, questionsList.length - 1));
 
