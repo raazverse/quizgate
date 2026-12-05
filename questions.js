@@ -2894,4 +2894,4 @@ window.QUESTION_BANK = {
   },
   {
     q: "In an undirected connected simple graph with n vertices, what is the minimum and maximum number of edges possible?",
-    options: ["Min: n - 1, Max: n(n - 1) / 2", "Min: n, Max: n^2", "Min: n - 1, Max: n^2", 
+    options: ["Min: n - 1, Max: n(n - 1) / 2", "Min: n, Max: n^2", "Min: n - 1, Max: n^2",
