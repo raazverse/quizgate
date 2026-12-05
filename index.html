@@ -35,3 +35,1737 @@
 
     body.light-mode {
       --bg-body: #f4f4f2;
+      --card-bg: #ffffff;
+      --card-border: #d9d9d4;
+      --accent: #2a5db0;
+      --accent-hover: #1f4a91;
+      --accent-text: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #5f6670;
+      --border-line: #d9d9d4;
+      --drawer-bg: #fafaf8;
+      --bubble-bg: #e8e8e4;
+      --bubble-correct: #2f8a57;
+      --bubble-wrong: #c0463f;
+      --track-hover: #f4f6fa;
+      --stat-card-bg: #f4f4f2;
+      --bar-bg: #e4e4df;
+      --good: #2f8a57;
+      --bad: #c0463f;
+      --opt-correct-bg: #e3f3ea;
+      --opt-correct-border: #2f8a57;
+      --opt-wrong-bg: #f8e4e2;
+      --opt-wrong-border: #c0463f;
+      --selected-bg: #e8effa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-body);
+      font-family: var(--font);
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    button { font-family: inherit; }
+
+    .theme-toggle-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 100;
+    }
+
+    .theme-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-line);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .theme-toggle-btn:hover { border-color: var(--accent); }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      width: 100%;
+      max-width: 860px;
+      padding: 2rem;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-logo-wrap { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; cursor: pointer; }
+    .brand-logo-img { width: 38px; height: 38px; border-radius: 4px; object-fit: cover; }
+    .brand-logo-text { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+    .brand-logo-text span { color: var(--accent); }
+
+    .user-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .user-tag { color: var(--text-muted); margin-right: 0.25rem; }
+    .user-tag strong { color: var(--text-main); font-weight: 600; }
+
+    .btn-gold {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      height: 40px;
+      min-width: 150px;
+      padding: 0 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .btn-gold:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-line);
+      font-size: 0.9rem;
+      height: 40px;
+      padding: 0 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); }
+    .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-header-small {
+      height: 34px;
+      padding: 0 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-pyq-toggle { border-color: var(--accent); color: var(--accent); }
+    .btn-pyq-toggle:hover { background: var(--track-hover); }
+
+    .btn-logout { color: var(--bad); }
+    .btn-logout:hover { border-color: var(--bad); }
+    .btn-submit { border-color: var(--accent); color: var(--accent); }
+    .btn-submit:hover { background: var(--track-hover); }
+
+    .question-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .btn-bookmark {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      height: 30px;
+      padding: 0 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-bookmark:hover { border-color: var(--accent); }
+    .btn-bookmark.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .marks-pill {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    #login-screen { max-width: 520px; }
+    input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      background: var(--bg-body);
+      padding: 0.6rem 0.75rem;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      margin: 1rem 0 1.5rem;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    #tracks-screen { max-width: 780px; }
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .track-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .track-card {
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .track-card:hover {
+      border-color: var(--accent);
+      background-color: var(--track-hover);
+    }
+    .track-badge {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .track-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+    .track-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .track-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 2rem;
+    }
+    @media (min-width: 768px) { .topic-list { grid-template-columns: 1fr 1fr; } }
+    .topic-item {
+      display: grid;
+      grid-template-columns: 2rem 1fr auto;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border-line);
+      cursor: pointer;
+      gap: 0.5rem;
+    }
+    .topic-item:hover { background: var(--track-hover); }
+
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .timer-boxes-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      font-size: 0.85rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill strong { color: var(--text-main); font-weight: 600; }
+
+    .palette-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      height: 34px;
+      padding: 0 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .palette-toggle-btn:hover { border-color: var(--accent); }
+
+    .question-statement {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .options-list { list-style: none; margin-bottom: 1.25rem; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.8rem 0.75rem;
+      margin-bottom: 0.4rem;
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .option-item:hover { border-color: var(--accent); }
+    .option-item.selected {
+      background: var(--selected-bg);
+      border-color: var(--accent);
+    }
+    .option-item.correct-answer {
+      background: var(--opt-correct-bg) !important;
+      border-color: var(--opt-correct-border) !important;
+      font-weight: 600;
+    }
+    .option-item.wrong-answer {
+      background: var(--opt-wrong-bg) !important;
+      border-color: var(--opt-wrong-border) !important;
+    }
+    .option-item.disabled {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .explanation-box {
+      background: var(--stat-card-bg);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.1rem;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .explanation-box.is-correct { border-left-color: var(--good); }
+    .explanation-box.is-wrong { border-left-color: var(--bad); }
+    .explanation-box.is-skipped { border-left-color: var(--text-muted); }
+
+    .exp-correct-banner {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .exp-text-body {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .quiz-actions-right {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .palette-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      display: none;
+    }
+    .palette-overlay.open { display: block; }
+
+    .palette-drawer {
+      position: fixed;
+      top: 0;
+      right: -440px;
+      width: 100%;
+      max-width: 360px;
+      height: 100vh;
+      background-color: var(--drawer-bg);
+      border-left: 1px solid var(--card-border);
+      padding: 1.25rem;
+      z-index: 300;
+      transition: right 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .palette-drawer.open { right: 0; }
+
+    .palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.95rem;
+    }
+
+    .palette-tabs-wrap {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-line);
+      margin-bottom: 0.75rem;
+    }
+
+    .palette-tab-btn {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .palette-tab-btn.active, .palette-tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .palette-legend-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-line);
+      margin-bottom: 0.85rem;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 0.35rem;
+    }
+    .dot-correct { background: var(--bubble-correct); }
+    .dot-wrong { background: var(--bubble-wrong); }
+    .dot-unchecked { background: var(--bubble-bg); border: 1px solid var(--text-muted); }
+    .dot-starred { background: var(--accent); }
+
+    .bubble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 0.4rem;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+      flex: 1;
+      align-content: start;
+    }
+
+    .q-bubble {
+      width: 100%;
+      height: 40px;
+      min-height: 40px;
+      max-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      background: var(--bubble-bg);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      position: relative;
+    }
+    .q-bubble:hover { border-color: var(--accent); }
+    .q-bubble.correct { background: var(--bubble-correct); color: #fff; }
+    .q-bubble.wrong { background: var(--bubble-wrong); color: #fff; }
+    .q-bubble.answered { background: var(--selected-bg); border-color: var(--accent); }
+    .q-bubble.current { border: 2px solid var(--accent); font-weight: 700; }
+    .q-bubble .star-tag {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.6rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .q-bubble.correct .star-tag, .q-bubble.wrong .star-tag { color: #fff; }
+
+    #dashboard-screen, #logs-screen { max-width: 860px; }
+    .stats-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    @media (min-width: 640px) { .stats-summary-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 640px) { .stats-summary-grid.three { grid-template-columns: repeat(3, 1fr); } }
+    .log-table tr.clickable { cursor: pointer; }
+    .log-table tr.clickable:hover { background: var(--track-hover); }
+    .stat-card {
+      background: var(--stat-card-bg);
+      border: 1px solid var(--border-line);
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .section-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .page-title { font-size: 1.6rem; font-weight: 700; margin: 0.3rem 0 1.1rem; }
+
+    .history-card-row { margin-bottom: 1.25rem; }
+    .history-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .history-subject-name { font-size: 1rem; font-weight: 600; color: var(--text-main); }
+    .history-score-stat { font-size: 0.85rem; color: var(--text-muted); }
+    .progress-bar-bg { width: 100%; height: 6px; background-color: var(--bar-bg); border-radius: 3px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+    .table-container { width: 100%; overflow-x: auto; margin-top: 1rem; }
+    .log-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .log-table th, .log-table td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border-line); text-align: left; }
+    .log-table th { color: var(--text-muted); font-weight: 600; font-size: 0.82rem; }
+    .tag-track { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 3px; font-size: 0.78rem; border: 1px solid var(--border-line); color: var(--text-muted); }
+
+    .app-footer { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="theme-toggle-container">
+    <button class="theme-toggle-btn" id="theme-btn">Light / Dark</button>
+  </div>
+
+  <div class="palette-overlay" id="palette-overlay"></div>
+  <aside class="palette-drawer" id="palette-drawer">
+    <div class="palette-header">
+      <span style="font-weight: 600;">Questions</span>
+      <button class="btn-outline btn-header-small" id="close-palette-btn">Close</button>
+    </div>
+
+    <div class="palette-tabs-wrap" id="palette-range-tabs"></div>
+
+    <div class="palette-legend-bar">
+      <div><span class="dot dot-correct"></span>Correct: <strong id="pal-count-correct">0</strong></div>
+      <div><span class="dot dot-wrong"></span>Incorrect: <strong id="pal-count-wrong">0</strong></div>
+      <div><span class="dot dot-unchecked"></span><span id="pal-label-unchecked">Unchecked</span>: <strong id="pal-count-unchecked">0</strong></div>
+      <div><span class="dot dot-starred"></span>Bookmarked: <strong id="pal-count-starred">0</strong></div>
+    </div>
+
+    <div class="bubble-grid" id="bubble-grid"></div>
+  </aside>
+
+  <main class="card" id="login-screen">
+    <div class="brand-logo-wrap" style="margin-bottom: 1.25rem;">
+      <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+      <div class="brand-logo-text">Quiz <span>Gate</span></div>
+    </div>
+    <h1 style="font-size: 1.6rem; margin-bottom: 0.4rem;">CS practice questions</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your name to pick up where you left off.</p>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Makane" value="Makane" required autocomplete="off" />
+      <button type="submit" class="btn-gold" style="width: 100%;">Continue</button>
+    </form>
+  </main>
+
+  <main class="card hidden" id="tracks-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
+      </div>
+      <div class="user-nav-actions">
+        <span class="user-tag" id="user-display-track">User: <strong>Makane</strong></span>
+        <button class="btn-outline btn-header-small" id="open-dash-btn-track">Dashboard</button>
+      </div>
+    </header>
+
+    <h2 class="page-title" style="margin-top:0;">What are you preparing for?</h2>
+
+    <div class="track-grid">
+      <div class="track-card" id="gate-track-btn">
+        <div>
+          <div class="track-badge">Competitive exam</div>
+          <div class="track-title">GATE CS</div>
+          <div class="track-desc">
+            Core CS subjects, engineering maths, discrete maths, algorithms, OS, DBMS, TOC, networks and previous year papers.
+          </div>
+        </div>
+        <div class="track-meta">13 subjects, last 10 years of papers</div>
+      </div>
+
+      <div class="track-card" id="placement-track-btn">
+        <div>
+          <div class="track-badge">Campus and industry</div>
+          <div class="track-title">Placements</div>
+          <div class="track-desc">
+            DSA, system design, SQL, OOP in Java and C++, aptitude, logical reasoning and core CS questions.
+          </div>
+        </div>
+        <div class="track-meta">10 modules</div>
+      </div>
+    </div>
+  </main>
+
+  <main class="card hidden" id="topics-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
+      </div>
+      <div class="user-nav-actions">
+        <span class="user-tag" id="user-display-topics">User: <strong>Makane</strong></span>
+        <button class="btn-outline btn-header-small" id="open-dash-btn-topics">Dashboard</button>
+        <button class="btn-outline btn-header-small" id="back-to-tracks-btn">Back</button>
+      </div>
+    </header>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+      <div style="font-size: 1.1rem; font-weight: 600;" id="track-name-badge">
+        GATE CS Subjects
+      </div>
+
+      <div id="pyq-header-btn-wrap">
+        <button class="btn-outline btn-header-small btn-pyq-toggle" id="toggle-pyq-mode-btn">
+          GATE PYQ Papers
+        </button>
+      </div>
+    </div>
+
+    <ul class="topic-list" id="topic-container"></ul>
+  </main>
+
+  <main class="card hidden" id="question-screen">
+    <div class="header" style="margin-bottom: 1.25rem;">
+      <button class="btn-outline btn-header-small" id="exit-topic-btn">Exit</button>
+
+      <div class="timer-boxes-wrap">
+        <div class="timer-pill" id="total-timer-wrap">Total: <strong id="total-timer-val">00:00</strong></div>
+        <div class="timer-pill">This question: <strong id="q-timer-val">00:00</strong></div>
+      </div>
+
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button class="palette-toggle-btn" id="open-palette-btn">Questions</button>
+        <button class="btn-outline btn-header-small" id="reset-topic-btn">Reset</button>
+      </div>
+    </div>
+
+    <div class="quiz-top-bar">
+      <div>
+        <span id="topic-badge" style="font-weight: 600;">Topic</span>
+        <div id="q-counter" style="color: var(--text-muted); font-size: 0.9rem;">Question 1</div>
+      </div>
+      <div id="instant-status-badge" style="font-size:0.9rem; font-weight:600;"></div>
+    </div>
+
+    <div class="question-meta-row">
+      <span class="marks-pill" id="marks-display-pill">1 mark</span>
+      <button class="btn-bookmark" id="bookmark-btn">Bookmark</button>
+    </div>
+
+    <div class="question-statement" id="question-text">Loading question...</div>
+    <ul class="options-list" id="options-container"></ul>
+
+    <div id="explanation-box-container"></div>
+
+    <div class="quiz-actions">
+      <button class="btn-outline" id="prev-btn" style="min-width: 120px;">Previous</button>
+      <div class="quiz-actions-right">
+        <button class="btn-outline" id="skip-btn" style="min-width: 100px;">Skip</button>
+        <button class="btn-gold" id="action-btn" disabled>Check answer</button>
+        <button class="btn-outline btn-submit hidden" id="submit-paper-btn">Submit paper</button>
+      </div>
+    </div>
+  </main>
+
+  <main class="card hidden" id="dashboard-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
+      </div>
+      <div class="user-nav-actions">
+        <button class="btn-outline btn-header-small" id="open-logs-btn">Activity log</button>
+        <button class="btn-outline btn-header-small btn-logout" onclick="logoutUser()">Log out</button>
+        <button class="btn-outline btn-header-small" id="close-dash-btn">Back</button>
+      </div>
+    </header>
+
+    <div class="section-label" id="dash-user-title">
+      Your progress
+    </div>
+    <h2 class="page-title">Performance overview</h2>
+
+    <div class="stats-summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Answered</div>
+        <div class="stat-value" id="stat-total-answered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Correct</div>
+        <div class="stat-value" id="stat-total-correct">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-value" id="stat-overall-acc">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Time spent</div>
+        <div class="stat-value" style="font-size: 1.2rem;" id="stat-total-time">0m</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin: 1.5rem 0 0.75rem;">
+      Progress by topic and paper
+    </div>
+    <div id="mastery-bars-container"></div>
+  </main>
+
+  <main class="card hidden" id="logs-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
+      </div>
+      <button class="btn-outline btn-header-small" id="close-logs-btn">Back to dashboard</button>
+    </header>
+
+    <div class="section-label" id="logs-user-title">
+      Recent activity
+    </div>
+    <h2 class="page-title">Activity history</h2>
+
+    <div class="table-container">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Date and time</th>
+            <th>Track</th>
+            <th>Topic / paper</th>
+            <th>Question</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody id="history-log-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <main class="card hidden" id="result-screen">
+    <header class="header">
+      <div class="brand-logo-wrap">
+        <img src="logo.png.jpeg" alt="Logo" class="brand-logo-img" />
+        <div class="brand-logo-text">Quiz <span>Gate</span></div>
+      </div>
+      <div class="user-nav-actions">
+        <button class="btn-outline btn-header-small" id="review-paper-btn">Review questions</button>
+        <button class="btn-outline btn-header-small" id="result-back-btn">Back to papers</button>
+      </div>
+    </header>
+
+    <div class="section-label" id="result-paper-title"></div>
+    <h2 class="page-title">Paper result</h2>
+
+    <div class="stats-summary-grid three" id="result-stats"></div>
+
+    <div class="section-label" style="margin: 1.5rem 0 0.5rem;">By section</div>
+    <div id="result-sections"></div>
+
+    <div class="section-label" style="margin: 1.5rem 0 0.5rem;">All questions (select a row to see the explanation)</div>
+    <div class="table-container">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Section</th>
+            <th>Marks</th>
+            <th>Your answer</th>
+            <th>Correct answer</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody id="result-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="app-footer">&copy; 2026 Quiz Gate. All rights reserved.</footer>
+
+  <script src="questions.js"></script>
+
+  <script>
+    // --- Master Track Structure ---
+    const PYQ_PAPERS_LIST = [];
+    for (let yr = 2026; yr > 2026 - 10; yr--) {
+      PYQ_PAPERS_LIST.push({ id: `gate-cs-${yr}`, title: `${yr} GATE CS`, isPYQ: true, totalQ: 65, totalMarks: 100 });
+    }
+
+    const TRACKS = {
+      gate: {
+        title: "GATE CS Subjects",
+        topics: [
+          { id: "ga", title: "General Aptitude" },
+          { id: "em", title: "Engineering Mathematics" },
+          { id: "dm", title: "Discrete Mathematics" },
+          { id: "c-prog", title: "Programming in C" },
+          { id: "ds", title: "Data Structures" },
+          { id: "algo", title: "Algorithms" },
+          { id: "dl", title: "Digital Logic" },
+          { id: "coa", title: "Computer Organization & Architecture" },
+          { id: "toc", title: "Theory of Computation" },
+          { id: "cd", title: "Compiler Design" },
+          { id: "os", title: "Operating Systems" },
+          { id: "dbms", title: "Database Management Systems" },
+          { id: "cn", title: "Computer Networks" }
+        ]
+      },
+      placement: {
+        title: "Placement Preparation Modules",
+        topics: [
+          { id: "dsa-interview", title: "Data Structures & Algorithms (Interview)" },
+          { id: "oops", title: "Object Oriented Programming (C++/Java)" },
+          { id: "dbms-sql", title: "DBMS & SQL Query Practice" },
+          { id: "os-core", title: "Operating Systems (Interview Core)" },
+          { id: "cn-interview", title: "Computer Networks (Protocols & Sockets)" },
+          { id: "system-design", title: "Low-Level & High-Level System Design" },
+          { id: "quant-apt", title: "Quantitative Aptitude" },
+          { id: "logical-reasoning", title: "Logical Reasoning & Puzzles" },
+          { id: "verbal-ability", title: "Verbal Ability & English" },
+          { id: "web-tech", title: "Web Tech & Full Stack Basics (JS/React/Node)" }
+        ]
+      }
+    };
+
+    // Question Fetcher reading from questions.js
+    function getTopicQuestions(topic) {
+      if (typeof window.QUESTION_BANK !== 'undefined' && window.QUESTION_BANK[topic.id] && window.QUESTION_BANK[topic.id].length > 0) {
+        return window.QUESTION_BANK[topic.id];
+      }
+
+      if (topic.isPYQ) {
+        const bank = [];
+        // Section 1: General Aptitude (Q1 to Q10)
+        for (let i = 1; i <= 10; i++) {
+          const marks = (i <= 5) ? 1 : 2;
+          bank.push({
+            q: `[${topic.title} - Q${i}]: Standard General Aptitude past-year question (${marks} Mark).`,
+            options: ["Analytical derivation A holds strictly under given premises.", "Logical bounds converge to optimal value B.", "Grammatical or quantitative deduction verifies C.", "None of the above choices are valid."],
+            correct: (i * 3) % 4,
+            exp: `Option ${['A','B','C','D'][(i * 3) % 4]} is verified by evaluating mathematical logic for this ${marks}-mark question.`,
+            section: "General Aptitude",
+            marks: marks
+          });
+        }
+        // Section 2: Core CS (Q11 to Q65)
+        for (let i = 11; i <= 65; i++) {
+          const marks = (i <= 35) ? 1 : 2;
+          bank.push({
+            q: `[${topic.title} - Q${i}]: Core CS past-year question (${marks} Mark).`,
+            options: ["Standard architectural/algorithmic invariant A holds under all conditions.", "Worst-case execution complexity scales with polynomial bounds.", "Optimal state machine transformation achieves normal form C.", "None of the above conclusions are theoretically consistent."],
+            correct: (i * 7) % 4,
+            exp: `Option ${['A','B','C','D'][(i * 7) % 4]} represents the exact standard result per official GATE key.`,
+            section: "Core CS",
+            marks: marks
+          });
+        }
+        return bank;
+      }
+
+      return [
+        {
+          q: `[${topic.title} - Question 1]: Add questions for "${topic.id}" into questions.js to populate this set.`,
+          options: ["Option A", "Option B", "Option C", "Option D"],
+          correct: 0,
+          marks: 1,
+          exp: `Edit questions.js under "${topic.id}" to customize all questions for ${topic.title}.`
+        }
+      ];
+    }
+
+    // --- State Storage ---
+    let currentUser = localStorage.getItem('quizgate_active_user') || "Makane";
+    let currentTrackKey = "gate";
+    let isShowingPYQs = false;
+    let activeTopic = null;
+    let questionsList = [];
+    let currentIndex = 0;
+    let activePaletteRange = "all";
+
+    let globalTimerInterval = null;
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
+      const rem = (s % 60).toString().padStart(2, '0');
+      if (h > 0) return `${h}:${m}:${rem}`;
+      return `${m}:${rem}`;
+    }
+
+    function formatTimeVerbose(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}h ${m}m ${rem}s`;
+      if (m === 0) return `${rem}s`;
+      return `${m}m ${rem}s`;
+    }
+
+    function getStoredUserData() {
+      if (!currentUser) return { topics: {}, logs: [] };
+      const raw = localStorage.getItem(`quizgate_state_${currentUser}`);
+      return raw ? JSON.parse(raw) : { topics: {}, logs: [] };
+    }
+
+    function saveStoredUserData(data) {
+      if (!currentUser) return;
+      localStorage.setItem(`quizgate_state_${currentUser}`, JSON.stringify(data));
+    }
+
+    function getActiveTopicState(topicId) {
+      const data = getStoredUserData();
+      if (!data.topics[topicId]) {
+        data.topics[topicId] = {
+          lastIndex: 0,
+          totalSeconds: (activeTopic && activeTopic.isPYQ) ? 10800 : 0,
+          qTimes: {},
+          userChoices: {},
+          submitted: {},
+          bookmarks: {}
+        };
+      }
+      return data.topics[topicId];
+    }
+
+    function updateActiveTopicState(topicId, mutatorFn) {
+      const data = getStoredUserData();
+      if (!data.topics[topicId]) {
+        data.topics[topicId] = {
+          lastIndex: 0,
+          totalSeconds: (activeTopic && activeTopic.isPYQ) ? 10800 : 0,
+          qTimes: {},
+          userChoices: {},
+          submitted: {},
+          bookmarks: {}
+        };
+      }
+      mutatorFn(data.topics[topicId], data);
+      saveStoredUserData(data);
+    }
+
+    // Screen Elements
+    const loginScreen = document.getElementById('login-screen');
+    const tracksScreen = document.getElementById('tracks-screen');
+    const topicsScreen = document.getElementById('topics-screen');
+    const questionScreen = document.getElementById('question-screen');
+    const dashboardScreen = document.getElementById('dashboard-screen');
+    const logsScreen = document.getElementById('logs-screen');
+    const resultScreen = document.getElementById('result-screen');
+
+    const drawer = document.getElementById('palette-drawer');
+    const overlay = document.getElementById('palette-overlay');
+    const bubbleGrid = document.getElementById('bubble-grid');
+    const paletteTabsWrap = document.getElementById('palette-range-tabs');
+
+    const togglePyqModeBtn = document.getElementById('toggle-pyq-mode-btn');
+    const pyqHeaderBtnWrap = document.getElementById('pyq-header-btn-wrap');
+    const trackNameBadge = document.getElementById('track-name-badge');
+
+    const totalTimerWrap = document.getElementById('total-timer-wrap');
+    const totalTimerVal = document.getElementById('total-timer-val');
+    const qTimerVal = document.getElementById('q-timer-val');
+    const marksDisplayPill = document.getElementById('marks-display-pill');
+    const bookmarkBtn = document.getElementById('bookmark-btn');
+    const actionBtn = document.getElementById('action-btn');
+    const skipBtn = document.getElementById('skip-btn');
+    const explanationBoxContainer = document.getElementById('explanation-box-container');
+    const instantStatusBadge = document.getElementById('instant-status-badge');
+
+    document.getElementById('theme-btn').onclick = () => document.body.classList.toggle('light-mode');
+
+    function showScreen(screen) {
+      [loginScreen, tracksScreen, topicsScreen, questionScreen, dashboardScreen, logsScreen, resultScreen].forEach(s => s.classList.add('hidden'));
+      screen.classList.remove('hidden');
+    }
+
+    function updateNavUsernames() {
+      const name = currentUser || "Makane";
+      document.getElementById('user-display-track').innerHTML = `User: <strong>${name}</strong>`;
+      document.getElementById('user-display-topics').innerHTML = `User: <strong>${name}</strong>`;
+    }
+
+    function logoutUser() {
+      if (confirm("Are you sure you want to log out?")) {
+        stopTimers();
+        currentUser = "";
+        localStorage.removeItem('quizgate_active_user');
+        document.getElementById('username').value = "Makane";
+        showScreen(loginScreen);
+      }
+    }
+
+    if (currentUser) {
+      updateNavUsernames();
+      showScreen(tracksScreen);
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const val = document.getElementById('username').value.trim();
+      if (!val) return;
+      currentUser = val;
+      localStorage.setItem('quizgate_active_user', currentUser);
+      updateNavUsernames();
+      showScreen(tracksScreen);
+    });
+
+    document.getElementById('gate-track-btn').onclick = () => selectTrack('gate');
+    document.getElementById('placement-track-btn').onclick = () => selectTrack('placement');
+
+    function selectTrack(trackKey) {
+      currentTrackKey = trackKey;
+      isShowingPYQs = false;
+      renderCurrentTopicView();
+      showScreen(topicsScreen);
+    }
+
+    togglePyqModeBtn.onclick = () => {
+      isShowingPYQs = !isShowingPYQs;
+      renderCurrentTopicView();
+    };
+
+    function renderCurrentTopicView() {
+      if (currentTrackKey === 'gate') {
+        pyqHeaderBtnWrap.style.display = 'block';
+        if (isShowingPYQs) {
+          trackNameBadge.textContent = 'GATE CS PYQ Papers (2017–2026)';
+          togglePyqModeBtn.textContent = 'Back to subjects';
+          renderTopics(PYQ_PAPERS_LIST);
+        } else {
+          trackNameBadge.textContent = 'GATE CS Subjects';
+          togglePyqModeBtn.textContent = 'GATE PYQ Papers';
+          renderTopics(TRACKS.gate.topics);
+        }
+      } else {
+        pyqHeaderBtnWrap.style.display = 'none';
+        trackNameBadge.textContent = TRACKS[currentTrackKey].title;
+        renderTopics(TRACKS[currentTrackKey].topics);
+      }
+    }
+
+    document.getElementById('back-to-tracks-btn').onclick = () => showScreen(tracksScreen);
+
+    function renderTopics(topics) {
+      const container = document.getElementById('topic-container');
+      container.innerHTML = '';
+      const data = getStoredUserData();
+
+      topics.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.className = 'topic-item';
+        const topicState = data.topics[t.id];
+
+        const questions = getTopicQuestions(t);
+        const totalQ = questions.length;
+
+        let statusText = `0/${totalQ} answered`;
+        if (t.isPYQ && topicState && topicState.paperSubmitted) {
+          const r = computePaperResult(questions, topicState);
+          statusText = `Submitted, ${r.score}/${r.total} marks`;
+        } else if (t.isPYQ && topicState) {
+          statusText = `${Object.keys(topicState.userChoices || {}).length}/${totalQ} answered`;
+        } else if (topicState && topicState.submitted) {
+          const submittedCount = Object.keys(topicState.submitted).length;
+          if (submittedCount > 0) {
+            let correct = 0;
+            Object.keys(topicState.submitted).forEach(qIdx => {
+              if (questions[qIdx] && topicState.userChoices[qIdx] === questions[qIdx].correct) correct++;
+            });
+            const pct = Math.round((correct / submittedCount) * 100);
+            statusText = `${submittedCount}/${totalQ}, ${pct}% correct`;
+          }
+        }
+
+        li.innerHTML = `
+          <span style="color:var(--text-muted);">${i+1}</span>
+          <span style="font-weight:600;">${t.title}</span>
+          <span style="color:var(--text-muted); font-size:0.85rem; text-align:right;">${statusText}</span>
+        `;
+        li.onclick = () => startTopic(t);
+        container.appendChild(li);
+      });
+    }
+
+    function startTopic(topic) {
+      activeTopic = topic;
+      questionsList = getTopicQuestions(topic);
+      const state = getActiveTopicState(topic.id);
+      currentIndex = Math.min(state.lastIndex || 0, Math.max(0, questionsList.length - 1));
+
+      document.getElementById('topic-badge').textContent = topic.title;
+      document.getElementById('open-palette-btn').textContent = `Questions (1–${questionsList.length})`;
+      setupPaletteTabs();
+      loadQuestion(currentIndex);
+      startTimers();
+      showScreen(questionScreen);
+    }
+
+    function startTimers() {
+      clearInterval(globalTimerInterval);
+
+      if (activeTopic && activeTopic.isPYQ) {
+        const st = getActiveTopicState(activeTopic.id);
+        if (st.paperSubmitted) {
+          totalTimerWrap.innerHTML = `Time taken: <strong id="total-timer-val">${formatTime(10800 - (st.totalSeconds ?? 10800))}</strong>`;
+          return;
+        }
+      }
+
+      globalTimerInterval = setInterval(() => {
+        if (!activeTopic) return;
+        const state = getActiveTopicState(activeTopic.id);
+        if (activeTopic.isPYQ && state.paperSubmitted) { stopTimers(); return; }
+
+        // Practice mode: stop both timers once this question has been checked
+        if (!activeTopic.isPYQ && state.submitted && state.submitted[currentIndex]) return;
+
+        let newTotal = state.totalSeconds;
+        let timeUp = false;
+        if (activeTopic.isPYQ) {
+          newTotal = Math.max(0, (state.totalSeconds || 10800) - 1);
+          totalTimerWrap.innerHTML = `Time left: <strong id="total-timer-val">${formatTime(newTotal)}</strong>`;
+          if (newTotal <= 0) {
+            timeUp = true;
+            stopTimers();
+          }
+        } else {
+          newTotal = (state.totalSeconds || 0) + 1;
+          totalTimerWrap.innerHTML = `Total: <strong id="total-timer-val">${formatTime(newTotal)}</strong>`;
+        }
+
+        const newQTime = (state.qTimes[currentIndex] || 0) + 1;
+        qTimerVal.textContent = formatTime(newQTime);
+
+        updateActiveTopicState(activeTopic.id, (tState) => {
+          tState.totalSeconds = newTotal;
+          tState.qTimes[currentIndex] = newQTime;
+        });
+
+        if (timeUp) {
+          alert("Time is up. Your paper will be submitted now.");
+          submitPaper(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimers() {
+      clearInterval(globalTimerInterval);
+    }
+
+    function loadQuestion(idx) {
+      currentIndex = idx;
+      const state = getActiveTopicState(activeTopic.id);
+      updateActiveTopicState(activeTopic.id, (tState) => { tState.lastIndex = idx; });
+
+      const isPYQ = !!activeTopic.isPYQ;
+      const paperDone = isPYQ && !!state.paperSubmitted;
+      const lastIdx = questionsList.length - 1;
+      const q = questionsList[idx];
+      const isSubmitted = paperDone || (state.submitted && state.submitted[idx]);
+      const selectedChoice = state.userChoices ? state.userChoices[idx] : undefined;
+      const isBookmarked = state.bookmarks && state.bookmarks[idx];
+
+      document.getElementById('q-counter').textContent = `Question ${idx + 1} of ${questionsList.length}`;
+      document.getElementById('question-text').textContent = q.q;
+
+      const qMarks = q.marks || 1;
+      const sectionText = q.section ? `${q.section}, ` : '';
+      marksDisplayPill.innerHTML = `${sectionText}${qMarks} mark${qMarks > 1 ? 's' : ''}`;
+
+      if (isBookmarked) {
+        bookmarkBtn.classList.add('active');
+        bookmarkBtn.innerHTML = 'Bookmarked';
+      } else {
+        bookmarkBtn.classList.remove('active');
+        bookmarkBtn.innerHTML = 'Bookmark';
+      }
+
+      qTimerVal.textContent = formatTime(state.qTimes[idx] || 0);
+
+      const opts = document.getElementById('options-container');
+      opts.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((opt, oIdx) => {
+        const li = document.createElement('li');
+        li.className = 'option-item';
+        if (selectedChoice === oIdx) li.classList.add('selected');
+
+        if (isSubmitted) {
+          li.classList.add('disabled');
+          if (oIdx === q.correct) {
+            li.classList.add('correct-answer');
+          } else if (selectedChoice === oIdx && selectedChoice !== q.correct) {
+            li.classList.add('wrong-answer');
+          }
+        }
+
+        li.innerHTML = `<strong style="color:var(--text-muted); width:1.2rem;">${letters[oIdx]}.</strong> <span>${opt}</span>`;
+
+        if (!isSubmitted) {
+          li.onclick = () => {
+            updateActiveTopicState(activeTopic.id, (tState) => {
+              tState.userChoices[idx] = oIdx;
+            });
+            loadQuestion(idx);
+          };
+        }
+        opts.appendChild(li);
+      });
+
+      if (isSubmitted) {
+        const attempted = selectedChoice !== undefined;
+        const isCorrect = attempted && selectedChoice === q.correct;
+        instantStatusBadge.textContent = !attempted ? 'Not attempted' : (isCorrect ? 'Correct' : 'Incorrect');
+        instantStatusBadge.style.color = !attempted ? 'var(--text-muted)' : (isCorrect ? 'var(--good)' : 'var(--bad)');
+
+        const yourAnswer = attempted ? `${letters[selectedChoice]}. ${q.options[selectedChoice]}` : 'Not attempted';
+        const awarded = isCorrect ? qMarks : 0;
+
+        explanationBoxContainer.innerHTML = `
+          <div class="explanation-box ${!attempted ? 'is-skipped' : (isCorrect ? 'is-correct' : 'is-wrong')}">
+            <div class="exp-correct-banner">
+              <div>Your answer: <strong>${yourAnswer}</strong></div>
+              <div style="margin-top:0.25rem;">Correct answer: <strong>${letters[q.correct]}. ${q.options[q.correct]}</strong></div>
+              <div style="margin-top:0.25rem;">Marks: <strong>${awarded} of ${qMarks}</strong></div>
+            </div>
+            <div class="exp-text-body">
+              <strong style="color: var(--text-main);">Explanation:</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+
+        actionBtn.disabled = false;
+        if (isPYQ) {
+          actionBtn.textContent = (idx === lastIdx) ? 'Finish review' : 'Next';
+          actionBtn.onclick = () => {
+            if (idx < lastIdx) loadQuestion(idx + 1);
+            else renderResult();
+          };
+        } else {
+          actionBtn.textContent = (idx === lastIdx) ? 'Finish practice' : 'Next question';
+          actionBtn.onclick = () => {
+            if (idx < lastIdx) {
+              loadQuestion(idx + 1);
+            } else {
+              exitTopicPractice();
+            }
+          };
+        }
+        skipBtn.style.visibility = 'hidden';
+      } else {
+        instantStatusBadge.textContent = '';
+        explanationBoxContainer.innerHTML = '';
+
+        if (isPYQ) {
+          actionBtn.disabled = (idx === lastIdx);
+          actionBtn.textContent = 'Next';
+          actionBtn.onclick = () => { if (idx < lastIdx) loadQuestion(idx + 1); };
+          skipBtn.style.visibility = 'hidden';
+        } else {
+          actionBtn.disabled = (selectedChoice === undefined);
+          actionBtn.textContent = 'Check answer';
+          actionBtn.onclick = () => submitCurrentQuestion(idx);
+
+          skipBtn.style.visibility = (idx === lastIdx) ? 'hidden' : 'visible';
+          skipBtn.onclick = () => {
+            if (idx < lastIdx) {
+              loadQuestion(idx + 1);
+            }
+          };
+        }
+      }
+
+      skipBtn.style.display = isPYQ ? 'none' : '';
+
+      const submitPaperBtn = document.getElementById('submit-paper-btn');
+      submitPaperBtn.classList.toggle('hidden', !isPYQ);
+      submitPaperBtn.textContent = paperDone ? 'View result' : 'Submit paper';
+      submitPaperBtn.onclick = () => { if (paperDone) renderResult(); else submitPaper(false); };
+
+      document.getElementById('prev-btn').disabled = (idx === 0);
+      updatePaletteBubbles();
+    }
+
+    bookmarkBtn.onclick = () => {
+      if (!activeTopic) return;
+      updateActiveTopicState(activeTopic.id, (tState) => {
+        if (!tState.bookmarks) tState.bookmarks = {};
+        tState.bookmarks[currentIndex] = !tState.bookmarks[currentIndex];
+      });
+      loadQuestion(currentIndex);
+    };
+
+    function submitCurrentQuestion(idx) {
+      const state = getActiveTopicState(activeTopic.id);
+      const userChoice = state.userChoices[idx];
+      if (userChoice === undefined) return;
+
+      updateActiveTopicState(activeTopic.id, (tState, rootData) => {
+        tState.submitted[idx] = true;
+
+        const now = new Date();
+        rootData.logs.unshift({
+          date: now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+          track: activeTopic.isPYQ ? 'GATE PYQ' : (currentTrackKey === 'gate' ? 'GATE CS' : 'Placement'),
+          topic: activeTopic.title,
+          qNum: idx + 1,
+          isCorrect: (userChoice === questionsList[idx].correct)
+        });
+        if (rootData.logs.length > 100) rootData.logs.pop();
+      });
+
+      loadQuestion(idx);
+    }
+
+    function computePaperResult(questions, state) {
+      const res = { score: 0, total: 0, correct: 0, wrong: 0, unattempted: 0, sections: {} };
+      questions.forEach((q, i) => {
+        const m = q.marks || 1;
+        const sec = q.section || 'All questions';
+        if (!res.sections[sec]) res.sections[sec] = { score: 0, total: 0, correct: 0, wrong: 0, unattempted: 0 };
+        const s = res.sections[sec];
+        const choice = state.userChoices ? state.userChoices[i] : undefined;
+        res.total += m; s.total += m;
+        if (choice === undefined) { res.unattempted++; s.unattempted++; }
+        else if (choice === q.correct) { res.correct++; s.correct++; res.score += m; s.score += m; }
+        else { res.wrong++; s.wrong++; }
+      });
+      return res;
+    }
+
+    function submitPaper(auto) {
+      if (!activeTopic || !activeTopic.isPYQ) return;
+      const state = getActiveTopicState(activeTopic.id);
+      if (state.paperSubmitted) return;
+
+      if (!auto) {
+        const left = questionsList.length - Object.keys(state.userChoices || {}).length;
+        const msg = left > 0
+          ? `You have ${left} unanswered question${left > 1 ? 's' : ''}. Submit the paper now? You can't change answers after this.`
+          : "Submit the paper now? You can't change answers after this.";
+        if (!confirm(msg)) return;
+      }
+
+      stopTimers();
+      updateActiveTopicState(activeTopic.id, (tState, rootData) => {
+        tState.paperSubmitted = true;
+        const now = new Date();
+        const stamp = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        questionsList.forEach((q, i) => {
+          const choice = tState.userChoices[i];
+          if (choice === undefined) return;
+          tState.submitted[i] = true;
+          rootData.logs.unshift({
+            date: stamp,
+            track: 'GATE PYQ',
+            topic: activeTopic.title,
+            qNum: i + 1,
+            isCorrect: (choice === q.correct)
+          });
+        });
+        if (rootData.logs.length > 300) rootData.logs.length = 300;
+      });
+      startTimers();
+      renderResult();
+    }
+
+    function renderResult() {
+      const state = getActiveTopicState(activeTopic.id);
+      const r = computePaperResult(questionsList, state);
+      const attempted = r.correct + r.wrong;
+      const acc = attempted > 0 ? Math.round((r.correct / attempted) * 100) : 0;
+      const taken = Math.max(0, 10800 - (state.totalSeconds ?? 10800));
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('result-paper-title').textContent = activeTopic.title;
+      document.getElementById('result-stats').innerHTML = [
+        ['Score', `${r.score} / ${r.total}`],
+        ['Correct', r.correct],
+        ['Incorrect', r.wrong],
+        ['Not attempted', r.unattempted],
+        ['Accuracy (attempted)', `${acc}%`],
+        ['Time taken', formatTimeVerbose(taken)]
+      ].map(([label, val]) => `<div class="stat-card"><div class="stat-label">${label}</div><div class="stat-value" style="font-size:1.3rem;">${val}</div></div>`).join('');
+
+      const secRows = Object.keys(r.sections).map(name => {
+        const s = r.sections[name];
+        return `<tr><td>${name}</td><td>${s.score} / ${s.total}</td><td>${s.correct}</td><td>${s.wrong}</td><td>${s.unattempted}</td></tr>`;
+      }).join('');
+      document.getElementById('result-sections').innerHTML = `
+        <div class="table-container"><table class="log-table">
+          <thead><tr><th>Section</th><th>Marks</th><th>Correct</th><th>Incorrect</th><th>Not attempted</th></tr></thead>
+          <tbody>${secRows}</tbody>
+        </table></div>`;
+
+      const tbody = document.getElementById('result-tbody');
+      tbody.innerHTML = '';
+      questionsList.forEach((q, i) => {
+        const m = q.marks || 1;
+        const choice = state.userChoices ? state.userChoices[i] : undefined;
+        const done = choice !== undefined;
+        const ok = done && choice === q.correct;
+        const resText = ok ? `Correct (+${m})` : (done ? 'Incorrect (0)' : 'Not attempted');
+        const resColor = ok ? 'var(--good)' : (done ? 'var(--bad)' : 'var(--text-muted)');
+        const tr = document.createElement('tr');
+        tr.className = 'clickable';
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${q.section || '-'}</td>
+          <td>${m}</td>
+          <td>${done ? letters[choice] : '-'}</td>
+          <td>${letters[q.correct]}</td>
+          <td style="color:${resColor}; font-weight:600;">${resText}</td>
+        `;
+        tr.onclick = () => openReview(i);
+        tbody.appendChild(tr);
+      });
+
+      showScreen(resultScreen);
+    }
+
+    function openReview(idx) {
+      showScreen(questionScreen);
+      loadQuestion(idx);
+    }
+
+    function setupPaletteTabs() {
+      paletteTabsWrap.innerHTML = '';
+      const totalQ = questionsList.length;
+
+      if (activeTopic.isPYQ) {
+        paletteTabsWrap.innerHTML = `
+          <button class="palette-tab-btn active" data-range="aptitude">General Aptitude (1–10)</button>
+          <button class="palette-tab-btn" data-range="core">Core CS (11–${totalQ})</button>
+          <button class="palette-tab-btn" data-range="bookmarks">Bookmarked</button>
+        `;
+        activePaletteRange = "aptitude";
+      } else if (totalQ <= 50) {
+        paletteTabsWrap.innerHTML = `
+          <button class="palette-tab-btn active" data-range="all">1–${totalQ}</button>
+          <button class="palette-tab-btn" data-range="bookmarks">Bookmarked</button>
+        `;
+        activePaletteRange = "all";
+      } else {
+        let tabsHtml = '';
+        for (let i = 0; i < totalQ; i += 50) {
+          const start = i + 1;
+          const end = Math.min(i + 50, totalQ);
+          const rangeKey = `${start}-${end}`;
+          tabsHtml += `<button class="palette-tab-btn ${i === 0 ? 'active' : ''}" data-range="${rangeKey}">${start}–${end}</button>`;
+        }
+        tabsHtml += `<button class="palette-tab-btn" data-range="bookmarks">Bookmarked</button>`;
+        paletteTabsWrap.innerHTML = tabsHtml;
+        activePaletteRange = `1-${Math.min(50, totalQ)}`;
+      }
+
+      document.querySelectorAll('.palette-tab-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.palette-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePaletteRange = btn.getAttribute('data-range');
+          renderPaletteBubbles();
+        };
+      });
+    }
+
+    function renderPaletteBubbles() {
+      bubbleGrid.innerHTML = '';
+      const state = getActiveTopicState(activeTopic.id);
+      let start = 0, end = questionsList.length;
+
+      if (activeTopic.isPYQ) {
+        if (activePaletteRange === "aptitude") { start = 0; end = 10; }
+        else if (activePaletteRange === "core") { start = 10; end = questionsList.length; }
+      } else if (activePaletteRange !== "all" && activePaletteRange !== "bookmarks") {
+        const parts = activePaletteRange.split('-').map(Number);
+        if (parts.length === 2) {
+          start = parts[0] - 1;
+          end = parts[1];
+        }
+      }
+
+      let matchCount = 0;
+
+      questionsList.forEach((_, idx) => {
+        const isBookmarked = state.bookmarks && state.bookmarks[idx];
+        if (activePaletteRange === "bookmarks" && !isBookmarked) return;
+        if (activePaletteRange !== "all" && activePaletteRange !== "bookmarks") {
+          if (idx < start || idx >= end) return;
+        }
+
+        matchCount++;
+        const b = document.createElement('div');
+        b.className = 'q-bubble';
+        b.innerHTML = `<span>${idx + 1}</span>${isBookmarked ? '<span class="star-tag">★</span>' : ''}`;
+
+        if (state.submitted && state.submitted[idx]) {
+          const isCorrect = (state.userChoices[idx] === questionsList[idx].correct);
+          b.classList.add(isCorrect ? 'correct' : 'wrong');
+        } else if (activeTopic.isPYQ && state.userChoices && state.userChoices[idx] !== undefined) {
+          b.classList.add('answered');
+        }
+        if (idx === currentIndex) b.classList.add('current');
+
+        b.onclick = () => {
+          loadQuestion(idx);
+          togglePalette(false);
+        };
+        bubbleGrid.appendChild(b);
+      });
+
+      if (matchCount === 0) {
+        bubbleGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 2rem 0;">No questions in this filter.</div>';
+      }
+
+      updatePaletteCounters();
+    }
+
+    function updatePaletteCounters() {
+      const state = getActiveTopicState(activeTopic.id);
+      let correct = 0, wrong = 0, starred = 0, answered = 0;
+
+      questionsList.forEach((_, i) => {
+        if (state.bookmarks && state.bookmarks[i]) starred++;
+        if (state.userChoices && state.userChoices[i] !== undefined) answered++;
+        if (state.submitted && state.submitted[i]) {
+          if (state.userChoices[i] === questionsList[i].correct) correct++;
+          else wrong++;
+        }
+      });
+
+      const pyqOpen = activeTopic.isPYQ && !state.paperSubmitted;
+      const unchecked = pyqOpen ? questionsList.length - answered : questionsList.length - (correct + wrong);
+      document.getElementById('pal-label-unchecked').textContent = activeTopic.isPYQ ? 'Not answered' : 'Unchecked';
+      document.getElementById('pal-count-correct').textContent = pyqOpen ? '–' : correct;
+      document.getElementById('pal-count-wrong').textContent = pyqOpen ? '–' : wrong;
+      document.getElementById('pal-count-unchecked').textContent = unchecked;
+      document.getElementById('pal-count-starred').textContent = starred;
+    }
+
+    function updatePaletteBubbles() {
+      renderPaletteBubbles();
+    }
+
+    function autoSelectActiveQuestionRange() {
+      if (activeTopic.isPYQ) {
+        activePaletteRange = (currentIndex < 10) ? "aptitude" : "core";
+      } else if (questionsList.length <= 50) {
+        activePaletteRange = "all";
+      } else {
+        const seg = Math.floor(currentIndex / 50);
+        const start = (seg * 50) + 1;
+        const end = Math.min((seg + 1) * 50, questionsList.length);
+        activePaletteRange = `${start}-${end}`;
+      }
+
+      document.querySelectorAll('.palette-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-range') === activePaletteRange);
+      });
+    }
+
+    function togglePalette(open) {
+      if (open) autoSelectActiveQuestionRange();
+      drawer.classList.toggle('open', open);
+      overlay.classList.toggle('open', open);
+      if (open) renderPaletteBubbles();
+    }
+
+    document.getElementById('open-palette-btn').onclick = () => togglePalette(true);
+    document.getElementById('close-palette-btn').onclick = () => togglePalette(false);
+    overlay.onclick = () => togglePalette(false);
+
+    document.getElementById('prev-btn').onclick = () => { if (currentIndex > 0) loadQuestion(currentIndex - 1); };
+
+    document.getElementById('reset-topic-btn').onclick = () => {
+      if (confirm(`Reset all saved progress and bookmarks for "${activeTopic.title}"?`)) {
+        updateActiveTopicState(activeTopic.id, (tState) => {
+          tState.lastIndex = 0;
+          tState.totalSeconds = activeTopic.isPYQ ? 10800 : 0;
+          tState.qTimes = {};
+          tState.userChoices = {};
+          tState.submitted = {};
+          tState.bookmarks = {};
+          tState.paperSubmitted = false;
+        });
+        startTimers();
+        loadQuestion(0);
+      }
+    };
+
+    function exitTopicPractice() {
+      stopTimers();
+      renderCurrentTopicView();
+      showScreen(topicsScreen);
+    }
+    document.getElementById('exit-topic-btn').onclick = exitTopicPractice;
+
+    function renderDashboard() {
+      const data = getStoredUserData();
+      document.getElementById('dash-user-title').textContent = `${currentUser}'s progress`;
+
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let totalSecAll = 0;
+
+      const barsContainer = document.getElementById('mastery-bars-container');
+      barsContainer.innerHTML = '';
+      let hasAnyData = false;
+
+      const allEntries = [...TRACKS.gate.topics, ...TRACKS.placement.topics, ...PYQ_PAPERS_LIST];
+
+      allEntries.forEach(tObj => {
+        const state = data.topics[tObj.id];
+        if (state && state.submitted && Object.keys(state.submitted).length > 0) {
+          hasAnyData = true;
+          const questions = getTopicQuestions(tObj);
+          const totalQuestionsInTopic = questions.length;
+          const submittedCount = Object.keys(state.submitted).length;
+
+          totalAnswered += submittedCount;
+          totalSecAll += tObj.isPYQ ? Math.max(0, 10800 - (state.totalSeconds ?? 10800)) : (state.totalSeconds || 0);
+
+          let correct = 0;
+          Object.keys(state.submitted).forEach(qIdx => {
+            if (questions[qIdx] && state.userChoices[qIdx] === questions[qIdx].correct) correct++;
+          });
+          totalCorrect += correct;
+
+          const accPct = Math.round((correct / submittedCount) * 100);
+          const completionPct = Math.min(100, Math.round((submittedCount / totalQuestionsInTopic) * 100));
+          const trackTag = tObj.isPYQ ? 'GATE PYQ' : (TRACKS.gate.topics.some(x => x.id === tObj.id) ? 'GATE CS' : 'Placement');
+
+          const div = document.createElement('div');
+          div.className = 'history-card-row';
+          div.innerHTML = `
+            <div class="history-row-header">
+              <div class="history-subject-name">${tObj.title} <span class="tag-track" style="margin-left:0.4rem;">${trackTag}</span></div>
+              <div class="history-score-stat">
+                ${completionPct}% done <span>(${submittedCount}/${totalQuestionsInTopic} answered, ${accPct}% correct)</span>
+              </div>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: ${completionPct}%;"></div>
+            </div>
+          `;
+          barsContainer.appendChild(div);
+        }
+      });
+
+      if (!hasAnyData) {
+        barsContainer.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem; padding: 1rem 0;">No questions answered yet. Check an answer to start tracking progress.</div>';
+      }
+
+      const overallAcc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById('stat-total-answered').textContent = totalAnswered;
+      document.getElementById('stat-total-correct').textContent = totalCorrect;
+      document.getElementById('stat-overall-acc').textContent = `${overallAcc}%`;
+      document.getElementById('stat-total-time').textContent = formatTimeVerbose(totalSecAll);
+
+      showScreen(dashboardScreen);
+    }
+
+    function renderActivityLogs() {
+      const data = getStoredUserData();
+      document.getElementById('logs-user-title').textContent = `${currentUser}'s recent activity`;
+      const tbody = document.getElementById('history-log-tbody');
+      tbody.innerHTML = '';
+
+      if (!data.logs || data.logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:2rem;">No activity yet.</td></tr>';
+      } else {
+        data.logs.forEach(log => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="color:var(--text-muted);">${log.date}</td>
+            <td><span class="tag-track">${log.track}</span></td>
+            <td style="font-weight:600; color:var(--text-main);">${log.topic}</td>
+            <td>Question ${log.qNum}</td>
+            <td style="color:${log.isCorrect ? 'var(--good)' : 'var(--bad)'}; font-weight:600;">${log.isCorrect ? 'Correct' : 'Incorrect'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      showScreen(logsScreen);
+    }
+
+    // Navigation Wiring
+    document.getElementById('open-dash-btn-track').onclick = renderDashboard;
+    document.getElementById('open-dash-btn-topics').onclick = renderDashboard;
+    document.getElementById('close-dash-btn').onclick = () => {
+      renderCurrentTopicView();
+      showScreen(topicsScreen);
+    };
+
+    document.getElementById('open-logs-btn').onclick = renderActivityLogs;
+    document.getElementById('close-logs-btn').onclick = renderDashboard;
+    document.getElementById('review-paper-btn').onclick = () => openReview(0);
+    document.getElementById('result-back-btn').onclick = exitTopicPractice;
+  </script>
+</body>
+</html>
