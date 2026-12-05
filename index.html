@@ -643,7 +643,7 @@
             Core CS subjects, engineering maths, discrete maths, algorithms, OS, DBMS, TOC, networks and previous year papers.
           </div>
         </div>
-        <div class="track-meta">13 subjects, last 10 years of papers</div>
+        <div class="track-meta">13 subjects, 10 full-length 65-question papers</div>
       </div>
 
       <div class="track-card" id="placement-track-btn">
@@ -844,12 +844,85 @@
   <footer class="app-footer">&copy; 2026 Quiz Gate. All rights reserved.</footer>
 
   <script src="questions.js"></script>
+  <script src="placement.js"></script>
 
   <script>
+    // --- Seeded random helpers (same seed = same result, so saved progress stays valid) ---
+    function hashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function seededShuffle(arr, rng) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // --- Randomize answer positions (the bank had almost every answer in option A) ---
+    (function shuffleAllOptions() {
+      const bank = window.QUESTION_BANK || {};
+      const refersToOthers = /^(none|all|both)\b.*\b(these|above)\b|^both [A-D] and [A-D]\b|^[A-D] and [A-D]\b/i;
+      Object.keys(bank).forEach(key => {
+        bank[key].forEach(q => {
+          if (q._shuffled || !q.options || q.options.length < 2) return;
+          q._shuffled = true;
+          // Options such as "All of the above" depend on their position, so leave those questions alone
+          if (q.options.some(o => refersToOthers.test(String(o).trim()))) return;
+          const rng = mulberry32(hashStr(key + '|' + q.q));
+          const order = seededShuffle(q.options.map((_, i) => i), rng);
+          const correctText = q.options[q.correct];
+          q.options = order.map(i => q.options[i]);
+          q.correct = q.options.indexOf(correctText);
+        });
+      });
+    })();
+
+    // --- GATE CS practice papers built from the question bank (65 questions, 100 marks) ---
+    const GATE_CORE_IDS = ["em", "dm", "c-prog", "ds", "algo", "dl", "coa", "toc", "cd", "os", "dbms", "cn"];
+    const PYQ_CACHE = {};
+    function buildPracticePaper(topic) {
+      if (PYQ_CACHE[topic.id]) return PYQ_CACHE[topic.id];
+      const bank = window.QUESTION_BANK || {};
+      const paperIdx = Math.max(0, 2026 - parseInt(topic.id.split('-').pop(), 10) || 0);
+
+      // Take `count` questions of one mark value, offset by paper number so papers overlap as little as possible
+      const take = (pool, marks, count, seedKey) => {
+        const sameMarks = pool.filter(q => (q.marks || 1) === marks);
+        const mixed = seededShuffle(sameMarks, mulberry32(hashStr(seedKey)));
+        const out = [];
+        for (let i = 0; i < count && mixed.length; i++) out.push(mixed[(paperIdx * count + i) % mixed.length]);
+        return out;
+      };
+      const inPaperOrder = (arr) => seededShuffle(arr, mulberry32(hashStr(topic.id + '|order')));
+
+      const gaPool = bank.ga || [];
+      const corePool = GATE_CORE_IDS.flatMap(id => bank[id] || []);
+
+      const ga = [...inPaperOrder(take(gaPool, 1, 5, 'ga1')), ...inPaperOrder(take(gaPool, 2, 5, 'ga2'))]
+        .map(q => ({ ...q, section: 'General Aptitude' }));
+      const core = [...inPaperOrder(take(corePool, 1, 25, 'core1')), ...inPaperOrder(take(corePool, 2, 30, 'core2'))]
+        .map(q => ({ ...q, section: 'Core CS' }));
+
+      PYQ_CACHE[topic.id] = [...ga, ...core];
+      return PYQ_CACHE[topic.id];
+    }
+
     // --- Master Track Structure ---
     const PYQ_PAPERS_LIST = [];
     for (let yr = 2026; yr > 2026 - 10; yr--) {
-      PYQ_PAPERS_LIST.push({ id: `gate-cs-${yr}`, title: `${yr} GATE CS`, isPYQ: true, totalQ: 65, totalMarks: 100 });
+      PYQ_PAPERS_LIST.push({ id: `gate-cs-${yr}`, title: `${yr} GATE CS Paper`, isPYQ: true, totalQ: 65, totalMarks: 100 });
     }
 
     const TRACKS = {
@@ -895,32 +968,7 @@
       }
 
       if (topic.isPYQ) {
-        const bank = [];
-        // Section 1: General Aptitude (Q1 to Q10)
-        for (let i = 1; i <= 10; i++) {
-          const marks = (i <= 5) ? 1 : 2;
-          bank.push({
-            q: `[${topic.title} - Q${i}]: Standard General Aptitude past-year question (${marks} Mark).`,
-            options: ["Analytical derivation A holds strictly under given premises.", "Logical bounds converge to optimal value B.", "Grammatical or quantitative deduction verifies C.", "None of the above choices are valid."],
-            correct: (i * 3) % 4,
-            exp: `Option ${['A','B','C','D'][(i * 3) % 4]} is verified by evaluating mathematical logic for this ${marks}-mark question.`,
-            section: "General Aptitude",
-            marks: marks
-          });
-        }
-        // Section 2: Core CS (Q11 to Q65)
-        for (let i = 11; i <= 65; i++) {
-          const marks = (i <= 35) ? 1 : 2;
-          bank.push({
-            q: `[${topic.title} - Q${i}]: Core CS past-year question (${marks} Mark).`,
-            options: ["Standard architectural/algorithmic invariant A holds under all conditions.", "Worst-case execution complexity scales with polynomial bounds.", "Optimal state machine transformation achieves normal form C.", "None of the above conclusions are theoretically consistent."],
-            correct: (i * 7) % 4,
-            exp: `Option ${['A','B','C','D'][(i * 7) % 4]} represents the exact standard result per official GATE key.`,
-            section: "Core CS",
-            marks: marks
-          });
-        }
-        return bank;
+        return buildPracticePaper(topic);
       }
 
       return [
@@ -1091,7 +1139,7 @@
       if (currentTrackKey === 'gate') {
         pyqHeaderBtnWrap.style.display = 'block';
         if (isShowingPYQs) {
-          trackNameBadge.textContent = 'GATE CS PYQ Papers (2017–2026)';
+          trackNameBadge.textContent = 'GATE CS Papers (2017–2026)';
           togglePyqModeBtn.textContent = 'Back to subjects';
           renderTopics(PYQ_PAPERS_LIST);
         } else {
@@ -1179,9 +1227,6 @@
         const state = getActiveTopicState(activeTopic.id);
         if (activeTopic.isPYQ && state.paperSubmitted) { stopTimers(); return; }
 
-        // Practice mode: stop both timers once this question has been checked
-        if (!activeTopic.isPYQ && state.submitted && state.submitted[currentIndex]) return;
-
         let newTotal = state.totalSeconds;
         let timeUp = false;
         if (activeTopic.isPYQ) {
@@ -1196,7 +1241,11 @@
           totalTimerWrap.innerHTML = `Total: <strong id="total-timer-val">${formatTime(newTotal)}</strong>`;
         }
 
-        const newQTime = (state.qTimes[currentIndex] || 0) + 1;
+        // Freeze this question's timer once its answer has been checked/submitted
+        const qAlreadySubmitted = !!(state.submitted && state.submitted[currentIndex]);
+        const newQTime = qAlreadySubmitted
+          ? (state.qTimes[currentIndex] || 0)
+          : (state.qTimes[currentIndex] || 0) + 1;
         qTimerVal.textContent = formatTime(newQTime);
 
         updateActiveTopicState(activeTopic.id, (tState) => {
